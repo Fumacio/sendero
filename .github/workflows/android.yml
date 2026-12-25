@@ -1,0 +1,49 @@
+# El paquete de Android para Google Play (.aab), firmado con tu llave de subida.
+# Se corre a mano (Actions > App de Android > Run workflow) o al crear una etiqueta v1.0.0, v1.0.1...
+# Necesita, en Settings > Secrets and variables > Actions:
+#   variable PUBLIC_URL                 la dirección del sitio (https://...)
+#   secreto  ANDROID_KEYSTORE_BASE64    la llave de subida (.jks) en base64
+#   secretos ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+# El .aab queda para descargar en la página de la ejecución (Artifacts).
+name: App de Android
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm ci
+        working-directory: mobile
+      - name: Armar la app
+        run: node scripts/build.js --native --release
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL }}
+      - run: npx cap sync android
+        working-directory: mobile
+      - name: Llave de subida
+        run: echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/subida.jks"
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      - name: Compilar el paquete para Google Play
+        working-directory: mobile/android
+        run: ./gradlew bundleRelease --no-daemon
+        env:
+          SENDERO_KEYSTORE: ${{ runner.temp }}/subida.jks
+          SENDERO_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SENDERO_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          SENDERO_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sendero-android
+          path: mobile/android/app/build/outputs/bundle/release/*.aab

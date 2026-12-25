@@ -1,0 +1,35 @@
+{
+  "name": "sendero-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Las apps de Android e iOS de Sendero, hechas con Capacitor sobre la misma app web.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "web": "node ../scripts/build.js --native",
+    "sync": "node ../scripts/build.js --native && cap sync",
+    "android:apk": "node ../scripts/build.js --native && cap sync android && cd android && ./gradlew assembleDebug",
+    "android:aab": "node ../scripts/build.js --native --release && cap sync android && cd android && ./gradlew bundleRelease",
+    "ios": "node ../scripts/build.js --native && cap sync ios && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "8.0.2",
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/ios": "9.2.0",
+    "@capacitor/local-notifications": "9.0.0",
+    "@capacitor/preferences": "9.0.2",
+    "@capacitor/share": "9.0.2",
+    "@capacitor/splash-screen": "9.0.2",
+    "@capacitor/status-bar": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.2.0"
+  }
+}

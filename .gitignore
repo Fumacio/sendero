@@ -1,0 +1,36 @@
+# dependencias e instalaciones
+node_modules/
+mobile/node_modules/
+
+# lo que arma scripts/build.js
+dist/
+mobile/www/
+
+# compilaciones nativas
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/capacitor-cordova-android-plugins/build/
+mobile/android/local.properties
+mobile/ios/App/build/
+mobile/ios/App/Pods/
+mobile/ios/DerivedData/
+*.apk
+*.aab
+*.ipa
+
+# claves y secretos: nunca en el repositorio
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+keystore.properties
+
+# varios
+__pycache__/
+*.pyc
+.DS_Store

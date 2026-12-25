@@ -1,0 +1,27 @@
+# Cada cambio que llega al repositorio: las pruebas del servidor y el armado de la app.
+name: Pruebas
+on:
+  push:
+  pull_request:
+jobs:
+  servidor:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: sendero
+          POSTGRES_PASSWORD: sendero
+          POSTGRES_DB: sendero_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

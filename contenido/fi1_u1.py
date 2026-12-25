@@ -1,0 +1,273 @@
+"""Finanzas personales, Principiante. Unidad 1: Tu dinero hoy.
+
+Los números van como se escriben en la Argentina: $45.000, 12,5 %. Cada cuenta de una tarjeta va en facts,
+y cada ejercicio con números lleva calc para que construir.py rehaga la cuenta.
+"""
+from autor import *
+
+UNIT = 'Tu dinero hoy'
+
+L1 = L('fi1-01', 'Ingresos y gastos',
+  'Separás lo que entra de lo que sale, calculás el saldo de tu mes y ves qué quiere decir que sea positivo o negativo.',
+  ['Qué es un ingreso', 'Qué es un gasto', 'El saldo: ingresos menos gastos', 'Saldo positivo y negativo'],
+  [
+  C('Lo que entra: ingresos',
+    'Un **ingreso** es todo el dinero que recibís: tu sueldo, lo que cobrás por un trabajo independiente o una changa, un alquiler que te pagan o una ayuda familiar.\n\n'
+    'Algunos ingresos son **fijos**, como el sueldo, que llega todos los meses por un monto parecido. Otros son **variables**: cambian de un mes a otro, como las ventas o las horas extra.\n\n'
+    '> **Ojo:** los montos de los ejemplos de este curso son inventados, para practicar las cuentas. Cuando las hagas con tu plata, usá tus números.'),
+  CH('¿Cuál de estos es un ingreso?',
+     ['El sueldo que cobrás.', 'El alquiler que pagás.', 'La compra del supermercado.', 'La cuota del gimnasio.'], 0,
+     'Un ingreso es dinero que entra. El alquiler, el supermercado y el gimnasio son dinero que sale: gastos.',
+     '¿Cuál de estos movimientos suma plata a tu bolsillo?', 'Ingresos'),
+  TF('Un ingreso variable es el que llega todos los meses por el mismo monto.', False,
+     'Ese es un ingreso fijo, como el sueldo. Un ingreso variable cambia de un mes a otro, como las ventas o las horas extra.',
+     'Variable es lo que cambia.', 'Ingresos'),
+
+  C('Lo que sale: gastos',
+    'Un **gasto** es todo el dinero que sale de tu bolsillo o de tu cuenta: el alquiler, la comida, el transporte, los servicios, una salida o una suscripción.\n\n'
+    'Para ordenar tu plata, primero tenés que saber cuánto gastás. Y casi nadie lo sabe de memoria: los gastos chicos se olvidan fácil.\n\n'
+    '> **Idea clave:** pagar con tarjeta o con el celular no hace que un gasto sea menos gasto. Cuenta igual.'),
+  MA('Uní cada movimiento de dinero con su tipo.',
+     [['El sueldo de cada mes', 'Ingreso fijo'], ['Lo que cobrás por trabajos sueltos', 'Ingreso variable'], ['La boleta de la luz', 'Gasto']],
+     'El sueldo entra todos los meses por un monto parecido; los trabajos sueltos cambian; la luz es plata que sale.',
+     'Primero buscá el que es plata que sale.', 'Ingresos y gastos'),
+  TF('Si pagás con tarjeta, ese gasto no cuenta para tu presupuesto del mes.', False,
+     'Con tarjeta o en efectivo, es un gasto igual. Con la tarjeta, además, lo pagás después: hay que tenerlo en cuenta.',
+     'Revisá la idea clave de la tarjeta.', 'Ingresos y gastos'),
+
+  C('El saldo',
+    'El **saldo** del mes es la diferencia entre lo que entra y lo que sale:\n\n'
+    '**saldo = ingresos − gastos**\n\n'
+    'Por ejemplo, si en un mes cobrás $900.000 y gastás $820.000, tu saldo es de $80.000: eso es lo que te queda.',
+    facts=[('900000 - 820000', '80000')]),
+  CH('En un mes cobrás $750.000 y gastás $690.000. ¿Cuál es tu saldo?',
+     ['$60.000', '$40.000', '$160.000', '$1.440.000'], 0,
+     'El saldo es ingresos menos gastos: $750.000 − $690.000 = $60.000.',
+     'Restá los gastos a los ingresos.', 'Saldo', calc='750000 - 690000'),
+  FI('Completá la cuenta del saldo.', ['$70.000'], ['$930.000', '$7.000'],
+     '$500.000 − $430.000 = $70.000. Si sumaras, te daría $930.000, pero el saldo es una resta.',
+     'El saldo es una resta.', 'Saldo',
+     text='Ingresos $500.000 − gastos $430.000 = saldo de ___', calc='500000 - 430000'),
+
+  C('Saldo positivo y negativo',
+    'Si el saldo es **positivo**, te sobró dinero: podés ahorrarlo o usarlo para una meta.\n\n'
+    'Si es **negativo**, gastaste más de lo que entró, y esa diferencia salió de algún lado: de tus ahorros, de un préstamo o de la tarjeta de crédito. Por ejemplo, con ingresos de $600.000 y gastos de $650.000, te faltaron $50.000.\n\n'
+    'Un mes negativo puede pasar. Varios seguidos son una señal de que algo hay que cambiar.',
+    facts=[('650000 - 600000', '50000')]),
+  TF('Con ingresos de $600.000 y gastos de $650.000, te faltan $50.000.', True,
+     'Los gastos superan a los ingresos por $650.000 − $600.000 = $50.000: el saldo es negativo.',
+     '¿Qué es más grande, lo que entra o lo que sale?', 'Saldo', calc=('650000 - 600000', 50000)),
+  CH('Tu saldo del mes fue negativo. ¿Qué quiere decir?',
+     ['Que gastaste más de lo que entró.', 'Que ahorraste dinero.', 'Que cobraste menos que el mes pasado.', 'Que no tuviste gastos.'], 0,
+     'Un saldo negativo indica que los gastos superaron a los ingresos. La diferencia salió de tus ahorros o de una deuda.',
+     'Negativo es menos que cero.', 'Saldo'),
+  ],
+  [
+  CH('¿Cuál de estos es un gasto?',
+     ['La cuota de una suscripción.', 'El sueldo.', 'Un pago que te hacen por un trabajo.', 'Un regalo en efectivo que recibís.'], 0,
+     'La suscripción es plata que sale. Las otras tres son plata que entra: ingresos.',
+     '¿Cuál saca plata de tu bolsillo?', 'Ingresos y gastos'),
+  TF('Un sueldo que cobrás todos los meses por el mismo monto es un ingreso fijo.', True,
+     'Llega siempre y por un monto parecido: es el ejemplo típico de ingreso fijo.',
+     'Fijo es lo que se repite igual.', 'Ingresos'),
+  CH('Cobrás $820.000 y tus gastos suman $790.000. ¿Cuánto te queda?',
+     ['$30.000', '$1.610.000', '$300.000', '$3.000'], 0,
+     '$820.000 − $790.000 = $30.000. Ojo con los ceros: $300.000 sería diez veces más.',
+     'Restá y contá bien los ceros.', 'Saldo', calc='820000 - 790000'),
+  FI('Completá: este mes tuviste dos ingresos.', ['$850.000'], ['$550.000', '$800.000'],
+     'Los ingresos se suman: $700.000 + $150.000 = $850.000.',
+     'Todo lo que entra se suma.', 'Ingresos',
+     text='Sueldo $700.000 + trabajo extra $150.000 = ingresos de ___', calc='700000 + 150000'),
+  TF('Si cobrás $1.000.000 y gastás $940.000, tu saldo es de $60.000.', True,
+     '$1.000.000 − $940.000 = $60.000. Es un saldo positivo: te sobró plata.',
+     'Restá los gastos a los ingresos.', 'Saldo', calc=('1000000 - 940000', 60000)),
+  MA('Uní cada mes con su saldo.',
+     [['Ingresos $500.000, gastos $450.000', 'Sobran $50.000'], ['Ingresos $500.000, gastos $520.000', 'Faltan $20.000'], ['Ingresos $500.000, gastos $400.000', 'Sobran $100.000']],
+     'En cada mes, restá los gastos a los ingresos. Si los gastos son más grandes, el saldo es negativo: faltó plata.',
+     'Fijate en cuál los gastos superan a los ingresos.', 'Saldo',
+     calc=['500000 - 450000', '520000 - 500000', '500000 - 400000']),
+  CH('¿Por qué conviene anotar también los gastos chicos?',
+     ['Porque son fáciles de olvidar y, sumados, pesan.', 'Porque son los más caros.', 'Porque se pagan con tarjeta.', 'Porque no cuentan en el saldo.'], 0,
+     'Los gastos chicos se olvidan fácil, pero se repiten y suman. Si no los anotás, tu saldo real va a ser menor que el que creés.',
+     'Pensá en lo que dice la tarjeta de los gastos.', 'Ingresos y gastos'),
+  TF('Si el saldo es negativo, la diferencia salió de algún lado, como tus ahorros o la tarjeta.', True,
+     'La plata que faltó tuvo que salir de algún lado: de lo que tenías guardado o de una deuda.',
+     'Gastaste más de lo que entró. ¿Con qué se pagó?', 'Saldo'),
+  ])
+
+
+L2 = L('fi1-02', 'Tipos de gastos',
+  'Distinguís gastos fijos, variables y hormiga, y calculás cuánto suman en un mes los gastos chicos de todos los días.',
+  ['Gastos fijos', 'Gastos variables y su promedio', 'Gastos hormiga', 'Cuánto suman en un mes'],
+  [
+  C('Gastos fijos',
+    'Los **gastos fijos** se repiten todos los meses por un monto parecido: el alquiler, las expensas, la cuota del colegio, el plan del celular, internet o la obra social.\n\n'
+    'Son los más fáciles de prever, porque sabés cuánto y cuándo los vas a pagar. Y como se repiten, cualquier ahorro en un gasto fijo se multiplica por doce en el año.'),
+  CH('¿Cuál de estos es un gasto fijo?',
+     ['El alquiler.', 'Una cena afuera.', 'Un regalo de cumpleaños.', 'Un arreglo del auto.'], 0,
+     'El alquiler se paga todos los meses por un monto parecido. Los otros aparecen de vez en cuando y cambian.',
+     '¿Cuál se repite igual todos los meses?', 'Gastos fijos'),
+  CH('Bajás tu plan de internet de $30.000 a $22.000 por mes. ¿Cuánto ahorrás en un año?',
+     ['$96.000', '$8.000', '$264.000', '$360.000'], 0,
+     'Ahorrás $30.000 − $22.000 = $8.000 por mes, y en 12 meses son $96.000.',
+     'Primero calculá el ahorro de un mes.', 'Gastos fijos', calc='(30000 - 22000) * 12'),
+
+  C('Gastos variables',
+    'Los **gastos variables** cambian de un mes a otro: el supermercado, la nafta, las salidas, la ropa o los regalos. Algunos son necesarios, como la comida, y otros son más fáciles de mover.\n\n'
+    'Para estimarlos, mirá lo que gastaste en los últimos tres meses y sacá el promedio: sumás los tres y dividís por 3. Si en el supermercado gastaste $180.000, $210.000 y $195.000, el promedio es de $195.000 por mes.',
+    facts=[('(180000 + 210000 + 195000) // 3', '195000')]),
+  TF('La nafta es un gasto variable.', True,
+     'Lo que gastás en nafta depende de cuánto uses el auto y de los precios: cambia de un mes a otro.',
+     '¿Gastás lo mismo en nafta todos los meses?', 'Gastos variables'),
+  FI('Completá el promedio de lo que gastaste en salidas.', ['$50.000'], ['$150.000', '$45.000'],
+     'Sumás los tres meses, $150.000, y dividís por 3: $50.000 por mes.',
+     'Sumá los tres meses y dividí por 3.', 'Gastos variables',
+     text='Salidas: $40.000, $60.000 y $50.000 en tres meses. Promedio por mes: ___', calc='(40000 + 60000 + 50000) / 3'),
+
+  C('Gastos hormiga',
+    'Los **gastos hormiga** son gastos chicos que se repiten casi sin pensarlo: el café de la mañana, una gaseosa, el delivery, una app que no usás. Por separado parecen nada; sumados, pesan.\n\n'
+    'Ejemplo: un café de $2.500 cada día hábil, unos 22 por mes, suma $55.000 por mes.\n\n'
+    'No se trata de prohibirte el café, sino de saber cuánto te cuesta y decidir si vale la pena.',
+    facts=[('2500 * 22', '55000')]),
+  CH('Comprás una gaseosa de $1.800 cinco días por semana. ¿Cuánto gastás en 4 semanas?',
+     ['$36.000', '$9.000', '$7.200', '$1.800'], 0,
+     'En una semana son $1.800 × 5 = $9.000, y en 4 semanas, $36.000.',
+     'Primero calculá una semana.', 'Gastos hormiga', calc='1800 * 5 * 4'),
+  TF('Un gasto hormiga es un gasto grande que hacés una vez por año.', False,
+     'Es al revés: es un gasto chico que se repite muy seguido, como un café diario.',
+     'Pensá en por qué se llaman hormiga.', 'Gastos hormiga'),
+
+  C('Cuánto suman',
+    'Para medir tus gastos hormiga, anotá durante una semana cada gasto chico, por menor que sea. Después multiplicá el total de la semana por 4 para tener una idea del mes.\n\n'
+    'Si en una semana sumaste $15.000 en gastos chicos, en un mes son unos $60.000, y en un año, $720.000.\n\n'
+    '> **Idea clave:** cambiar un hábito chico que se repite todos los días suele tener más efecto que un gran recorte una sola vez.',
+    facts=[('15000 * 4', '60000'), ('60000 * 12', '720000')]),
+  FI('Completá: en una semana gastaste $12.000 en gastos chicos. ¿Cuánto es en un mes?', ['$48.000'], ['$12.000', '$144.000'],
+     'Multiplicás la semana por 4: $12.000 × 4 = $48.000. $144.000 sería el año.',
+     'Un mes son unas 4 semanas.', 'Gastos hormiga',
+     text='En un mes: ___', calc='12000 * 4'),
+  OR('Ordená los pasos para medir tus gastos hormiga.',
+     ['Anotar cada gasto chico durante una semana.', 'Sumar el total de la semana.', 'Multiplicar ese total por 4.', 'Decidir cuáles vale la pena mantener.'],
+     'Primero se mide, después se calcula el mes y al final se decide. Sin anotar, no hay números para decidir.',
+     'Lo primero es anotar.', 'Gastos hormiga'),
+  ],
+  [
+  TF('Las expensas son un gasto fijo.', True,
+     'Se pagan todos los meses por un monto parecido, como el alquiler.',
+     '¿Se repiten todos los meses?', 'Gastos fijos'),
+  CH('¿Cuál de estos es un gasto variable?',
+     ['El supermercado.', 'El alquiler.', 'La cuota del colegio.', 'El plan del celular.'], 0,
+     'Lo que gastás en el supermercado cambia de un mes a otro. Los otros tres son gastos fijos.',
+     '¿Cuál cambia de un mes a otro?', 'Gastos variables'),
+  CH('Pedís delivery de $9.000 dos veces por semana. ¿Cuánto suma en 4 semanas?',
+     ['$72.000', '$18.000', '$36.000', '$9.000'], 0,
+     'En una semana son $9.000 × 2 = $18.000, y en 4 semanas, $72.000.',
+     'Primero calculá una semana.', 'Gastos hormiga', calc='9000 * 2 * 4'),
+  MA('Uní cada gasto con su tipo.',
+     [['El alquiler', 'Fijo'], ['El supermercado', 'Variable'], ['Un café al paso todos los días', 'Hormiga']],
+     'El alquiler se repite igual, el supermercado cambia de un mes a otro y el café diario es chico pero constante.',
+     'Empezá por el que se repite igual todos los meses.', 'Tipos de gastos'),
+  FI('Completá cuánto ahorrás en un año si dejás una suscripción de $6.000 por mes.', ['$72.000'], ['$6.000', '$60.000'],
+     'Un gasto fijo que dejás se ahorra todos los meses: $6.000 × 12 = $72.000.',
+     'Un año tiene 12 meses.', 'Gastos fijos',
+     text='Ahorro en un año: ___', calc='6000 * 12'),
+  TF('Si gastás $3.000 por día en café, en 30 días gastás $90.000.', True,
+     '$3.000 × 30 = $90.000. Un gasto chico de todos los días termina siendo un gasto grande en el mes.',
+     'Multiplicá por los días.', 'Gastos hormiga', calc=('3000 * 30', 90000)),
+  CH('¿Cómo conviene estimar un gasto variable, como el supermercado?',
+     ['Con el promedio de los últimos meses.', 'Con lo que gastaste un solo día.', 'Con lo que gastaste el mes más barato.', 'No se puede estimar.'], 0,
+     'El promedio de varios meses compensa los meses caros y los baratos, y da una idea realista.',
+     'Revisá la tarjeta de los gastos variables.', 'Gastos variables'),
+  TF('Bajar un gasto fijo te ahorra ese monto todos los meses.', True,
+     'Como se repite, el ahorro también se repite: se multiplica por doce en el año.',
+     'Los gastos fijos se repiten.', 'Gastos fijos'),
+  ])
+
+
+L3 = L('fi1-03', 'Necesidades y deseos',
+  'Separás lo que necesitás de lo que querés, esperás antes de comprar por impulso y medís cada gasto en horas de trabajo.',
+  ['Necesidades', 'Deseos', 'Esperar antes de comprar', 'Cuántas horas de trabajo cuesta'],
+  [
+  C('Necesidades',
+    'Una **necesidad** es algo sin lo que no podés vivir o trabajar bien: la vivienda, la comida, la salud, los servicios básicos y el transporte para ir a trabajar.\n\n'
+    'Ojo: dentro de una necesidad también hay deseos. Comer es una necesidad; comer afuera todos los días, no. Tener celular puede ser una necesidad; el modelo más nuevo, no.'),
+  CH('¿Cuál de estas es una necesidad?',
+     ['Pagar la luz.', 'Cambiar el celular por el modelo nuevo.', 'Sumar otra plataforma de series.', 'Un fin de semana en la costa.'], 0,
+     'La luz es un servicio básico. Las otras tres son deseos: lindos, pero podrías vivir sin ellos.',
+     '¿Sin cuál no podrías vivir bien?', 'Necesidades'),
+  TF('Si algo es una necesidad, cualquier versión de eso también lo es.', False,
+     'Comer es una necesidad, pero comer afuera todos los días es un deseo. Dentro de una necesidad hay versiones que son deseos.',
+     'Pensá en el ejemplo del celular.', 'Necesidades'),
+
+  C('Deseos',
+    'Un **deseo** es algo que querés pero sin lo que podrías vivir: salidas, viajes, ropa de marca, el último celular.\n\n'
+    'Los deseos no están mal: son parte de disfrutar tu plata. El problema aparece cuando se pagan antes que las necesidades, o con deuda.\n\n'
+    '> **Idea clave:** la pregunta no es “¿lo quiero?”, sino “¿lo necesito ahora, o lo puedo planear?”.'),
+  CH('¿Cuál de estos gastos es un deseo?',
+     ['Una campera de marca cuando ya tenés abrigo.', 'El alquiler.', 'Los remedios que te recetaron.', 'El boleto para ir a trabajar.'], 0,
+     'Si ya tenés abrigo, otra campera es un deseo. El alquiler, los remedios y el transporte al trabajo son necesidades.',
+     '¿Cuál podrías no comprar sin que pase nada grave?', 'Deseos'),
+  TF('Gastar en deseos siempre es un error.', False,
+     'Los deseos son parte de disfrutar tu plata. El problema es pagarlos antes que las necesidades o con deuda.',
+     'Revisá la tarjeta de los deseos.', 'Deseos'),
+
+  C('Esperar antes de comprar',
+    'Una herramienta simple para los deseos es la **regla de las 48 horas**: si ves algo que no tenías pensado comprar, esperá dos días antes de decidir.\n\n'
+    'Muchas compras por impulso pierden el encanto en ese tiempo. Y si después de esperar todavía lo querés, lo comprás con la cabeza fría y sabiendo de dónde sale la plata.\n\n'
+    'Para compras grandes podés esperar más: una semana o un mes.'),
+  OR('Ordená los pasos de la regla de las 48 horas.',
+     ['Ves algo que no tenías pensado comprar.', 'Esperás dos días sin comprarlo.', 'Te preguntás si todavía lo querés.', 'Si lo comprás, decidís de dónde sale la plata.'],
+     'Primero aparece el deseo, después esperás, y recién ahí decidís con la cabeza fría.',
+     'Lo que da nombre a la regla es la espera.', 'Esperar'),
+  TF('La regla de las 48 horas sirve para evitar compras por impulso.', True,
+     'Esperar dos días deja pasar el impulso: si lo seguís queriendo, lo comprás con un plan.',
+     '¿Qué pasa con las ganas después de dos días?', 'Esperar'),
+
+  C('Cuántas horas de trabajo cuesta',
+    'Otra forma de pensar un gasto es traducirlo a **horas de trabajo**. Primero calculás cuánto ganás por hora: lo que cobrás en el mes dividido por las horas que trabajás.\n\n'
+    'Si cobrás $960.000 y trabajás 160 horas por mes, ganás $6.000 por hora. Entonces unas zapatillas de $90.000 te cuestan 15 horas de trabajo.\n\n'
+    'Visto así, es más fácil decidir si algo vale la pena.',
+    facts=[('960000 // 160', '6000'), ('90000 // 6000', '15')]),
+  CH('Ganás $5.000 por hora. ¿Cuántas horas de trabajo cuesta una campera de $60.000?',
+     ['12 horas.', '6 horas.', '30 horas.', '120 horas.'], 0,
+     'Dividís el precio por lo que ganás por hora: $60.000 ÷ $5.000 = 12 horas.',
+     'Dividí el precio por lo que ganás en una hora.', 'Horas de trabajo', calc='60000 / 5000'),
+  FI('Completá cuánto ganás por hora.', ['$5.000'], ['$50.000', '$500'],
+     'Dividís lo que cobrás en el mes por las horas que trabajás: $800.000 ÷ 160 = $5.000.',
+     'Dividí el sueldo por las horas.', 'Horas de trabajo',
+     text='Cobrás $800.000 por mes y trabajás 160 horas. Por hora ganás ___', calc='800000 / 160'),
+  ],
+  [
+  TF('Los remedios que te recetaron son una necesidad.', True,
+     'La salud es una necesidad básica: los remedios recetados no son un gusto.',
+     '¿Podrías dejarlos sin que pase nada?', 'Necesidades'),
+  CH('Ves algo que no tenías pensado comprar. ¿Qué propone la regla de las 48 horas?',
+     ['Esperar dos días antes de decidir.', 'Comprarlo antes de que se agote.', 'Pagarlo en cuotas.', 'No comprarlo nunca.'], 0,
+     'La regla no prohíbe comprar: propone esperar dos días y decidir con la cabeza fría.',
+     '48 horas son dos días.', 'Esperar'),
+  CH('Ganás $8.000 por hora. ¿Cuántas horas de trabajo cuesta una cena de $40.000?',
+     ['5 horas.', '8 horas.', '32 horas.', '50 horas.'], 0,
+     '$40.000 ÷ $8.000 = 5 horas de trabajo.',
+     'Dividí el precio por lo que ganás por hora.', 'Horas de trabajo', calc='40000 / 8000'),
+  TF('Si cobrás $1.200.000 por mes y trabajás 200 horas, ganás $6.000 por hora.', True,
+     '$1.200.000 ÷ 200 = $6.000 por hora.',
+     'Dividí el sueldo por las horas.', 'Horas de trabajo', calc=('1200000 / 200', 6000)),
+  MA('Uní cada compra con las horas de trabajo que cuesta, si ganás $4.000 por hora.',
+     [['Un libro de $20.000', '5 horas'], ['Unas zapatillas de $80.000', '20 horas'], ['Un celular de $400.000', '100 horas']],
+     'En cada caso, dividís el precio por $4.000: 5, 20 y 100 horas.',
+     'Dividí cada precio por $4.000.', 'Horas de trabajo',
+     calc=['20000 / 4000', '80000 / 4000', '400000 / 4000']),
+  CH('¿Cuál es la mejor pregunta antes de comprar un deseo?',
+     ['¿Lo necesito ahora o lo puedo planear?', '¿Está en oferta?', '¿Lo tiene alguien que conozco?', '¿Me alcanza el límite de la tarjeta?'], 0,
+     'Que algo esté en oferta o que te alcance el límite no dice si te conviene. Planear un deseo te deja disfrutarlo sin deuda.',
+     'Revisá la idea clave de la tarjeta de los deseos.', 'Deseos'),
+  TF('Dentro de una necesidad, como comer, también puede haber deseos.', True,
+     'Comer es una necesidad; comer afuera todos los días es un deseo.',
+     'Pensá en el ejemplo de la comida.', 'Necesidades'),
+  FI('Completá la definición de deseo.', ['podrías'], ['no podrías', 'nunca'],
+     'Un deseo es algo que querés, pero sin lo que podrías vivir. Si no pudieras vivir sin eso, sería una necesidad.',
+     'La diferencia con una necesidad es que se puede vivir sin eso.', 'Deseos',
+     text='Un deseo es algo que querés, pero sin lo que ___ vivir.'),
+  ])
+
+LESSONS = [L1, L2, L3]

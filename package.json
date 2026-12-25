@@ -1,0 +1,19 @@
+{
+  "name": "sendero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sendero: cursos de lecciones cortas por niveles. App web, servidor y apps de Android e iOS.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "dev": "node scripts/build.js && node --env-file-if-exists=.env server/index.js",
+    "test": "node --test --test-concurrency=1 tests/server/*.test.js"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,38 @@
+# Sendero en Render: el servidor de la app (sitio, cuentas y sincronización) en un solo servicio.
+# Se carga desde Render con New > Blueprint, eligiendo este repositorio.
+# Lo que no está acá se completa en Render, en Environment, al crear el servicio:
+#   DATABASE_URL    la dirección de la base de Neon (Connection string, con ?sslmode=require)
+#   RESEND_API_KEY  la clave de Resend, para mandar el código por correo
+#   MAIL_FROM       el remitente, por ejemplo: Sendero <hola@tu-dominio.com>
+#   PUBLIC_URL      la dirección pública; si se deja vacía, se usa la de onrender.com
+#   REVIEW_LOGIN    opcional: la cuenta de prueba para la revisión de las tiendas (correo:código)
+#   NOINDEX         1 mientras el sitio está en prueba: los buscadores no lo muestran. Para el lanzamiento, 0.
+# Sin RESEND_API_KEY la app funciona igual, pero todavía no se pueden crear cuentas.
+# La compilación se detiene si app.config.json todavía tiene datos PENDIENTE: la política de privacidad los muestra.
+services:
+  - type: web
+    name: sendero
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm ci && npm run build -- --release
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: REVIEW_LOGIN
+        sync: false
+      - key: NOINDEX
+        sync: false

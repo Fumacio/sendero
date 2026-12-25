@@ -1,0 +1,206 @@
+/* HITO the brand's cairn of stones with an orange bandana: he points at the next step, thinks with you, cheers with facts
+   PILE one stone for each day you meet your goal; seven make a cairn that stays planted on your trail; a cuña holds the pile one day
+   COLOUR the drawings keep their own palette; every panel and text around them uses the theme variables, so light and dark both work */
+
+/* ---------- drawings and short moves ---------- */
+.hito{display:block;height:auto;max-width:100%;user-select:none;-webkit-user-drag:none}
+.hanim{display:inline-grid;vertical-align:top;flex:none}
+.hanim>img{grid-area:1/1;width:100%;height:auto;opacity:0;user-select:none;animation:hfr var(--t) steps(1,end) calc(var(--t) * var(--i))}
+.hanim>img:last-child{opacity:1;animation:hlast 1ms linear calc(var(--t) * var(--i)) backwards}
+@keyframes hfr{from,to{opacity:1}}
+@keyframes hlast{from,to{opacity:0}}
+
+/* Hito's speech bubble; .bub is the map's "Seguí acá" */
+.say{width:fit-content;max-width:100%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.4;font-weight:600;text-wrap:balance}
+.say.soft{padding:9px 14px;border-radius:16px 16px 16px 6px;background:var(--brandsoft)}
+.kick2{display:block;font-size:13px;line-height:1.4;font-weight:800;color:var(--brandink)}
+.kick3{justify-self:center;padding:3px 11px;border-radius:999px;background:var(--brandsoft);font-size:13px;line-height:1.4;font-weight:800;color:var(--brandink);margin-bottom:-10px}
+
+/* ---------- welcome ---------- */
+.whito{display:flex;align-items:flex-end;gap:10px;margin:-6px 0 -10px}
+.whito .hito{width:104px;flex:none}
+.whito .say{margin-bottom:58px;background:var(--brandsoft)}
+
+/* ---------- home: your week ---------- */
+.wk{display:grid;gap:16px;align-content:start;padding:20px}
+.wkh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wkh h2{font-size:22px;line-height:1.25;font-weight:800}
+.chip.fire{min-height:30px;padding:0 12px;font-size:14px;font-weight:800}
+.wks{border-radius:24px;background:var(--bg2);padding:14px 10px 6px;display:grid}
+.wks .say{margin:0 0 0 8px}
+.wks .wkp{width:300px;margin:0 auto}
+.wkd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%}
+.wday{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wday>span{font-size:12.5px;line-height:1.4;font-weight:700;color:var(--ink2)}
+.wday.today>span{font-weight:800;color:var(--brandink)}
+.wd{width:26px;height:26px;border-radius:99px;background:var(--bg3);display:grid;place-items:center;color:#fff}
+.wd.s{background:var(--brand)}
+.wd.w{background:var(--brandsoft)}
+.wd.w .hito{width:20px}
+.wd.now{border:2px dashed var(--brand);background:var(--brandsoft)}
+.wkl{padding:13px 16px;border-radius:18px;border:1.5px solid var(--line)}
+.wkl small{display:block;font-size:13px;line-height:1.4;font-weight:800;color:var(--ink2)}
+.wkl b{display:block;margin-top:2px;font-size:17px;line-height:1.35;font-weight:800}
+.wkt h3{font-size:21px;line-height:1.25;font-weight:800}
+.wkt p{margin-top:6px;font-size:15px;line-height:1.45}
+.wkn{font-size:14.5px;line-height:1.45}
+.wkb{display:grid;gap:10px}
+.wkb .btn{white-space:normal;text-align:center}
+.wkb .btn .hito{width:33px;flex:none}
+.wkf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-6px;font-size:14px}
+.wkf>span{display:inline-flex;align-items:center;gap:8px}
+.wkf .hito{width:27px}
+.wkf .link{min-height:40px;padding:6px 0}
+@media(max-width:1023px){.hgrid>.wk{order:-1}}
+
+/* a short note on top of home: cuñas that held the pile, a week planted, something new for Hito */
+.note{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 16px;border-radius:18px;background:var(--brandsoft)}
+.note>.hito{flex:none;width:44px}
+.note>div{flex:1}
+.note b{display:block;font-size:15.5px}
+.note small{display:block;font-size:13.5px;color:var(--ink2);line-height:1.4}
+.note .btn{flex:none}
+
+/* ---------- map milestones and the level card: Hito grows one stone per level ---------- */
+.msh{display:block;width:92px}
+.msh.off .hito{filter:grayscale(1);opacity:.45}
+.hlv{display:flex;align-items:center;gap:14px}
+.hlv .hito{width:78px;flex:none}
+.hlv b{display:block;font-size:17px;line-height:1.3}
+.hlv .mute{display:block;font-size:14px;line-height:1.4;margin-top:2px}
+
+/* ---------- lesson: while it is written, and after each answer ---------- */
+.lwait.hw{gap:12px}
+.lwait.hw .think{width:172px}
+.lwait.hw h1{margin-top:6px}
+.wbar{position:relative;display:block;width:160px;height:8px;border-radius:99px;background:var(--bg3);overflow:hidden;margin-top:8px}
+.wbar>i{position:absolute;top:0;left:-45%;width:45%;height:100%;border-radius:inherit;background:var(--h);animation:wbar 1.4s ease-in-out infinite}
+@keyframes wbar{to{left:100%}}
+.fbh{display:flex;align-items:center;gap:12px}
+.fbh>.hito,.fbh>.hanim{flex:none;width:64px}
+.fbh h3{font-size:21px;line-height:1.2}
+.fbh .why{margin-top:4px}
+.fbr{flex-wrap:wrap}
+.fbr .btn.okb,.fbr .btn.badb{flex:1 1 140px}
+
+/* ---------- celebrations ---------- */
+.hstage{display:grid;justify-items:center;gap:4px;padding-top:4px}
+.hstage .say{margin-bottom:2px}
+.hstage .scn{max-width:100%;height:auto !important;aspect-ratio:340/250}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.tiles>div{padding:10px 6px;border-radius:14px;background:var(--bg2);text-align:center;display:grid;gap:2px}
+.tiles b{font-size:20px;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums}
+.tiles span{font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stn .wkd{max-width:360px}
+.rwd{width:100%;max-width:420px;padding:12px 14px;border-radius:16px;background:var(--bg2);display:grid;gap:12px;text-align:left}
+.rwi{display:flex;align-items:center;gap:12px}
+.rwi .hito{width:36px;flex:none}
+.rwi b{display:block;font-size:15px}
+.rwi small{display:block;font-size:13px;color:var(--ink2);line-height:1.4}
+.rwt{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rwt b{font-size:14px}
+.rwt small{font-size:13px;color:var(--ink2)}
+.pbar.brandbar{margin-top:6px}
+.pbar.brandbar>i{background:var(--brand)}
+.wearc{display:flex;align-items:center;gap:14px}
+.wearc>div{flex:1}
+.wearc b{display:block;font-size:16px}
+.wearc .mute{display:block;font-size:14px;line-height:1.4}
+.wearc .hito{width:72px;flex:none}
+
+/* ---------- your trail ---------- */
+.trail{container-type:inline-size;overflow-x:auto;overflow-y:hidden;border-radius:20px;background:var(--bg2);scrollbar-width:thin;overscroll-behavior-x:contain}
+.trail .pano{width:auto;max-width:none;height:max(170px,22.87cqw);border-radius:0}
+.trail.big .pano{height:max(220px,22.87cqw)}
+.trail .pw{position:relative;width:max-content}
+.trail .pwv{position:absolute;height:auto;max-width:none;pointer-events:none}
+.trs{margin-top:10px;font-size:14px}
+.trv{max-width:980px;margin:0 auto;padding:20px max(18px,4vw) 64px;display:grid;gap:18px}
+.trv>.wkd{max-width:420px;justify-self:center}
+.how h2{font-size:20px}
+.howl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}
+.howl li{display:flex;align-items:center;gap:14px}
+.howl .hw{width:92px;flex:none;display:grid;place-items:center}
+.howl b{display:block;font-size:16px}
+.howl .mute{display:block;font-size:14.5px;line-height:1.45;margin-top:2px}
+
+/* ---------- Hito's wardrobe ---------- */
+#armario{scroll-margin-top:84px}
+.arm{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ai{display:grid;justify-items:center;align-content:start;text-align:center;gap:6px;padding:14px 10px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg)}
+.ai.on{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.ai .hito{width:104px}
+.ai.lock .hito{filter:grayscale(1);opacity:.42}
+.ai b{display:inline-flex;align-items:center;gap:5px;font-size:15px;line-height:1.3}
+.ai>small{font-size:13px;line-height:1.35;color:var(--ink2);min-height:2.7em}
+.ai .btn{min-height:36px;margin-top:2px}
+.ai .chip{margin-top:4px}
+.aip{width:100%;display:grid;gap:4px;padding:4px 8px 0}
+.aip small{font-size:12.5px;color:var(--ink2)}
+
+/* the sound switch inside a settings row */
+.switch.mini{width:auto;padding:4px;background:none;border-radius:99px}
+
+@media(prefers-reduced-motion:reduce){.wbar>i{left:28%}}
+
+/* ---------- the day's three challenges ---------- */
+.qc{gap:10px}
+.qch{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.qch h2{font-size:19px}
+.qs{font-size:14px;margin-top:-4px}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.qi{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center}
+.qi b{display:block;font-size:15px;line-height:1.3;font-weight:650}
+.qi .pbar{height:7px}
+.qi>small{font-size:13px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qk{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--bg2);color:var(--ink2)}
+.qi.ok .qk{background:var(--oksoft);color:var(--ok)}
+.qi.ok>small{color:var(--ok)}
+.qi.ok .pbar.brandbar>i{background:var(--ok)}
+.qi.now .qk{animation:qpop .55s cubic-bezier(.3,1.55,.5,1) both}
+.qi.now b{color:var(--ok)}
+@keyframes qpop{0%{transform:scale(.55)}100%{transform:scale(1)}}
+.qm{font-size:13.5px}
+.lend>.qc{justify-self:stretch;text-align:left}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- achievements: a medal in the colour of its step, four stones for the steps ---------- */
+.amed{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--bg2);color:var(--ink2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.amed.t1{background:light-dark(#f6e3d3,#4a2d19);color:light-dark(#8a4b1c,#f3bd8e)}
+.amed.t2{background:light-dark(#e6e9ee,#30353d);color:light-dark(#3f4a59,#d4dae3)}
+.amed.t3{background:light-dark(#fbedb8,#4a3a07);color:light-dark(#6e5100,#ffd75e)}
+.amed.t4{background:var(--brandfill);color:#fff}
+.achc .amed svg{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.ach.lock .amed svg{filter:grayscale(1);opacity:.55}
+.pips{display:inline-flex;gap:4px;align-items:center}
+.pips i{width:13px;height:9px;border-radius:50%;background:var(--bg3)}
+.pips i.on{background:var(--brand)}
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ach{display:grid;justify-items:center;align-content:start;text-align:center;gap:6px;padding:16px 10px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg)}
+.ach b{font-size:15px;line-height:1.3}
+.ach>small{font-size:13px;line-height:1.35;color:var(--ink2);min-height:2.7em}
+.ach .chip{margin-top:4px;justify-self:center}
+.achc{display:flex;align-items:center;gap:14px}
+.achc>div{flex:1}
+.achc b{display:block;font-size:16px}
+.achc .mute{display:block;font-size:14px;line-height:1.4}
+/* a streak milestone on the stone screen */
+.msc{display:flex;align-items:center;gap:14px;border:2px solid var(--brand)}
+.msc b{display:block;font-size:17px;line-height:1.35}
+.msc svg{flex:none}
+.lend>.msc{justify-self:stretch;text-align:left}
+
+/* ---------- review: nothing due today ---------- */
+.rvh.calm{background:var(--oksoft);color:var(--ink)}
+.rvh.calm .num{color:var(--ok);display:grid;place-items:center}
+.rvh.calm p{color:var(--ink2)}
+.rvh.calm .btn{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+
+/* ---------- the daily reminder and certificates ---------- */
+.rmd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rmd .inp{width:auto;min-height:40px;padding:6px 10px;border-radius:12px;font-variant-numeric:tabular-nums}
+.certb{justify-self:center}
+.certimg{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 8px 24px var(--shadow)}
+.certph{aspect-ratio:1600/1131;border-radius:12px;background:var(--bg2);display:grid;place-items:center;align-content:center;gap:10px}

@@ -1,0 +1,546 @@
+{
+ "areas": [
+  {
+   "id": "prog",
+   "name": "Programación",
+   "icon": "code"
+  },
+  {
+   "id": "idiomas",
+   "name": "Idiomas",
+   "icon": "lang"
+  },
+  {
+   "id": "negocios",
+   "name": "Negocios",
+   "icon": "chart"
+  }
+ ],
+ "courses": [
+  {
+   "id": "python",
+   "area": "prog",
+   "title": "Python desde cero",
+   "photo": "python",
+   "desc": "Aprendé a programar en Python sin saber nada de antes: de tu primera línea de código a programas que deciden, repiten y guardan datos en listas.",
+   "levels": [
+    {
+     "name": "Principiante",
+     "goal": "Escribir programas cortos que muestran datos, hacen cuentas, toman decisiones y repiten tareas.",
+     "file": "cursos/python/principiante.json",
+     "units": [
+      {
+       "title": "Primeros pasos",
+       "sessions": [
+        {
+         "id": "py1-01",
+         "title": "Tu primer programa",
+         "desc": "Escribís tus primeras líneas de Python: mostrar texto con print, usar comillas y dejar notas en el código.",
+         "points": [
+          "Qué es un programa",
+          "Mostrar texto con print()",
+          "El texto va entre comillas",
+          "Comentarios con #"
+         ]
+        },
+        {
+         "id": "py1-02",
+         "title": "Números y operaciones",
+         "desc": "Usás Python como calculadora: sumas, restas, divisiones y el orden en que se resuelven las cuentas.",
+         "points": [
+          "Números enteros y con decimales",
+          "Sumar, restar, multiplicar y dividir",
+          "División entera, resto y potencia",
+          "El orden de las operaciones y los paréntesis"
+         ]
+        },
+        {
+         "id": "py1-03",
+         "title": "Variables",
+         "desc": "Guardás datos con un nombre para usarlos después, y los cambiás cuando hace falta.",
+         "points": [
+          "Crear una variable con =",
+          "Reglas para los nombres",
+          "Cambiar el valor de una variable",
+          "Atajos como += y -="
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Texto y datos",
+       "sessions": [
+        {
+         "id": "py1-04",
+         "title": "Trabajar con texto",
+         "desc": "Unís textos, los repetís, contás sus caracteres y armás frases con datos usando f-strings.",
+         "points": [
+          "Unir textos con +",
+          "Repetir con * y contar con len()",
+          "Por qué texto + número da error",
+          "Armar frases con f-strings"
+         ]
+        },
+        {
+         "id": "py1-05",
+         "title": "Tipos de datos",
+         "desc": "Conocés los tipos básicos de Python, averiguás de qué tipo es un dato y lo convertís en otro.",
+         "points": [
+          "Los tipos int, float, str y bool",
+          "Averiguar el tipo con type()",
+          "Convertir con int(), float() y str()",
+          "Conversiones que dan error"
+         ]
+        },
+        {
+         "id": "py1-06",
+         "title": "Pedir datos con input",
+         "desc": "Hacés programas que le preguntan cosas a quien los usa y responden con lo que escribe.",
+         "points": [
+          "Leer lo que escribe la persona con input()",
+          "Mostrar una pregunta",
+          "input() siempre da texto",
+          "Convertir la respuesta en número"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Decisiones",
+       "sessions": [
+        {
+         "id": "py1-07",
+         "title": "Comparaciones",
+         "desc": "Comparás valores y obtenés True o False, la base para que un programa tome decisiones.",
+         "points": [
+          "Los valores True y False",
+          "Comparar con ==, !=, <, >, <= y >=",
+          "La diferencia entre = y ==",
+          "Comparar textos"
+         ]
+        },
+        {
+         "id": "py1-08",
+         "title": "Decidir con if y else",
+         "desc": "Tu programa elige qué hacer según una condición: si se cumple hace una cosa y, si no, otra.",
+         "points": [
+          "Ejecutar algo solo si se cumple una condición",
+          "Los dos puntos y la sangría",
+          "Qué hacer si no se cumple, con else",
+          "Decidir con lo que escribe la persona"
+         ]
+        },
+        {
+         "id": "py1-09",
+         "title": "Más caminos: elif, and, or y not",
+         "desc": "Elegís entre más de dos caminos con elif y combinás condiciones con and, or y not.",
+         "points": [
+          "Varias opciones con elif",
+          "Por qué importa el orden de las condiciones",
+          "Combinar condiciones con and y or",
+          "Dar vuelta una condición con not"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Repetir",
+       "sessions": [
+        {
+         "id": "py1-10",
+         "title": "Repetir con while",
+         "desc": "Repetís instrucciones mientras se cumpla una condición, sin escribirlas una y otra vez.",
+         "points": [
+          "Repetir con while",
+          "Contadores que avanzan o retroceden",
+          "Evitar los bucles infinitos",
+          "Repetir hasta que la persona escriba algo"
+         ]
+        },
+        {
+         "id": "py1-11",
+         "title": "Repetir con for y range",
+         "desc": "Repetís algo una cantidad fija de veces con for y range, y recorrés un texto letra por letra.",
+         "points": [
+          "Repetir varias veces con for y range()",
+          "range() empieza en 0",
+          "Elegir el inicio, el fin y el paso",
+          "Recorrer un texto letra por letra"
+         ]
+        },
+        {
+         "id": "py1-12",
+         "title": "Listas",
+         "desc": "Guardás varios datos en una sola variable, los buscás por su posición, agregás nuevos y los recorrés.",
+         "points": [
+          "Crear una lista con corchetes",
+          "Leer un elemento por su posición",
+          "Agregar con append() y contar con len()",
+          "Recorrer una lista con for"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Intermedio",
+     "goal": "Ordenar tu código con funciones, trabajar con diccionarios y leer y escribir archivos."
+    },
+    {
+     "name": "Avanzado",
+     "goal": "Manejar errores, usar clases y objetos y aprovechar los módulos de Python."
+    },
+    {
+     "name": "Experto",
+     "goal": "Escribir programas más grandes, con pruebas y buenas prácticas."
+    }
+   ]
+  },
+  {
+   "id": "ingles-viajar",
+   "area": "idiomas",
+   "title": "Inglés para viajar",
+   "photo": "londres",
+   "lang": "en",
+   "desc": "Las frases que vas a necesitar en el aeropuerto, el hotel, el restaurante y la calle, para moverte con confianza.",
+   "levels": [
+    {
+     "name": "Principiante",
+     "goal": "Presentarte, pedir indicaciones y resolver lo básico de un viaje.",
+     "file": "cursos/ingles-viajar/principiante.json",
+     "units": [
+      {
+       "title": "Primeros pasos",
+       "sessions": [
+        {
+         "id": "en1-01",
+         "title": "Saludar y despedirse",
+         "desc": "Saludás según la hora del día, respondés cuando te preguntan cómo estás y te despedís de forma amable.",
+         "points": [
+          "Hello y Hi",
+          "Saludos según la hora",
+          "Preguntar y responder cómo estás",
+          "Despedidas"
+         ]
+        },
+        {
+         "id": "en1-02",
+         "title": "Presentarte",
+         "desc": "Decís tu nombre y de dónde sos, preguntás lo mismo y usás las formas más comunes del verbo to be.",
+         "points": [
+          "Decir tu nombre: My name is, I am",
+          "Preguntar el nombre",
+          "Decir de dónde sos",
+          "Nice to meet you"
+         ]
+        },
+        {
+         "id": "en1-03",
+         "title": "Por favor, gracias y pedir ayuda",
+         "desc": "Usás las palabras de cortesía y las frases para cuando no entendés: pedir que repitan, que hablen más despacio o que te ayuden.",
+         "points": [
+          "Please y thank you",
+          "Excuse me y sorry",
+          "Cuando no entendés",
+          "Pedir ayuda"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "En el aeropuerto",
+       "sessions": [
+        {
+         "id": "en1-04",
+         "title": "Números y horarios",
+         "desc": "Entendés y decís números, la hora y los horarios de un vuelo, para no perderte el embarque.",
+         "points": [
+          "Los números del 0 al 20",
+          "Las decenas hasta el 100",
+          "Preguntar y decir la hora",
+          "Horarios de vuelos y puertas"
+         ]
+        },
+        {
+         "id": "en1-05",
+         "title": "Check-in y migraciones",
+         "desc": "Hacés el check-in, despachás el equipaje y respondés las preguntas típicas del control migratorio.",
+         "points": [
+          "El pasaporte y la tarjeta de embarque",
+          "Equipaje de mano y despachado",
+          "Las preguntas de migraciones",
+          "Cuánto tiempo te quedás"
+         ]
+        },
+        {
+         "id": "en1-06",
+         "title": "Dónde está",
+         "desc": "Preguntás dónde está algo y entendés las respuestas: a la izquierda, a la derecha, al lado o enfrente.",
+         "points": [
+          "Where is y where are",
+          "There is y there are",
+          "Izquierda, derecha y derecho",
+          "Al lado, enfrente, arriba y abajo"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Hotel y comida",
+       "sessions": [
+        {
+         "id": "en1-07",
+         "title": "En el hotel",
+         "desc": "Hacés el check-in con tu reserva, preguntás por el desayuno y el wifi, avisás si algo no funciona y dejás la habitación.",
+         "points": [
+          "Tengo una reserva",
+          "El desayuno, el wifi y la habitación",
+          "Avisar que algo no funciona",
+          "El check-out"
+         ]
+        },
+        {
+         "id": "en1-08",
+         "title": "En el restaurante",
+         "desc": "Pedís una mesa, preguntás por el menú, pedís la comida y la bebida, y pagás la cuenta con propina.",
+         "points": [
+          "Pedir una mesa",
+          "Pedir con I would like",
+          "Preguntar por el menú",
+          "La cuenta y la propina"
+         ]
+        },
+        {
+         "id": "en1-09",
+         "title": "Comprar y pagar",
+         "desc": "Preguntás precios, entendés cuánto cuesta algo, pagás con tarjeta o en efectivo y te probás ropa.",
+         "points": [
+          "How much is y how much are",
+          "Los precios en dólares y en libras",
+          "Pagar con tarjeta o en efectivo",
+          "Talles y probadores"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Moverse por la ciudad",
+       "sessions": [
+        {
+         "id": "en1-10",
+         "title": "Cómo llegar",
+         "desc": "Preguntás cómo llegar a un lugar y seguís las indicaciones: doblar, seguir derecho, cruzar y contar cuadras.",
+         "points": [
+          "How do I get to",
+          "Doblar y seguir derecho",
+          "Cuadras, esquinas y semáforos",
+          "Lejos o cerca"
+         ]
+        },
+        {
+         "id": "en1-11",
+         "title": "Colectivo, subte y tren",
+         "desc": "Usás el transporte público y los taxis: comprás el boleto, preguntás qué línea te sirve y dónde bajarte.",
+         "points": [
+          "Los medios de transporte",
+          "Comprar un boleto de ida o de ida y vuelta",
+          "Qué colectivo va a cada lugar",
+          "Subir, bajar y llegar a una dirección"
+         ]
+        },
+        {
+         "id": "en1-12",
+         "title": "Problemas y emergencias",
+         "desc": "Pedís ayuda si perdés algo, si te sentís mal o si tenés una emergencia, y sabés adónde ir.",
+         "points": [
+          "Perdí el pasaporte",
+          "Me siento mal",
+          "Una emergencia",
+          "La farmacia y el seguro de viaje"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Intermedio",
+     "goal": "Conversar con más soltura y resolver imprevistos durante el viaje."
+    }
+   ]
+  },
+  {
+   "id": "finanzas",
+   "area": "negocios",
+   "title": "Finanzas personales",
+   "photo": "ahorro",
+   "desc": "Armá un presupuesto, ahorrá con un objetivo y entendé cómo funcionan las tasas, la inflación y las inversiones más comunes.",
+   "levels": [
+    {
+     "name": "Principiante",
+     "goal": "Ordenar tus gastos, armar un presupuesto, ahorrar con un objetivo y entender lo básico de las deudas y la inflación.",
+     "file": "cursos/finanzas/principiante.json",
+     "units": [
+      {
+       "title": "Tu dinero hoy",
+       "sessions": [
+        {
+         "id": "fi1-01",
+         "title": "Ingresos y gastos",
+         "desc": "Separás lo que entra de lo que sale, calculás el saldo de tu mes y ves qué quiere decir que sea positivo o negativo.",
+         "points": [
+          "Qué es un ingreso",
+          "Qué es un gasto",
+          "El saldo: ingresos menos gastos",
+          "Saldo positivo y negativo"
+         ]
+        },
+        {
+         "id": "fi1-02",
+         "title": "Tipos de gastos",
+         "desc": "Distinguís gastos fijos, variables y hormiga, y calculás cuánto suman en un mes los gastos chicos de todos los días.",
+         "points": [
+          "Gastos fijos",
+          "Gastos variables y su promedio",
+          "Gastos hormiga",
+          "Cuánto suman en un mes"
+         ]
+        },
+        {
+         "id": "fi1-03",
+         "title": "Necesidades y deseos",
+         "desc": "Separás lo que necesitás de lo que querés, esperás antes de comprar por impulso y medís cada gasto en horas de trabajo.",
+         "points": [
+          "Necesidades",
+          "Deseos",
+          "Esperar antes de comprar",
+          "Cuántas horas de trabajo cuesta"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "El presupuesto",
+       "sessions": [
+        {
+         "id": "fi1-04",
+         "title": "Armar un presupuesto",
+         "desc": "Armás un presupuesto mensual en cuatro pasos: ingresos, gastos fijos, ahorro y gastos variables.",
+         "points": [
+          "Qué es un presupuesto",
+          "Los cuatro pasos",
+          "El ahorro también se presupuesta",
+          "Cuando el presupuesto no cierra"
+         ]
+        },
+        {
+         "id": "fi1-05",
+         "title": "La regla 50/30/20",
+         "desc": "Usás una guía simple para repartir tus ingresos: la mitad para necesidades, un 30 % para deseos y un 20 % para ahorro.",
+         "points": [
+          "Qué dice la regla 50/30/20",
+          "Calcular cada parte",
+          "Adaptarla a tu realidad",
+          "En qué parte va cada gasto"
+         ]
+        },
+        {
+         "id": "fi1-06",
+         "title": "Registrar y ajustar",
+         "desc": "Anotás tus gastos por categoría, comparás lo que planeaste con lo que pasó y ajustás el presupuesto del mes siguiente.",
+         "points": [
+          "Cómo registrar los gastos",
+          "Categorías",
+          "Comparar lo planeado con lo real",
+          "Ajustar sin culpa"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Ahorro",
+       "sessions": [
+        {
+         "id": "fi1-07",
+         "title": "Pagate primero",
+         "desc": "Entendés para qué sirve ahorrar y separás el ahorro apenas cobrás, en vez de esperar a que sobre a fin de mes.",
+         "points": [
+          "Para qué ahorrar",
+          "Pagate primero",
+          "Ahorro automático",
+          "Empezar con poco"
+         ]
+        },
+        {
+         "id": "fi1-08",
+         "title": "El fondo de emergencia",
+         "desc": "Armás un fondo para imprevistos: cuánto tiene que tener, dónde guardarlo y cuándo usarlo.",
+         "points": [
+          "Qué es un fondo de emergencia",
+          "Cuánto tiene que tener",
+          "Dónde guardarlo",
+          "Cuándo usarlo y cómo reponerlo"
+         ]
+        },
+        {
+         "id": "fi1-09",
+         "title": "Metas de ahorro",
+         "desc": "Convertís un deseo en una meta con monto y fecha, calculás cuánto ahorrar por mes y seguís tu avance.",
+         "points": [
+          "Metas concretas",
+          "Cuánto ahorrar por mes",
+          "Varias metas a la vez",
+          "Seguir el avance"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Deudas, intereses e inflación",
+       "sessions": [
+        {
+         "id": "fi1-10",
+         "title": "El interés",
+         "desc": "Entendés qué es el interés, calculás el interés simple de un préstamo y ves cómo crece el interés compuesto.",
+         "points": [
+          "Qué es el interés",
+          "Calcular el interés simple",
+          "El interés compuesto",
+          "El interés a tu favor y en tu contra"
+         ]
+        },
+        {
+         "id": "fi1-11",
+         "title": "La tarjeta de crédito",
+         "desc": "Entendés el resumen de la tarjeta, la diferencia entre pagar el total y el mínimo, las cuotas y el costo financiero total.",
+         "points": [
+          "Cómo funciona la tarjeta",
+          "Pago total y pago mínimo",
+          "Cuotas con y sin interés",
+          "El costo financiero total (CFT)"
+         ]
+        },
+        {
+         "id": "fi1-12",
+         "title": "La inflación",
+         "desc": "Entendés qué es la inflación, cómo te quita poder de compra y qué podés hacer para que tus ahorros no pierdan valor.",
+         "points": [
+          "Qué es la inflación",
+          "El poder de compra",
+          "Ganarle o no a la inflación",
+          "Cuidar tus ahorros"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Intermedio",
+     "goal": "Comparar tasas, cuidar tus ahorros de la inflación y conocer las inversiones más comunes."
+    }
+   ]
+  }
+ ]
+}
