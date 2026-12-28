@@ -18,8 +18,9 @@ function list(v) {
   return String(v || '').split(',').map(s => s.trim()).filter(Boolean);
 }
 
+/* REVIEW_LOGIN=correo:contraseña (de 6 a 128 caracteres, sin espacios; mejor una larga). code es esa contraseña */
 function review(v) {
-  const m = /^\s*([^\s:@]+@[^\s:@]+\.[^\s:@]+):(\d{6})\s*$/.exec(String(v || ''));
+  const m = /^\s*([^\s:@]+@[^\s:@]+\.[^\s:@]+):(\S{6,128})\s*$/.exec(String(v || ''));
   return m ? { email: m[1].toLowerCase(), code: m[2] } : null;
 }
 
@@ -44,8 +45,8 @@ function load(env = process.env) {
       from: env.MAIL_FROM || '',
       dir: env.MAIL_DIR ? path.resolve(env.MAIL_DIR) : ''
     },
-    /* una cuenta para quienes revisan la app en Google Play y en el App Store: entra con un código fijo, sin correo.
-       REVIEW_LOGIN=correo:código (6 números); sin la variable, no existe */
+    /* una cuenta para quienes revisan la app en Google Play y en el App Store: entra con una contraseña fija.
+       REVIEW_LOGIN=correo:contraseña; sin la variable, no existe */
     review: review(env.REVIEW_LOGIN),
     /* NOINDEX=1 mientras el sitio está en prueba: los buscadores no lo muestran (las páginas legales tienen el domicilio del responsable) */
     noindex: /^(1|true)$/i.test(String(env.NOINDEX || '')),
@@ -68,7 +69,7 @@ function load(env = process.env) {
   if (mail === 'resend' && (!cfg.mail.resendKey || !cfg.mail.from)) problems.push('Para enviar correos con Resend faltan RESEND_API_KEY y MAIL_FROM.');
   if (mail === 'file' && !cfg.mail.dir) problems.push('MAIL_PROVIDER=file necesita MAIL_DIR.');
   if (!Number.isInteger(cfg.legalVersion) || cfg.legalVersion < 1) problems.push('Falta legalVersion en app.config.json (la versión de los términos, desde 1).');
-  if (env.REVIEW_LOGIN && !cfg.review) problems.push('REVIEW_LOGIN tiene que ser correo:código, con un código de 6 números (por ejemplo revision@tu-dominio.com:418263).');
+  if (env.REVIEW_LOGIN && !cfg.review) problems.push('REVIEW_LOGIN tiene que ser correo:contraseña, con una contraseña de 6 a 128 caracteres sin espacios (por ejemplo revision@tu-dominio.com:Cumbre-4182).');
   cfg.problems = problems;
   return cfg;
 }

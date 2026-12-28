@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
 """Arma los niveles listos del catálogo y los verifica antes de escribir los archivos de la app.
 
-Cursos: Python desde cero, Inglés para viajar y Finanzas personales (el nivel Principiante de cada uno).
-Un curso cuyas unidades todavía no están escritas queda como "Próximamente" en el catálogo.
+Cursos: Python desde cero, Inglés para viajar y Finanzas personales, cada uno con 4 niveles de 12 lecciones
+(Principiante, Intermedio, Avanzado y Experto). Un nivel está listo cuando sus 4 unidades están escritas; los
+niveles se publican en orden, y un curso sin el primero queda como "Próximamente" en el catálogo.
 
 Qué comprueba:
 - Python: cada ejemplo de código de las tarjetas corre y muestra lo que dice la lección; en cada ejercicio,
   la respuesta marcada es correcta y ninguna otra opción también lo es (se ejecutan todas las opciones,
-  todas las combinaciones de piezas y todos los órdenes posibles);
+  todas las combinaciones de piezas y todos los órdenes posibles); en los de escribir código, la solución
+  pasa y lo que ya está escrito al empezar no;
 - Finanzas: cada cuenta que afirma una tarjeta o un ejercicio se rehace, y en los ejercicios con números
   solo la respuesta marcada da el resultado;
 - Inglés: la ortografía de las frases en inglés, y que cada ejercicio de ordenar tenga un solo comienzo
   (la única mayúscula) y un solo final (el único punto o signo de pregunta);
 - cada paso pasa por cleanStep de core.js tal como lo hará en la app, sin recortes;
-- el texto sigue la voz de la marca: sin signos de exclamación ni emojis, con voseo.
+- el texto sigue la voz de la marca: sin signos de exclamación ni emojis, con voseo;
+- cada lección tiene los ejercicios mínimos de su curso: 2 de escribir código en Python, uno de escuchar y uno
+  de diálogo o de escribir en inglés, y uno de hacer la cuenta (y como mucho un verdadero o falso) en finanzas,
+  tanto entre los 8 ejercicios como entre los 8 alternativos.
 
 Escribe cursos/catalogo.json, el archivo de cada nivel listo y una copia para revisar de cada curso en contenido/.
 Uso: python3 contenido/construir.py [--ortografia] [--borrador]
   --ortografia también lista las palabras en castellano que el diccionario no conoce, para revisarlas a mano.
   --borrador revisa también los cursos a medio escribir, con las unidades que ya existen, y no escribe ningún archivo.
+  --solo=py2 o --solo=py2_u1 revisa solo ese nivel o esa unidad, como borrador; los ejercicios repetidos entre niveles
+  se ven recién en la revisión completa.
 """
 import importlib, itertools, json, os, re, subprocess, sys
 
@@ -26,20 +33,33 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from autor import run, run_ns  # noqa: E402
+import tempfile  # noqa: E402
 
 errors, manual, styled = [], [], []
-DRAFT = '--borrador' in sys.argv
+SOLO = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--solo=')), None)
+DRAFT = '--borrador' in sys.argv or bool(SOLO)
 BLANK = re.compile(r'_{3,}')
 PERM_LIMIT = 20000
 
+LEVELS = ['Principiante', 'Intermedio', 'Avanzado', 'Experto']
 COURSES = [
-    {'id': 'python', 'prefix': 'py1', 'mods': ['py1_u1', 'py1_u2', 'py1_u3', 'py1_u4'], 'file': 'cursos/python/principiante.json',
-     'review': 'revision-python-principiante.md', 'title': 'Python desde cero', 'code': True, 'en': False},
-    {'id': 'ingles-viajar', 'prefix': 'en1', 'mods': ['en1_u1', 'en1_u2', 'en1_u3', 'en1_u4'], 'file': 'cursos/ingles-viajar/principiante.json',
-     'review': 'revision-ingles-principiante.md', 'title': 'Inglés para viajar', 'code': False, 'en': True},
-    {'id': 'finanzas', 'prefix': 'fi1', 'mods': ['fi1_u1', 'fi1_u2', 'fi1_u3', 'fi1_u4'], 'file': 'cursos/finanzas/principiante.json',
-     'review': 'revision-finanzas-principiante.md', 'title': 'Finanzas personales', 'code': False, 'en': False},
+    {'id': 'python', 'pre': 'py', 'rev': 'python', 'title': 'Python desde cero', 'code': True, 'en': False},
+    {'id': 'ingles-viajar', 'pre': 'en', 'rev': 'ingles', 'title': 'Inglés para viajar', 'code': False, 'en': True},
+    {'id': 'finanzas', 'pre': 'fi', 'rev': 'finanzas', 'title': 'Finanzas personales', 'code': False, 'en': False},
 ]
+# one entry per level: py1 to py4 and so on, each with its 4 units
+LEVEL_LIST = []
+for _c in COURSES:
+    for _i, _name in enumerate(LEVELS):
+        _p = f'{_c["pre"]}{_i + 1}'; _slug = _name.lower()
+        LEVEL_LIST.append({**_c, 'li': _i, 'level': _name, 'prefix': _p, 'mods': [f'{_p}_u{k}' for k in range(1, 5)],
+                           'file': f'cursos/{_c["id"]}/{_slug}.json', 'review': f'revision-{_c["rev"]}-{_slug}.md'})
+# the fewest of each kind in a lesson, among its 8 exercises and among its 8 alternatives
+MINIMUM = {
+    'python': lambda n: ['faltan ejercicios de escribir código (mínimo 2)'] if n['code'] < 2 else [],
+    'ingles-viajar': lambda n: (['falta un ejercicio de escuchar'] if n['listen'] < 1 else []) + (['falta un diálogo o un ejercicio de escribir'] if n['dialog'] + n['type'] < 1 else []),
+    'finanzas': lambda n: (['falta un ejercicio de hacer la cuenta'] if n['number'] < 1 else []) + (['hay más de un verdadero o falso'] if n['tf'] > 1 else []),
+}
 
 
 def bad(where, msg):
@@ -322,9 +342,104 @@ def check_calc(w, st, chk):
             vals.append(num(r))
         if len({round(x, 2) for x in vals if x is not None}) != len(vals):
             bad(w, 'dos pares dan el mismo número: se podrían cruzar')
+    elif t == 'number':
+        good, target = val(c)
+        if not good:
+            bad(w, f'la cuenta {c} da error'); return True
+        if abs(target - st['answer']) > (st.get('tol') if st.get('tol') is not None else max(0.005, abs(st['answer']) * 0.001)):
+            bad(w, f'la cuenta da {target:g} y la respuesta es {st["answer"]:g}')
     else:
         bad(w, f'calc no se usa en {t}')
     return True
+
+
+# ---------- the new kinds: write code, listen, a dialog, write the answer, a number, sort into groups ----------
+def tidy(s):
+    """what the app compares: each line without spaces at the end, and no empty lines at the end"""
+    return '\n'.join(ln.rstrip() for ln in str(s).replace('\r', '').split('\n')).rstrip('\n')
+
+
+def no_comments(src):
+    return '\n'.join(re.sub(r'(^|\s)#.*$', '', ln) for ln in src.split('\n'))
+
+
+def code_verdict(st, src):
+    """the same as PY.verdict in the app: (ok, why)"""
+    if not src.strip():
+        return False, 'vacío'
+    d = {}
+    out, err, _ = run_ns(src, st.get('stdin'), 200000, st.get('files'), st.get('tests'), d)
+    if err:
+        return False, f'{err} ({d.get("phase")}): {d.get("msg", "")}'
+    if st.get('expect') is not None and tidy(out) != tidy(st['expect']):
+        return False, f'muestra {tidy(out)!r} y se esperaba {tidy(st["expect"])!r}'
+    for m in st.get('must', []):
+        if not re.search(m['re'], no_comments(src)):
+            return False, f'no cumple {m["re"]!r}'
+    return True, ''
+
+
+def check_code(w, st, chk):
+    if st.get('expect') is None and not st.get('tests'):
+        bad(w, 'un ejercicio de código necesita expect o tests'); return True
+    ok, why = code_verdict(st, st['solution'])
+    if not ok:
+        bad(w, f'la solución no pasa: {why}')
+    ok, _ = code_verdict(st, st['code'])
+    if ok:
+        bad(w, 'lo que ya está escrito al empezar ya pasa el ejercicio')
+    for m in st.get('must', []):
+        try:
+            re.compile(m['re'])
+        except re.error as e:
+            bad(w, f'must {m["re"]!r} no es una expresión válida: {e}')
+        check_voice(w, 'must', m['msg'])
+    for k in chk.get('wrong', []):
+        if code_verdict(st, k)[0]: bad(w, f'una solución equivocada también pasa: {k!r}')
+    for k in chk.get('right', []):
+        ok, why = code_verdict(st, k)
+        if not ok: bad(w, f'otra solución correcta no pasa: {why}')
+    return True
+
+
+def check_dialog(w, st, chk):
+    gaps = [i for i, l in enumerate(st['chat']) if BLANK.search(l[1])]
+    if len(gaps) != 1:
+        bad(w, 'el diálogo tiene que tener una sola línea que falta')
+    if not 2 <= len(st['chat']) <= 6:
+        bad(w, 'el diálogo tiene que tener de 2 a 6 líneas')
+    if not 3 <= len(st['options']) <= 4:
+        bad(w, 'tiene que tener 3 o 4 opciones')
+    for who, line in st['chat']:
+        check_voice(w, 'quién habla', who)
+        check_voice(w, 'línea', line, True, True)
+    return False
+
+
+def check_type(w, st, chk):
+    if st.get('exact') and st.get('code'):
+        out, err = run(st['code'], chk.get('inputs'))
+        if err:
+            bad(w, f'el código da error: {err}'); return True
+        if '\n' in tidy(out):
+            bad(w, 'lo que muestra el programa tiene más de una línea: para escribirlo hace falta una sola')
+        if tidy(out) != st['accept'][0]:
+            bad(w, f'el programa muestra {tidy(out)!r} y la respuesta es {st["accept"][0]!r}')
+        return True
+    return False
+
+
+def check_classify(w, st, chk):
+    used = {x[1] for x in st['items']}
+    if used != set(range(len(st['cats']))):
+        bad(w, 'cada grupo tiene que tener al menos una cosa')
+    if not 3 <= len(st['items']) <= 6:
+        bad(w, 'tiene que tener de 3 a 6 cosas para clasificar')
+    for c in st['cats']:
+        check_voice(w, 'grupo', c)
+    for x in st['items']:
+        check_voice(w, 'cosa', x[0], True, True)
+    return False
 
 
 # ---------- English: spelling, and orders with one start and one end ----------
@@ -356,7 +471,11 @@ def es_known(w):
     return bool(m and ES_DICT.lookup(m.group(1) + m.group(2) + 'r'))
 
 EN_OK = {'ana', 'juan', 'argentina', 'argentinian', 'buenos', 'aires', 'rosario', 'mendoza', 'wi', 'fi', 'ok', 'usb',
-         'uk', 'usa', 'us', 'am', 'pm', 'smith', 'brown', 'tom', 'emma', 'ben', 'atm', 'boston', 'chicago'}
+         'uk', 'usa', 'us', 'am', 'pm', 'smith', 'brown', 'tom', 'emma', 'ben', 'atm', 'boston', 'chicago',
+         'miami', 'london', 'york', 'sydney', 'toronto', 'dublin',
+         # spelled the British way (the dictionary only knows the American one)
+         'colour', 'colours', 'favourite', 'centre', 'organise', 'programme', 'cheque', 'neighbour', 'realise', 'metre', 'metres', 'cv',
+         'ef', 'efset'}  # EF SET, the free English test named in the last lesson
 ITAL = re.compile(r'(?<![*\w])\*([^*\n]+)\*(?!\w)')
 WORD = re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:'[A-Za-z]+)?")
 I_WORDS = {'I', "I'm", "I'd", "I'll", "I've"}
@@ -386,8 +505,14 @@ def check_english(w, st, chk):
     for f in ('title', 'text', 'q', 'why', 'hint'):
         if isinstance(st.get(f), str):
             texts += [(m, True) for m in ITAL.findall(st[f])]
-    texts += [(o, False) for o in st.get('options', [])]
-    texts += [(x, False) for x in st.get('items', [])]
+    texts += [(o, st['type'] == 'dialog') for o in st.get('options', [])]
+    texts += [(x, False) for x in st.get('items', []) if isinstance(x, str)]
+    texts += [(x[0], False) for x in st.get('items', []) if isinstance(x, list)]
+    if st.get('say'):
+        texts.append((st['say'], True))
+    texts += [(BLANK.sub(' ', l[1]), True) for l in st.get('chat', [])]
+    if st['type'] == 'type' and not st.get('exact'):
+        texts += [(a, True) for a in st['accept']]
     texts += [(x, False) for p in st.get('pairs', []) for x in p]
     if st['type'] == 'fill':
         texts += [(st.get('text', ''), False)] + [(x, False) for x in st['blanks'] + st['extra']]
@@ -485,11 +610,31 @@ def check_lengths(w, st, en=False):
         bad(w, 'el texto de un completar se muestra en partes: no usar asteriscos')
     if len(st.get('code', '') if isinstance(st.get('code'), str) else '') > 1400:
         bad(w, 'el código pasa los 1400 caracteres')
+    if len(st.get('solution', '')) > 1400: bad(w, 'la solución pasa los 1400 caracteres')
+    if len(st.get('tests', '')) > 4000 or len(st.get('expect') or '') > 4000: bad(w, 'las pruebas o lo esperado pasan los 4000 caracteres')
+    if len(st.get('say', '')) > 200: bad(w, 'lo que se escucha pasa los 200 caracteres')
+    for l in st.get('chat', []):
+        if len(l[0]) > 30 or len(l[1]) > 200: bad(w, 'una línea del diálogo es demasiado larga')
+    for a in st.get('accept', []):
+        if len(a) > 200: bad(w, 'una respuesta aceptada pasa los 200 caracteres')
+    for c in st.get('cats', []):
+        if len(c) > 30: bad(w, 'un grupo pasa los 30 caracteres')
+    for x in st.get('items', []):
+        if isinstance(x, list) and len(x[0]) > 80: bad(w, 'una cosa para clasificar pasa los 80 caracteres')
+    for m in st.get('must', []):
+        if len(m['re']) > 120 or len(m['msg']) > 160: bad(w, 'un must es demasiado largo')
+    for k, v in (st.get('files') or {}).items():
+        if not re.fullmatch(r'[\w-]{1,30}\.(txt|csv)', k) or len(v) > 3000: bad(w, f'el archivo {k} no sirve: nombre simple .txt o .csv y hasta 3000 caracteres')
+    if len(st.get('files') or {}) > 3: bad(w, 'como mucho 3 archivos')
 
 
 KEYS = {'learn': {'type', 'title', 'text', 'code'}, 'choice': {'type', 'q', 'code', 'options', 'answer', 'why', 'hint', 'topic'},
         'tf': {'type', 'q', 'code', 'answer', 'why', 'hint', 'topic'}, 'fill': {'type', 'q', 'code', 'text', 'blanks', 'extra', 'why', 'hint', 'topic'},
-        'order': {'type', 'q', 'items', 'code', 'why', 'hint', 'topic'}, 'match': {'type', 'q', 'pairs', 'why', 'hint', 'topic'}}
+        'order': {'type', 'q', 'items', 'code', 'why', 'hint', 'topic'}, 'match': {'type', 'q', 'pairs', 'why', 'hint', 'topic'},
+        'code': {'type', 'q', 'code', 'solution', 'expect', 'tests', 'stdin', 'files', 'must', 'why', 'hint', 'topic'},
+        'listen': {'type', 'q', 'say', 'options', 'answer', 'why', 'hint', 'topic'}, 'dialog': {'type', 'q', 'chat', 'options', 'answer', 'why', 'hint', 'topic'},
+        'type': {'type', 'q', 'code', 'text', 'say', 'accept', 'exact', 'why', 'hint', 'topic'},
+        'number': {'type', 'q', 'code', 'text', 'answer', 'tol', 'unit', 'why', 'hint', 'topic'}, 'classify': {'type', 'q', 'cats', 'items', 'why', 'hint', 'topic'}}
 
 
 def check_step(w, st, course):
@@ -506,8 +651,12 @@ def check_step(w, st, course):
         check_voice(w, 'opción', o, en, True)
     for p in st.get('pairs', []):
         check_voice(w, 'par', p[0], en, True); check_voice(w, 'par', p[1], en, True)
-    for it in st.get('items', []) if not st.get('code') else []:
+    for it in st.get('items', []) if not st.get('code') and st['type'] == 'order' else []:
         check_voice(w, 'renglón', it, en, True)
+    for a in st.get('accept', []) if not st.get('exact') else []:
+        check_voice(w, 'respuesta', a, en, True)
+    if st['type'] in ('type', 'number') and st.get('text'):
+        check_voice(w, 'texto', st['text'], en, True)
     if st['type'] == 'fill' and 'text' in st:
         check_voice(w, 'texto', st['text'], en, True)
     if en:
@@ -552,6 +701,18 @@ def check_step(w, st, course):
         did = check_order(w, st, chk)
     elif t == 'match':
         did = check_match(w, st, chk)
+    elif t == 'code':
+        did = check_code(w, st, chk)
+    elif t in ('listen', 'dialog'):
+        if not 3 <= len(st['options']) <= 4: bad(w, 'tiene que tener 3 o 4 opciones')
+        if t == 'dialog': check_dialog(w, st, chk)
+    elif t == 'type':
+        did = check_type(w, st, chk)
+    elif t == 'number':
+        if st.get('unit') not in (None, '$', 'US$', '%'): bad(w, f'unidad desconocida: {st["unit"]}')
+        if course['id'] == 'finanzas' and 'calc' not in chk: bad(w, 'un ejercicio de hacer la cuenta necesita calc')
+    elif t == 'classify':
+        check_classify(w, st, chk)
     did = check_calc(w, st, chk) or did
     if chk.get('verify'):
         try:
@@ -565,7 +726,7 @@ def check_step(w, st, course):
         did = True
     if not did:
         manual.append(f'{w} ({t}): {q}')
-    if 'code' in st and t in ('choice', 'tf') and not did:
+    if 'code' in st and t in ('choice', 'tf', 'type', 'number') and isinstance(st.get('code'), str) and not did:
         bad(w, 'tiene código y nada lo ejecuta')
 
 
@@ -573,23 +734,47 @@ def public(st):
     return {k: v for k, v in st.items() if k != '_chk'}
 
 
-# ---------- read the lessons of each course that is written ----------
+# ---------- read the lessons of each level that is written ----------
 PATTERN = ['learn', 'ex', 'ex'] * 4
 built = []
-for course in COURSES:
+KEYS_SEEN = {}  # what tells two exercises apart in the review, per course, across its levels
+
+
+def ex_key(st):
+    """the same as SD.exKey in core.js"""
+    k = st.get('text') or (st['code'] if isinstance(st.get('code'), str) else '') or st.get('say') or ''
+    if not k and st['type'] == 'dialog': k = '/'.join(l[1] for l in st['chat'])
+    if not k and st['type'] == 'classify': k = '/'.join(x[0] for x in st['items'])
+    return st['type'] + '|' + st['q'] + '|' + k
+
+
+def kinds(exs):
+    n = {t: 0 for t in KEYS}
+    for st in exs: n[st['type']] += 1
+    return n
+
+
+stop = set()  # a course whose level is missing: the levels after it wait
+for lv in LEVEL_LIST:
+    if SOLO and not (lv['prefix'] == SOLO or SOLO.startswith(lv['prefix'] + '_')):
+        continue
     mods, missing = [], []
-    for m in course['mods']:
+    for m in lv['mods']:
+        if SOLO and '_' in SOLO and m != SOLO:
+            missing.append(m); continue
         try:
             mods.append(importlib.import_module(m))
         except ModuleNotFoundError as e:
             if e.name != m:
                 raise
             missing.append(m)
-    if missing and not (DRAFT and mods):
-        print(f'{course["title"]}: falta {missing[0]}.py, queda como "Próximamente".')
+    if not mods or (missing and not DRAFT) or (lv['id'] in stop and not DRAFT):
+        if lv['id'] not in stop and (mods or lv['li'] == 0):
+            print(f'{lv["title"]}, {lv["level"]}: falta {missing[0]}.py, queda como "Próximamente".')
+        stop.add(lv['id'])
         continue
     if missing:
-        print(f'{course["title"]}: borrador, faltan {", ".join(missing)}.')
+        print(f'{lv["title"]}, {lv["level"]}: borrador, faltan {", ".join(missing)}.')
     lessons, units = [], []
     for u in mods:
         if ITAL.search(u.UNIT) or '**' in u.UNIT or '`' in u.UNIT: bad(u.__name__, f'el nombre de la unidad se muestra sin formato: {u.UNIT!r}')
@@ -598,11 +783,12 @@ for course in COURSES:
             lessons.append(les)
             sessions.append({'id': les['id'], 'title': les['title'], 'desc': les['desc'], 'points': les['points']})
         units.append({'title': u.UNIT, 'sessions': sessions})
-    pre = course['prefix']
+    pre = lv['prefix']
     ids = [l['id'] for l in lessons]
-    if ids != [f'{pre}-{i:02d}' for i in range(1, 13)][:len(ids) if missing else 12]:
-        bad(course['id'], f'los ids no son {pre}-01 a {pre}-12: {ids}')
-    keys = {}
+    want = [f'{pre}-{i:02d}' for i in range(1, 13)]
+    if (ids != want and not missing) or (missing and not set(ids) <= set(want)) or len(set(ids)) != len(ids):
+        bad(lv['prefix'], f'los ids no son {pre}-01 a {pre}-12: {ids}')
+    keys = KEYS_SEEN.setdefault(lv['id'], {})
     for les in lessons:
         w0 = les['id']
         if len(les['desc']) > 240: bad(w0, 'la descripción pasa los 240 caracteres')
@@ -610,34 +796,40 @@ for course in COURSES:
         if not 1 <= len(les['points']) <= 4 or any(len(p) > 120 for p in les['points']): bad(w0, 'los puntos tienen que ser de 1 a 4, de hasta 120 caracteres')
         for f, v in [('título', les['title']), ('descripción', les['desc'])] + [('punto', p) for p in les['points']]:
             if ITAL.search(v) or '**' in v or '`' in v: bad(w0, f'{f}: se muestra como texto plano, sin formato: {v!r}')
-        check_voice(w0, 'descripción', les['desc'], course['en'])
-        check_voice(w0, 'título', les['title'], course['en'])
+        check_voice(w0, 'descripción', les['desc'], lv['en'])
+        check_voice(w0, 'título', les['title'], lv['en'])
         for p in les['points']:
-            check_voice(w0, 'punto', p, course['en'])
+            check_voice(w0, 'punto', p, lv['en'])
         shape = ['learn' if s['type'] == 'learn' else 'ex' for s in les['steps']]
         if shape != PATTERN: bad(w0, f'la lección no alterna tarjeta y dos ejercicios: {shape}')
         if len(les['alt']) != 8 or any(a['type'] == 'learn' for a in les['alt']): bad(w0, 'tiene que haber 8 ejercicios alternativos')
         exs = [s for s in les['steps'] if s['type'] != 'learn']
+        for what, group in (('los ejercicios', exs), ('los alternativos', les['alt'])):
+            for msg in MINIMUM[lv['id']](kinds(group)):
+                bad(w0, f'en {what} {msg}')
         for i, st in enumerate(les['steps']):
-            check_step(f'{w0} paso {i + 1}', st, course)
+            check_step(f'{w0} paso {i + 1}', st, lv)
         for i, st in enumerate(les['alt']):
-            check_step(f'{w0} alternativo {i + 1}', st, course)
+            check_step(f'{w0} alternativo {i + 1}', st, lv)
         for st in exs + les['alt']:
-            k = st['type'] + '|' + st['q'] + '|' + (st.get('text') or (st['code'] if isinstance(st.get('code'), str) else '') or '')
+            k = ex_key(st)
             if k in keys: bad(w0, f'dos ejercicios iguales para el repaso: {st["q"]} (también en {keys[k]})')
             keys[k] = w0
     level = [{'id': l['id'], 'steps': [public(s) for s in l['steps']], 'alt': [public(s) for s in l['alt']]} for l in lessons]
-    built.append({**course, 'mods_': mods, 'lessons': lessons, 'units': units, 'level': level})
+    built.append({**lv, 'mods_': mods, 'lessons': lessons, 'units': units, 'level_': level, 'draft': bool(missing)})
 
 # ---------- through core.js, the way the app will read them ----------
 NODE = r"""
 const fs = require('fs'), vm = require('vm');
 globalThis.window = {};
 vm.runInThisContext(fs.readFileSync(process.env.CORE_JS, 'utf8'));
-const SD = window.SD;
+vm.runInThisContext(fs.readFileSync(process.env.PYRUN_JS, 'utf8'));
+const SD = window.SD, PY = window.PY;
 const courses = JSON.parse(fs.readFileSync(0, 'utf8'));
 const out = { bad: [], styled: [] };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/* a number the way people write it here: 45.000 or 12,5 */
+const ar = n => { const [i, d] = Math.abs(n).toFixed(2).replace(/0+$/, '').replace(/\.$/, '').split('.'); return (n < 0 ? '-' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
 for (const { code, level } of courses) {
 const look = (w, s) => { const h = SD.inline(s); if (code && /<(em|strong)>/.test(h)) out.styled.push(w + ': ' + h); if (/[*`]/.test(h.replace(/<code>[\s\S]*?<\/code>/g, ''))) out.bad.push(w + ': quedan marcas sin convertir: ' + h); };
 for (const les of level) {
@@ -645,14 +837,30 @@ for (const les of level) {
     const w = les.id + ' ' + name + ' ' + (i + 1);
     const c = SD.cleanStep(st, code);
     if (!c) { out.bad.push(w + ': cleanStep lo descarta'); return; }
-    for (const k of ['title', 'text', 'q', 'why', 'hint', 'topic', 'options', 'answer', 'blanks', 'pairs'])
-      if (st[k] !== undefined && !same(c[k], st[k])) out.bad.push(w + ': cleanStep cambia ' + k);
+    for (const k of ['title', 'text', 'q', 'why', 'hint', 'topic', 'options', 'answer', 'blanks', 'pairs', 'solution', 'expect', 'tests', 'stdin', 'files', 'must', 'say', 'chat', 'accept', 'cats', 'items', 'unit', 'tol'])
+      if (st[k] !== undefined && st[k] !== null && !(st.type === 'order' && k === 'items') && !same(c[k], st[k])) out.bad.push(w + ': cleanStep cambia ' + k);
     if (st.type === 'fill' && st.code && !same(c.code, st.code)) out.bad.push(w + ': cleanStep cambia el código');
     if (st.type === 'fill' && !same(c.extra, st.extra.filter((x, j, a) => a.indexOf(x) === j && !st.blanks.includes(x)))) out.bad.push(w + ': cleanStep cambia las piezas de más');
     if (st.type === 'order' && (!same(c.items, st.items) || !!c.mono !== !!st.code)) out.bad.push(w + ': cleanStep cambia los renglones');
-    if (st.type !== 'learn' && st.code && st.type !== 'order' && st.type !== 'fill' && c.code !== st.code) out.bad.push(w + ': cleanStep cambia el código');
+    if (st.type !== 'learn' && typeof st.code === 'string' && st.type !== 'order' && st.type !== 'fill' && (c.code || '') !== st.code) out.bad.push(w + ': cleanStep cambia el código');
     if (st.type === 'learn') { const h = SD.md(st.text) + SD.inline(st.title || ''); if (/[*`]/.test(h.replace(/<code>[\s\S]*?<\/code>/g, ''))) out.bad.push(w + ': quedan marcas sin convertir en la tarjeta'); }
     else { look(w + ' consigna', st.q); look(w + ' explicación', st.why); look(w + ' pista', st.hint); (st.options || []).forEach((o, j) => look(w + ' opción ' + (j + 1), o)); }
+    /* the checks of the app, with its own regular expressions and its own way of comparing */
+    if (st.type === 'code') {
+      for (const m of c.must || []) {
+        let re; try { re = new RegExp(m.re); } catch { out.bad.push(w + ': must no es una expresión válida en la app: ' + m.re); continue; }
+        if (!re.test(PY.verdict ? st.solution.split('\n').map(l => l.replace(/(^|\s)#.*$/, '')).join('\n') : st.solution)) out.bad.push(w + ': la solución no cumple must en la app: ' + m.re);
+      }
+    }
+    if (st.type === 'type') {
+      for (const a of st.accept) if (!SD.typedOk(c, a)) out.bad.push(w + ': la app no acepta la respuesta ' + a);
+      const q = SD.said(st.q + ' ' + (st.text || ''));
+      if (!st.exact && st.accept.some(a => SD.said(a).length > 3 && q.includes(SD.said(a)))) out.bad.push(w + ': la consigna ya dice la respuesta');
+    }
+    if (st.type === 'number') {
+      for (const v of [String(st.answer), ar(st.answer)]) if (!SD.numOk(c, v)) out.bad.push(w + ': la app no acepta ' + v);
+      if (SD.numOk(c, String(st.answer * 1.1 + 1))) out.bad.push(w + ': la tolerancia acepta un número un 10 % más grande');
+    }
   });
   for (const set of [0, 1]) {
     const steps = SD.lessonSet(les, set, code);
@@ -664,8 +872,9 @@ for (const les of level) {
 console.log(JSON.stringify(out));
 """
 if built:
-    res = subprocess.run(['node', '-e', NODE], input=json.dumps([{'code': b['code'], 'level': b['level']} for b in built], ensure_ascii=False),
-                         capture_output=True, text=True, encoding='utf-8', env={**os.environ, 'CORE_JS': os.path.join(ROOT, 'core.js')})
+    res = subprocess.run(['node', '-e', NODE], input=json.dumps([{'code': b['code'], 'level': b['level_']} for b in built], ensure_ascii=False),
+                         capture_output=True, text=True, encoding='utf-8',
+                         env={**os.environ, 'CORE_JS': os.path.join(ROOT, 'core.js'), 'PYRUN_JS': os.path.join(ROOT, 'pyrun.js')})
     if res.returncode:
         bad('node', res.stderr.strip()[:2000])
     else:
@@ -680,36 +889,40 @@ CATALOG = {
         {'id': 'negocios', 'name': 'Negocios', 'icon': 'chart'},
     ],
     'courses': [
-        {'id': 'python', 'area': 'prog', 'title': 'Python desde cero', 'photo': 'python',
-         'desc': 'Aprendé a programar en Python sin saber nada de antes: de tu primera línea de código a programas que deciden, repiten y guardan datos en listas.',
+        {'id': 'python', 'area': 'prog', 'title': 'Python desde cero', 'photo': 'python', 'py': True,
+         'desc': 'Aprendé a programar en Python sin saber nada de antes: de tu primera línea de código a programas completos con funciones, archivos, clases y pruebas. Escribís y ejecutás código en la app.',
          'levels': [
              {'name': 'Principiante', 'goal': 'Escribir programas cortos que muestran datos, hacen cuentas, toman decisiones y repiten tareas.'},
-             {'name': 'Intermedio', 'goal': 'Ordenar tu código con funciones, trabajar con diccionarios y leer y escribir archivos.'},
-             {'name': 'Avanzado', 'goal': 'Manejar errores, usar clases y objetos y aprovechar los módulos de Python.'},
-             {'name': 'Experto', 'goal': 'Escribir programas más grandes, con pruebas y buenas prácticas.'},
+             {'name': 'Intermedio', 'goal': 'Ordenar tu código con funciones y trabajar a fondo con listas, texto y diccionarios.'},
+             {'name': 'Avanzado', 'goal': 'Manejar errores, usar módulos, leer y escribir archivos y crear tus propias clases.'},
+             {'name': 'Experto', 'goal': 'Escribir código más claro, probarlo y armar programas completos con algoritmos clásicos.'},
          ]},
-        {'id': 'ingles-viajar', 'area': 'idiomas', 'title': 'Inglés para viajar', 'photo': 'viaje', 'lang': 'en',
-         'desc': 'Las frases que vas a necesitar en el aeropuerto, el hotel, el restaurante y la calle, para moverte con confianza.',
+        {'id': 'ingles-viajar', 'area': 'idiomas', 'title': 'Inglés para viajar', 'photo': 'londres', 'lang': 'en',
+         'desc': 'Las frases que vas a necesitar en el aeropuerto, el hotel, el restaurante y la calle, y después conversaciones de verdad: escuchás, completás diálogos y escribís en inglés.',
          'levels': [
              {'name': 'Principiante', 'goal': 'Presentarte, pedir indicaciones y resolver lo básico de un viaje.'},
-             {'name': 'Intermedio', 'goal': 'Conversar con más soltura y resolver imprevistos durante el viaje.'},
+             {'name': 'Intermedio', 'goal': 'Planear un viaje, moverte por la ciudad y contar lo que hiciste.'},
+             {'name': 'Avanzado', 'goal': 'Comparar opciones, reclamar cuando algo sale mal y resolver temas de salud y seguridad.'},
+             {'name': 'Experto', 'goal': 'Entender anuncios y conversaciones reales y arreglártelas solo en cualquier imprevisto.'},
          ]},
         {'id': 'finanzas', 'area': 'negocios', 'title': 'Finanzas personales', 'photo': 'ahorro',
-         'desc': 'Armá un presupuesto, ahorrá con un objetivo y entendé cómo funcionan las tasas, la inflación y las inversiones más comunes.',
+         'desc': 'Armá un presupuesto, ahorrá con un objetivo y entendé cómo funcionan las tasas, la inflación, el crédito y las inversiones más comunes, con cuentas reales.',
          'levels': [
              {'name': 'Principiante', 'goal': 'Ordenar tus gastos, armar un presupuesto, ahorrar con un objetivo y entender lo básico de las deudas y la inflación.'},
-             {'name': 'Intermedio', 'goal': 'Comparar tasas, cuidar tus ahorros de la inflación y conocer las inversiones más comunes.'},
+             {'name': 'Intermedio', 'goal': 'Usar bien los bancos y los pagos digitales, entender tu recibo de sueldo, pedir crédito con cuidado y proteger tu plata.'},
+             {'name': 'Avanzado', 'goal': 'Comparar tasas contra la inflación y conocer los instrumentos de inversión más comunes, con sus riesgos.'},
+             {'name': 'Experto', 'goal': 'Planear metas grandes y el retiro, ordenar las cuentas de un emprendimiento y decidir mejor con tu plata.'},
          ]},
     ],
 }
-ready = {b['id']: b for b in built}
 for k in CATALOG['courses']:
-    b = ready.get(k['id'])
-    if b:
-        k['levels'][0].update({'file': b['file'], 'units': b['units']})
-    else:
+    mine = [b for b in built if b['id'] == k['id'] and not b['draft']]
+    for b in mine:
+        k['levels'][b['li']].update({'file': b['file'], 'units': b['units']})
+    if not mine:
         k['soon'] = True
     check_voice('catálogo ' + k['id'], 'descripción', k['desc'])
+    if len(k['desc']) > 300: bad('catálogo ' + k['id'], 'la descripción pasa los 300 caracteres')
     for l in k['levels']:
         check_voice('catálogo ' + k['id'], 'meta', l['goal'])
 
@@ -734,7 +947,7 @@ if errors:
 
 if DRAFT:
     for b in built:
-        print(f'{b["title"]}: {len(b["lessons"])} lecciones revisadas, sin problemas.')
+        print(f'{b["title"]}, {b["level"]}: {len(b["lessons"])} lecciones revisadas, sin problemas.')
     print('Borrador: no se escribió ningún archivo.')
     sys.exit(0)
 
@@ -744,9 +957,11 @@ def md_step(st, n):
     t = st['type']
     q = f'**{n}. {st["q"]}**'
     body = []
-    if st.get('code') and isinstance(st['code'], str) and t != 'fill':
+    if st.get('code') and isinstance(st['code'], str) and t not in ('fill', 'code'):
         body.append('```python\n' + st['code'] + '\n```')
-    if t == 'choice':
+    if t in ('choice', 'listen', 'dialog'):
+        if t == 'listen': body.append(f'Se escucha: *{st["say"]}*')
+        if t == 'dialog': body.append('\n'.join(f'> **{a}:** {b}' for a, b in st['chat']))
         body.append('\n'.join(f'- {"**[correcta]** " if i == st["answer"] else ""}{o}' for i, o in enumerate(st['options'])))
     elif t == 'tf':
         body.append('Respuesta: **' + ('Verdadero' if st['answer'] else 'Falso') + '**')
@@ -758,17 +973,35 @@ def md_step(st, n):
         body.append('Orden correcto:\n\n' + ('```python\n' + '\n'.join(st['items']) + '\n```' if st.get('code') else '\n'.join(f'{i + 1}. {x}' for i, x in enumerate(st['items']))))
     elif t == 'match':
         body.append('\n'.join(f'- `{a}` con {b}' for a, b in st['pairs']))
+    elif t == 'code':
+        if st['code']: body.append('Ya escrito al empezar:\n\n```python\n' + st['code'] + '\n```')
+        if st.get('stdin'): body.append('Datos para input(): ' + ', '.join(f'`{x}`' for x in st['stdin']))
+        for k, v in (st.get('files') or {}).items(): body.append(f'Archivo `{k}`:\n\n```\n{v}\n```')
+        body.append('Una solución:\n\n```python\n' + st['solution'] + '\n```')
+        if st.get('expect') is not None: body.append('Tiene que mostrar:\n\n```\n' + st['expect'].rstrip('\n') + '\n```')
+        if st.get('tests'): body.append('Pruebas:\n\n```python\n' + st['tests'] + '\n```')
+        for m in st.get('must', []): body.append(f'Tiene que cumplir `{m["re"]}`: {m["msg"]}')
+    elif t == 'type':
+        if st.get('say'): body.append(f'Se escucha: *{st["say"]}*')
+        if st.get('text'): body.append(st['text'])
+        body.append(('Respuesta exacta: ' if st.get('exact') else 'Respuestas que valen: ') + ', '.join(f'`{a}`' for a in st['accept']))
+    elif t == 'number':
+        if st.get('text'): body.append(st['text'])
+        body.append(f'Respuesta: **{st["answer"]:g}**' + (f' {st["unit"]}' if st.get('unit') else '') + (f' (tolerancia {st["tol"]:g})' if st.get('tol') is not None else ''))
+    elif t == 'classify':
+        body.append('\n'.join(f'- {x[0]}: **{st["cats"][x[1]]}**' for x in st['items']))
     body.append(f'Explicación: {st["why"]}\n\nPista: {st["hint"]}')
     return q + '\n\n' + '\n\n'.join(body)
 
 
-KIND = {'choice': 'elegir', 'tf': 'verdadero o falso', 'fill': 'completar', 'order': 'ordenar', 'match': 'unir pares'}
+KIND = {'choice': 'elegir', 'tf': 'verdadero o falso', 'fill': 'completar', 'order': 'ordenar', 'match': 'unir con flechas', 'code': 'escribir código',
+        'listen': 'escuchar', 'dialog': 'completar el diálogo', 'type': 'escribir la respuesta', 'number': 'hacer la cuenta', 'classify': 'clasificar'}
 for b in built:
     os.makedirs(os.path.dirname(os.path.join(ROOT, b['file'])), exist_ok=True)
     with open(os.path.join(ROOT, b['file']), 'w', encoding='utf-8') as f:
-        f.write('[\n' + ',\n'.join(json.dumps(l, ensure_ascii=False, separators=(',', ':')) for l in b['level']) + '\n]\n')
+        f.write('[\n' + ',\n'.join(json.dumps(l, ensure_ascii=False, separators=(',', ':')) for l in b['level_']) + '\n]\n')
     # a readable copy for review
-    doc = [f'# {b["title"]} · Principiante', '',
+    doc = [f'# {b["title"]} · {b["level"]}', '',
            'Copia para revisar las 12 lecciones. Cada lección tiene 4 tarjetas y 8 ejercicios; los 8 ejercicios alternativos aparecen cuando la lección se repite.', '']
     for u in b['mods_']:
         doc += [f'## Unidad: {u.UNIT}', '']
@@ -794,6 +1027,6 @@ with open(os.path.join(ROOT, 'cursos', 'catalogo.json'), 'w', encoding='utf-8') 
 for b in built:
     ls = b['lessons']
     total = sum(len([s for s in l['steps'] if s['type'] != 'learn']) + len(l['alt']) for l in ls)
-    mine = len([m for m in manual if m.split(' ')[0].startswith(b['prefix'])])
-    print(f'{b["title"]}: {len(ls)} lecciones, {sum(1 for l in ls for s in l["steps"] if s["type"] == "learn")} tarjetas, {total} ejercicios; {mine} revisados a mano.')
+    mine = len([m for m in manual if m.split(' ')[0].startswith(b['prefix'] + '-')])
+    print(f'{b["title"]}, {b["level"]}: {len(ls)} lecciones, {sum(1 for l in ls for s in l["steps"] if s["type"] == "learn")} tarjetas, {total} ejercicios; {mine} revisados a mano.')
 print('Listo.')

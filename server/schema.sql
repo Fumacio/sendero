@@ -11,6 +11,8 @@ create table if not exists users (
 -- (al aceptarlos también consiente que sus datos se guarden en servidores de los Estados Unidos)
 alter table users add column if not exists legal_version int;
 alter table users add column if not exists legal_at timestamptz;
+-- la contraseña, como s1$sal$hash (scrypt); vacía en las cuentas viejas que entraban solo con un código por correo
+alter table users add column if not exists pw text;
 
 -- una fila por dispositivo con la sesión iniciada; se guarda el hash del token, nunca el token
 create table if not exists sessions (

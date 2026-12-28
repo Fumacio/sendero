@@ -16,10 +16,12 @@ const TYPES = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.wasm': 'application/wasm',
+  '.zip': 'application/zip'
 };
-/* lo que cambia con cada versión se revalida siempre; fotos, letras e íconos se guardan una semana */
-const LONG = /^\/(fonts|fotos|marca|icons)\//;
+/* lo que cambia con cada versión se revalida siempre; fotos, letras, íconos y Python se guardan una semana */
+const LONG = /^\/(fonts|fotos|marca|icons|py)\//;
 
 function serveStatic(dir) {
   const root = path.resolve(dir);

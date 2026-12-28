@@ -13,7 +13,7 @@ La guía paso a paso para ponerla en línea y subirla a Google Play está en [PU
 | `contenido/` | El texto de los cursos (en Python) y el programa que los revisa y arma. No se publica |
 | `fonts/`, `fotos/`, `marca/` | Letras, fotos de los cursos (de dónde sale cada una: `fotos/FUENTES.md`), logo e íconos |
 | `legal/` | Política de privacidad, términos y condiciones, licencias y créditos, cómo borrar la cuenta y la página de error 404. El armado les pone los datos de `app.config.json` |
-| `server/` | El servidor (Node y Postgres): entrar con un código por correo, sincronizar el progreso, borrar la cuenta y servir la app |
+| `server/` | El servidor (Node y Postgres): cuentas con correo y contraseña, recuperar la contraseña con un código por correo, sincronizar el progreso, borrar la cuenta y servir la app |
 | `scripts/build.js` | Arma lo que se publica: `dist/web` para el servidor y `mobile/www` para las apps |
 | `scripts/iconos.js` | Dibuja los íconos y pantallas de inicio a partir del logo |
 | `mobile/` | El proyecto de Capacitor, con `android/` (Android Studio) e `ios/` (Xcode) |
@@ -28,7 +28,7 @@ La guía paso a paso para ponerla en línea y subirla a Google Play está en [PU
 ## Cómo funciona
 
 - La app guarda todo en el dispositivo primero (en la web, en el navegador; en las apps, en el almacenamiento de la app) y funciona sin conexión. La cuenta es opcional: sirve para no perder el progreso y usarlo en varios dispositivos.
-- Para entrar no hay contraseñas: llega un código de 6 números por correo (con Resend). El servidor guarda solo una huella del código y de cada sesión.
+- Para usar la app hace falta una cuenta: correo y contraseña. La contraseña se guarda con scrypt y una sal propia de cada cuenta; los intentos para entrar tienen límite. Si alguien olvida la contraseña, le llega un código de 6 números por correo (con Resend) para elegir otra. El servidor guarda solo una huella del código y de cada sesión.
 - La sincronización es por clave: gana el último cambio. Las claves que empiezan con `_` nunca salen del dispositivo.
 - La web es una app instalable (PWA) con un service worker que guarda la app para usarla sin conexión.
 - Las apps de Android e iOS llevan la app adentro; solo usan internet para la cuenta y la sincronización, contra `https://` + la dirección del sitio.
@@ -47,12 +47,13 @@ cp .env.example .env
 npm run dev        # arma dist/web y abre el servidor en http://localhost:8080
 ```
 
-Con `MAIL_PROVIDER=log` (lo que trae `.env.example`) el código para entrar aparece en la consola del servidor. El servidor crea sus tablas solo al arrancar.
+Con `MAIL_PROVIDER=log` (lo que trae `.env.example`) el código para recuperar la contraseña aparece en la consola del servidor. El servidor crea sus tablas solo al arrancar.
 
 ## Pruebas
 
 ```sh
-npm test           # pruebas del servidor; usan TEST_DATABASE_URL o, si no está, la base sendero_test local
+npm test           # pruebas del núcleo de la app y del servidor; las del servidor usan TEST_DATABASE_URL o, si no está, la base sendero_test local
+npm run test:core  # solo las del núcleo (rachas, cuñas, repaso, puntos, desafíos, respuestas, niveles, certificados): no necesitan base
 npm run build      # además revisa que estén todos los archivos de cada curso del catálogo
 ```
 

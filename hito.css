@@ -159,9 +159,6 @@
 .qi.ok .qk{background:var(--oksoft);color:var(--ok)}
 .qi.ok>small{color:var(--ok)}
 .qi.ok .pbar.brandbar>i{background:var(--ok)}
-.qi.now .qk{animation:qpop .55s cubic-bezier(.3,1.55,.5,1) both}
-.qi.now b{color:var(--ok)}
-@keyframes qpop{0%{transform:scale(.55)}100%{transform:scale(1)}}
 .qm{font-size:13.5px}
 .lend>.qc{justify-self:stretch;text-align:left}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

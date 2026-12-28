@@ -11,7 +11,7 @@ una cuenta por par que tiene que dar el número de la derecha.
 order_ok: en inglés, deja pasar un ordenar que a propósito no empieza con mayúscula o no
 termina con punto.
 """
-import contextlib, io, itertools, sys, warnings
+import contextlib, io, itertools, os, sys, tempfile, warnings
 
 BT = lambda s: s[1:-1] if len(s) > 1 and s[0] == '`' and s[-1] == '`' else s
 
@@ -59,6 +59,50 @@ def MA(q, pairs, why, hint, topic, **chk):
     return _ex('match', q, why, hint, topic, pairs=pairs, **chk)
 
 
+def CO(q, code, solution, why, hint, topic, expect=None, tests=None, stdin=None, files=None, must=None, **chk):
+    """escribir y ejecutar código: code es lo que ya está escrito al empezar (puede ir vacío), solution una solución que
+    funciona. Queda bien si no da error, muestra expect (si hay), pasa tests (asserts que se ejecutan después, con lo que
+    definió el programa) y cumple cada must, una expresión regular con el mensaje que se muestra si falta.
+    stdin: lo que se escribe en cada input(). files: archivos que el programa encuentra al empezar."""
+    d = _ex('code', q, why, hint, topic, **chk)
+    d['code'] = (code or '').strip('\n')
+    d['solution'] = solution.strip('\n')
+    if expect is not None: d['expect'] = expect
+    if tests: d['tests'] = tests.strip('\n')
+    if stdin: d['stdin'] = [str(x) for x in stdin]
+    if files: d['files'] = dict(files)
+    if must: d['must'] = [{'re': r, 'msg': m} for r, m in must]
+    return d
+
+
+def LI(q, say, options, answer, why, hint, topic, **chk):
+    """escuchar: la app dice say en inglés y se elige qué dice o qué significa"""
+    return _ex('listen', q, why, hint, topic, say=say, options=options, answer=answer, **chk)
+
+
+def DI(q, chat, options, answer, why, hint, topic, **chk):
+    """completar un diálogo: chat es una lista de (quién, qué dice), con una sola línea ___ que se elige entre las opciones"""
+    return _ex('dialog', q, why, hint, topic, chat=[list(x) for x in chat], options=options, answer=answer, **chk)
+
+
+def TY(q, accept, why, hint, topic, code=None, text=None, say=None, exact=False, **chk):
+    """escribir la respuesta: cualquiera de accept vale. Sin exact no importan mayúsculas, tildes, puntuación ni
+    contracciones (I'm o I am). Con exact, tal cual (lo que muestra un programa)"""
+    d = _ex('type', q, why, hint, topic, code=code, text=text, say=say, accept=list(accept), **chk)
+    if exact: d['exact'] = True
+    return d
+
+
+def NU(q, answer, why, hint, topic, unit=None, tol=None, text=None, code=None, **chk):
+    """hacer la cuenta y escribir el número. unit: '$', 'US$' o '%'. tol: cuánto se puede alejar (por defecto, 0,1 %)"""
+    return _ex('number', q, why, hint, topic, code=code, text=text, answer=answer, unit=unit, tol=tol, **chk)
+
+
+def CL(q, cats, items, why, hint, topic, **chk):
+    """clasificar: cada item es (texto, número del grupo en cats)"""
+    return _ex('classify', q, why, hint, topic, cats=list(cats), items=[list(x) for x in items], **chk)
+
+
 def L(id, title, desc, points, steps, alt):
     return {'id': id, 'title': title, 'desc': desc, 'points': points, 'steps': steps, 'alt': alt}
 
@@ -68,19 +112,22 @@ class Limit(Exception):
     pass
 
 
-def run(code, inputs=None, limit=200000):
-    out, err, _ = run_ns(code, inputs, limit)
+def run(code, inputs=None, limit=200000, files=None):
+    out, err, _ = run_ns(code, inputs, limit, files)
     return out, err
 
 
-def run_ns(code, inputs=None, limit=200000):
-    """runs a program the way a person would see it in a terminal: what input() asks and what you type
-    also show up. Returns (stdout, exception name or None). Loops are cut after 200 000 lines."""
+def run_ns(code, inputs=None, limit=200000, files=None, tests=None, detail=None):
+    """runs a program the way a person would see it in a terminal and the way the app runs it: what input() asks and
+    what you type also show up, errors go to the same output, and it starts in an empty folder with the files given.
+    tests run afterwards with what the program defined. Returns (output, exception name or None, names).
+    Loops are cut after 200 000 lines. detail, a dict, gets the phase ('code' or 'tests') and the message of the error."""
     buf = io.StringIO(); feed = list(inputs or [])
 
     def fake_input(prompt=''):
+        buf.write(str(prompt))
         if not feed: raise EOFError('sin datos de entrada')
-        v = feed.pop(0); buf.write(str(prompt) + v + '\n'); return v
+        v = feed.pop(0); buf.write(v + '\n'); return v
 
     count = [0]
 
@@ -92,18 +139,31 @@ def run_ns(code, inputs=None, limit=200000):
 
     ns = {'__name__': '__main__', 'input': fake_input}
     err = None
+    phase = 'code'
     old = sys.gettrace()
-    with contextlib.redirect_stdout(buf), warnings.catch_warnings():
+    here = os.getcwd()
+    with tempfile.TemporaryDirectory(prefix='sd') as box, contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf), warnings.catch_warnings():
         warnings.simplefilter('ignore')
+        os.chdir(box)
+        for name, text in (files or {}).items():
+            with open(name, 'w', encoding='utf-8') as f:
+                f.write(text)
         try:
             compiled = compile(code, '<lección>', 'exec')
             sys.settrace(tracer)
             try:
                 exec(compiled, ns)
+                if tests:
+                    phase = 'tests'; count[0] = 0
+                    exec(compile(tests, '<pruebas>', 'exec'), ns)
             finally:
                 sys.settrace(old)
         except Limit:
             err = 'BucleInfinito'
         except BaseException as e:  # the programs are our own lessons
             err = type(e).__name__
+            if detail is not None: detail['msg'] = str(e)
+        finally:
+            os.chdir(here)
+    if detail is not None: detail['phase'] = phase
     return buf.getvalue(), err, ns

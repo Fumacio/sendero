@@ -62,7 +62,7 @@ async function login(email, device = 'web') {
 
 test.before(async () => {
   mkWeb();
-  const cfg = config.load({ DATABASE_URL: DB, MAIL_PROVIDER: 'file', MAIL_DIR: mailDir, STATIC_DIR: webDir, PUBLIC_URL: 'https://sendero.example', REVIEW_LOGIN: 'revision@sendero.example:418263' });
+  const cfg = config.load({ DATABASE_URL: DB, MAIL_PROVIDER: 'file', MAIL_DIR: mailDir, STATIC_DIR: webDir, PUBLIC_URL: 'https://sendero.example', REVIEW_LOGIN: 'revision@sendero.example:Cumbre-4182' });
   assert.deepEqual(cfg.problems, []);
   pool = db.connect(cfg.databaseUrl);
   await pool.query('drop table if exists kv, sessions, login_codes, users cascade; drop sequence if exists kv_rev');
@@ -377,22 +377,101 @@ test('límite de pedidos de código por IP', async () => {
   app.limits.clear();
 });
 
-test('la cuenta de revisión de las tiendas entra con su código fijo, sin correo', async () => {
+test('la cuenta de revisión de las tiendas entra con su contraseña fija, sin correo', async () => {
   app.limits.clear();
   const email = 'Revision@Sendero.example';
   const before = fs.existsSync(mailDir) ? fs.readdirSync(mailDir).length : 0;
-  const s = await req('POST', '/api/auth/start', { body: { email } });
-  assert.equal(s.status, 200, s.text);
-  assert.equal(fs.existsSync(mailDir) ? fs.readdirSync(mailDir).length : 0, before, 'no se manda ningún correo');
-  assert.equal((await req('POST', '/api/auth/verify', { body: { email, code: '111111' } })).status, 400);
-  const v = await req('POST', '/api/auth/verify', { body: { email, code: '418 263', device: 'ios', legal: 1 } });
+  assert.equal((await req('POST', '/api/auth/login', { body: { email, password: 'otra-cosa-123' } })).status, 400);
+  const v = await req('POST', '/api/auth/login', { body: { email, password: 'Cumbre-4182', device: 'android' } });
   assert.equal(v.status, 200, v.text);
   assert.equal(v.json.user.email, 'revision@sendero.example');
-  /* el código fijo es solo de esa cuenta */
-  await req('POST', '/api/auth/start', { body: { email: 'otra@example.com' } });
-  assert.equal((await req('POST', '/api/auth/verify', { body: { email: 'otra@example.com', code: lastCode('otra@example.com').code === '418263' ? '000000' : '418263' } })).status, 400);
-  assert.equal(config.load({ DATABASE_URL: DB, REVIEW_LOGIN: 'revision@x.com:12' }).problems.length, 1);
+  assert.equal(v.json.user.legal, 1, 'la cuenta de revisión ya aceptó los términos');
+  assert.equal(fs.existsSync(mailDir) ? fs.readdirSync(mailDir).length : 0, before, 'no se manda ningún correo');
+  /* nadie puede crear una cuenta con ese correo */
+  assert.equal((await req('POST', '/api/auth/signup', { body: { email, password: 'Cumbre-4182', legal: 1 } })).status, 409);
+  /* la contraseña fija es solo de esa cuenta */
+  assert.equal((await req('POST', '/api/auth/login', { body: { email: 'otra@example.com', password: 'Cumbre-4182' } })).status, 400);
+  assert.equal(config.load({ DATABASE_URL: DB, REVIEW_LOGIN: 'revision@x.com:corta' }).problems.length, 1);
   assert.equal(config.load({ DATABASE_URL: DB }).review, null);
+});
+
+test('crear una cuenta con correo y contraseña, y entrar', async () => {
+  app.limits.clear();
+  const email = 'nueva@example.com';
+  /* contraseñas que no sirven */
+  for (const [password, error] of [['corta', 'password'], ['12345678', 'weak'], ['aaaaaaaaaa', 'weak'], ['nueva@example.com', 'weak'], ['x'.repeat(129), 'password']]) {
+    const r = await req('POST', '/api/auth/signup', { body: { email, password, legal: 1 } });
+    assert.equal(r.status, 400, password); assert.equal(r.json.error, error, password);
+  }
+  /* sin aceptar los términos no hay cuenta */
+  assert.equal((await req('POST', '/api/auth/signup', { body: { email, password: 'Montaña-alta-7' } })).json.error, 'legal');
+  const s = await req('POST', '/api/auth/signup', { body: { email: ' Nueva@Example.com ', password: 'Montaña-alta-7', legal: 1, device: 'android' } });
+  assert.equal(s.status, 200, s.text);
+  assert.equal(s.json.created, true);
+  assert.equal(s.json.user.email, email);
+  assert.equal((await req('GET', '/api/me', { token: s.json.token })).status, 200);
+  /* la contraseña no se guarda en texto */
+  const row = (await pool.query('select pw, legal_version from users where email = $1', [email])).rows[0];
+  assert.match(row.pw, /^s1\$[\w-]{22}\$[\w-]{43}$/);
+  assert.ok(!row.pw.includes('Montaña'));
+  assert.equal(row.legal_version, 1);
+  /* el mismo correo no se puede registrar dos veces */
+  const again = await req('POST', '/api/auth/signup', { body: { email, password: 'Otra-clave-99', legal: 1 } });
+  assert.equal(again.status, 409); assert.equal(again.json.error, 'exists');
+  /* entrar: el mismo mensaje si el correo no existe o la contraseña está mal */
+  const bad1 = await req('POST', '/api/auth/login', { body: { email, password: 'Montaña-alta-8' } });
+  const bad2 = await req('POST', '/api/auth/login', { body: { email: 'nadie@example.com', password: 'Montaña-alta-7' } });
+  assert.equal(bad1.status, 400); assert.equal(bad2.status, 400);
+  assert.equal(bad1.json.message, bad2.json.message);
+  assert.equal((await req('POST', '/api/auth/login', { body: { email } })).json.error, 'password');
+  const l = await req('POST', '/api/auth/login', { body: { email: 'NUEVA@example.com', password: 'Montaña-alta-7', device: 'web' } });
+  assert.equal(l.status, 200, l.text);
+  assert.equal(l.json.created, false);
+  assert.notEqual(l.json.token, s.json.token);
+});
+
+test('muchos intentos de contraseña se frenan', async () => {
+  app.limits.clear();
+  const email = 'frena@example.com';
+  assert.equal((await req('POST', '/api/auth/signup', { body: { email, password: 'Sendero-largo-1', legal: 1 } })).status, 200);
+  let last;
+  for (let i = 0; i < 11; i++) last = await req('POST', '/api/auth/login', { body: { email, password: 'mal-' + i + '-xxxx' } });
+  assert.equal(last.status, 429); assert.equal(last.json.error, 'busy');
+  /* ni con la contraseña correcta, hasta que pase el rato */
+  assert.equal((await req('POST', '/api/auth/login', { body: { email, password: 'Sendero-largo-1' } })).status, 429);
+  app.limits.clear();
+  assert.equal((await req('POST', '/api/auth/login', { body: { email, password: 'Sendero-largo-1' } })).status, 200);
+});
+
+test('recuperar la contraseña con un código por correo cierra las otras sesiones', async () => {
+  app.limits.clear();
+  const email = 'olvido@example.com';
+  const s = await req('POST', '/api/auth/signup', { body: { email, password: 'Primera-clave-1', legal: 1 } });
+  assert.equal(s.status, 200);
+  assert.equal((await req('POST', '/api/auth/start', { body: { email } })).status, 200);
+  const { code } = lastCode(email);
+  /* una contraseña floja no gasta el código */
+  assert.equal((await req('POST', '/api/auth/verify', { body: { email, code, password: '123' } })).json.error, 'password');
+  const v = await req('POST', '/api/auth/verify', { body: { email, code, password: 'Segunda-clave-2', device: 'web' } });
+  assert.equal(v.status, 200, v.text);
+  assert.equal((await req('GET', '/api/me', { token: s.json.token })).status, 401, 'la sesión de antes se cerró');
+  assert.equal((await req('GET', '/api/me', { token: v.json.token })).status, 200);
+  assert.equal((await req('POST', '/api/auth/login', { body: { email, password: 'Primera-clave-1' } })).status, 400);
+  assert.equal((await req('POST', '/api/auth/login', { body: { email, password: 'Segunda-clave-2' } })).status, 200);
+});
+
+test('cambiar la contraseña desde la app', async () => {
+  app.limits.clear();
+  const email = 'cambio@example.com';
+  const a = await req('POST', '/api/auth/signup', { body: { email, password: 'Vieja-clave-11', legal: 1 } });
+  const b = await req('POST', '/api/auth/login', { body: { email, password: 'Vieja-clave-11' } });
+  assert.equal((await req('POST', '/api/account/password', { body: { current: 'Vieja-clave-11', password: 'Nueva-clave-22' } })).status, 401);
+  assert.equal((await req('POST', '/api/account/password', { token: a.json.token, body: { current: 'no-es-esta', password: 'Nueva-clave-22' } })).json.error, 'current');
+  const c = await req('POST', '/api/account/password', { token: a.json.token, body: { current: 'Vieja-clave-11', password: 'Nueva-clave-22' } });
+  assert.equal(c.status, 200, c.text);
+  assert.equal((await req('GET', '/api/me', { token: a.json.token })).status, 200, 'esta sesión sigue');
+  assert.equal((await req('GET', '/api/me', { token: b.json.token })).status, 401, 'las otras se cierran');
+  assert.equal((await req('POST', '/api/auth/login', { body: { email, password: 'Nueva-clave-22' } })).status, 200);
 });
 
 test('sin correo configurado, la app avisa que todavía no hay cuentas', async () => {

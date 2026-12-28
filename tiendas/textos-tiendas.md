@@ -34,7 +34,7 @@ Y además:
 • Modo claro y oscuro.
 • Funciona sin conexión.
 
-Sin cuenta, tu progreso queda en tu teléfono. Si creás una cuenta con tu correo (sin contraseñas: te mandamos un código), lo seguís en cualquier dispositivo y en la web. Sin publicidad.
+Creás tu cuenta con tu correo y una contraseña, y seguís tu progreso en cualquier dispositivo y en la web. Sin publicidad.
 
 Más niveles y cursos, en camino.
 
@@ -62,15 +62,15 @@ Más niveles y cursos, en camino.
 - La app no tiene anuncios.
 
 ### Acceso a la app (para la revisión)
-- Todas las funciones se pueden usar sin una cuenta.
-- Nota para quien revisa: "La cuenta es opcional. Para probarla, tocá Ya tengo una cuenta o Perfil, Crear cuenta o entrar, y usá cualquier correo: llega un código de 6 números. También pueden usar la cuenta de prueba CORREO-DE-REVISION con el código CODIGO-DE-REVISION. Para borrarla: Perfil, Cuenta, Borrar."
-- En el formulario de Play Console, si piden un usuario y una contraseña: usuario CORREO-DE-REVISION, contraseña CODIGO-DE-REVISION, y en otras instrucciones: "No hay contraseñas: en la app se escribe el correo, se toca Enviar código y se escribe el código de 6 números."
+- Para usar la app hace falta una cuenta (correo y contraseña).
+- Nota para quien revisa: "Tocá Ya tengo una cuenta y entrá con la cuenta de prueba: CORREO-DE-REVISION, contraseña CONTRASEÑA-DE-REVISION. Esa cuenta no recibe correos. También podés crear una cuenta nueva con cualquier correo desde Empezar. Para borrar la cuenta: Perfil, Cuenta, Borrar."
+- En el formulario de Play Console: usuario CORREO-DE-REVISION, contraseña CONTRASEÑA-DE-REVISION, y en otras instrucciones: "En la primera pantalla, tocá Ya tengo una cuenta."
 
 ### Seguridad de los datos (formulario de Google Play)
 - ¿La app recopila o comparte datos del usuario? Sí, recopila. No comparte.
 - ¿Todos los datos se encriptan en tránsito? Sí.
 - ¿Los usuarios pueden pedir que se borren sus datos? Sí (en la app y en SITIO/borrar-cuenta).
-- Datos recopilados (todos son opcionales, porque la cuenta es opcional; ninguno es efímero; ninguno se usa para publicidad ni se comparte):
+- Datos recopilados (el correo y el progreso son obligatorios, porque la app necesita una cuenta; el apodo es opcional; ninguno es efímero; ninguno se usa para publicidad ni se comparte):
 
 | Tipo de dato | ¿Para qué? |
 |---|---|
@@ -78,7 +78,7 @@ Más niveles y cursos, en camino.
 | Información personal: Nombre (el apodo, si la persona elige uno) | Funcionalidad de la app |
 | Actividad en la app: Otro contenido generado por el usuario (progreso y respuestas) | Funcionalidad de la app |
 
-- Con la cuenta también se guardan la versión y la fecha de los términos que la persona aceptó, y el tipo de dispositivo de cada sesión (Android o web). Son parte de la administración de la cuenta.
+- Con la cuenta también se guardan la contraseña (solo su hash, con scrypt), la versión y la fecha de los términos que la persona aceptó, y el tipo de dispositivo de cada sesión (Android o web). Son parte de la administración de la cuenta.
 - No se recopilan: ubicación, contactos, fotos, audio, datos financieros, identificadores del dispositivo, historial web, diagnósticos.
 
 ### Permisos que pide la app en Android
@@ -109,7 +109,7 @@ python,inglés,finanzas,programar,aprender,idiomas,ahorro,curso,lecciones,estudi
 **Derechos de autor:** 2026 (nombre del responsable)
 
 ### Notas para la revisión de Apple
-"La cuenta es opcional: todo se puede usar sin entrar. Para probar la cuenta, usá cualquier correo: llega un código de 6 números (no hay contraseñas ni inicio de sesión de terceros). También pueden usar la cuenta de prueba CORREO-DE-REVISION con el código CODIGO-DE-REVISION: no recibe correos y el código es siempre el mismo. Para borrar la cuenta: Perfil, Cuenta, Borrar. Funciones del teléfono que usa la app: voz del sistema para leer las tarjetas, recordatorio diario con notificaciones locales, vibración al fallar y compartir el certificado."
+"Para usar la app hace falta una cuenta con correo y contraseña (no hay inicio de sesión de terceros). Pueden entrar con la cuenta de prueba CORREO-DE-REVISION, contraseña CONTRASEÑA-DE-REVISION, tocando Ya tengo una cuenta: no recibe correos. Para borrar la cuenta: Perfil, Cuenta, Borrar. Funciones del teléfono que usa la app: voz del sistema para leer las tarjetas, recordatorio diario con notificaciones locales, vibración al fallar y compartir el certificado."
 
 ### Privacidad de la app (formulario de App Store Connect)
 - Rastreo: no.

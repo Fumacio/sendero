@@ -4,7 +4,7 @@ Esta guía lleva a Sendero desde este código hasta el sitio en línea y la app 
 
 Lo que ya está hecho:
 
-- La app web, el servidor (cuentas con código por correo, sincronización, borrar la cuenta) y sus pruebas.
+- La app web, el servidor (cuentas con correo y contraseña, recuperación con un código por correo, sincronización, borrar la cuenta) y sus pruebas.
 - La app de Android con Capacitor: ya compila (APK de prueba y paquete para Google Play). La de iOS también está armada, para cuando la quieras sumar.
 - Las páginas legales (política de privacidad, términos y condiciones, licencias y créditos, borrar la cuenta), la casilla para aceptarlas al crear la cuenta y el registro de qué versión aceptó cada persona. Qué datos completar y qué trámites hacer está en [LEGAL.md](LEGAL.md).
 - Los textos de la tienda (`tiendas/textos-tiendas.md`) y las imágenes (`tiendas/imagenes/`).
@@ -18,7 +18,7 @@ Lo que falta depende de vos: elegir el dominio, crear las cuentas y pagar la de 
 |---|---|---|
 | Render | El servidor y el sitio | Gratis (se duerme a los 15 minutos sin uso y tarda cerca de 1 minuto en despertar) o Starter, unos US$7 por mes, que no se duerme |
 | Neon | La base de datos | Gratis (1 GB y 100 horas de cómputo por mes; se duerme sola cuando no se usa) |
-| Resend | El correo con el código para entrar | Gratis hasta 100 correos por día y 3.000 por mes |
+| Resend | El correo con el código para recuperar la contraseña | Gratis hasta 100 correos por día y 3.000 por mes |
 | Dominio | La dirección propia | Desde unos US$12 por año; opciones en el paso 4. Para probar no hace falta: alcanza con la dirección gratis de Render |
 | Google Play | Publicar en Android | US$25, una sola vez |
 | Marca en el INPI | Registrar el nombre Sendero | Un arancel por clase (LEGAL.md, sección 4) |
@@ -70,7 +70,7 @@ Las tablas las crea el servidor solo, la primera vez que arranca.
 
 ## 4. El dominio y el correo con Resend
 
-Resend manda el correo con el código para entrar. Sin un dominio propio verificado, solo deja mandar correos de prueba a tu propia casilla: para que cualquier persona pueda crear su cuenta hace falta un dominio.
+Resend manda el correo con el código para recuperar la contraseña. Crear la cuenta y entrar no necesitan correo, así que sin Resend la app funciona; lo único que falta es recuperar una contraseña olvidada (la app muestra tu correo de contacto para pedir ayuda). Sin un dominio propio verificado, Resend solo deja mandar correos de prueba a tu propia casilla: para que a cualquier persona le llegue el código hace falta un dominio.
 
 **Para probar sin dominio:**
 
@@ -117,7 +117,7 @@ Cuidado con las terminaciones que salen muy baratas el primer año (como .lat): 
    - `DATABASE_URL`: la dirección de Neon.
    - `RESEND_API_KEY` y `MAIL_FROM`: los de Resend.
    - `PUBLIC_URL`: `https://tu-dominio.com` si ya tenés dominio. Si no, dejalo vacío y Render usa su propia dirección. Si el primer despliegue se detiene con `falta "site"`, copiá la dirección que Render muestra arriba de todo (del estilo `https://sendero-x1y2.onrender.com`) en `PUBLIC_URL`, en **Environment**, y tocá **Manual Deploy**.
-   - `REVIEW_LOGIN`: la cuenta de prueba para quienes revisan las apps en las tiendas, con el formato `correo:código`. Por ejemplo `revision@tu-dominio.com:418263`, con 6 números elegidos por vos. Esa cuenta entra siempre con ese código y no recibe correos. También te sirve para probar las cuentas sin Resend.
+   - `REVIEW_LOGIN`: la cuenta de prueba para quienes revisan las apps en las tiendas, con el formato `correo:contraseña`. Por ejemplo `revision@tu-dominio.com:Cumbre-del-Aconquija-27`, con una contraseña larga elegida por vos y sin espacios. Esa cuenta entra siempre con esa contraseña, no recibe correos y nadie más la puede crear.
    - `NOINDEX`: `1` mientras pruebes, para que los buscadores no muestren el sitio (las páginas legales tienen tu domicilio). Para el lanzamiento, cambialo a `0`.
    - `SESSION_SECRET` lo genera Render solo. No lo cambies después: si cambia, los códigos que estaban por usarse dejan de servir.
 3. Tocá **Apply** y esperá a que termine el primer despliegue (unos minutos). En el registro (Logs) tiene que aparecer `Sendero 1.0.0 en el puerto ...`. Si aparece `No puedo arrancar:`, la línea siguiente dice qué falta.
@@ -133,11 +133,11 @@ Si no usás dominio propio, la dirección de Render (la que aparece arriba de to
 
 Antes de seguir con las tiendas, probá esto en tu teléfono y en una computadora:
 
-- Abrí el sitio, elegí un curso y hacé una lección sin cuenta.
-- Creá la cuenta con tu correo: el código tiene que llegar en menos de un minuto (si no llega, mirá en spam y en el registro de Resend).
-- En otro navegador o dispositivo, entrá con el mismo correo: tiene que aparecer tu progreso.
+- Abrí el sitio, tocá Empezar, elegí un curso, el nivel, la meta y el recordatorio, y creá tu cuenta con tu correo y una contraseña. Después hacé una lección.
+- En otro navegador o dispositivo, tocá Ya tengo una cuenta y entrá con el mismo correo y contraseña: tiene que aparecer tu progreso.
+- Con Resend configurado, probá ¿Olvidaste tu contraseña?: el código tiene que llegar en menos de un minuto (si no llega, mirá en spam y en el registro de Resend).
 - Abrí `/privacidad`, `/terminos`, `/licencias` y `/borrar-cuenta`: tienen que tener tus datos, sin nada PENDIENTE.
-- Al crear una cuenta, tocá «Mandarme el código» sin marcar la casilla de los términos: la app tiene que pedirte que la marques.
+- Al crear una cuenta, tocá «Crear cuenta» sin marcar la casilla de los términos: la app tiene que pedirte que la marques.
 - En Perfil, Cuenta, probá borrar la cuenta con un correo de prueba.
 
 El sitio también se puede instalar como app: en Chrome, con "Instalar app"; en el iPhone, desde Safari con Compartir y "Agregar a inicio".
@@ -200,7 +200,7 @@ y corré `cd mobile && npm ci && npm run android:aab`. El paquete queda en `mobi
 1. **Crear app:** nombre `Sendero: aprendé paso a paso`, idioma predeterminado Español (Latinoamérica), app, gratis.
 2. **Configurar la app** (en el Panel). Las respuestas están en `tiendas/textos-tiendas.md`:
    - Política de privacidad: `https://TU-SITIO/privacidad`.
-   - Acceso a la app: indicá la cuenta de prueba (el correo y el código de `REVIEW_LOGIN`).
+   - Acceso a la app: indicá la cuenta de prueba (el correo y la contraseña de `REVIEW_LOGIN`).
    - Anuncios: no tiene.
    - Clasificación del contenido (cuestionario de IARC), público objetivo (13 años o más) y seguridad de los datos (ahí va también `https://TU-SITIO/borrar-cuenta` como dirección para borrar la cuenta). No marques que la app está pensada para chicos: eso la mete en las reglas de Familias.
    - Funciones financieras: la app enseña finanzas pero no ofrece servicios financieros ("Mi app no ofrece funciones financieras").
@@ -247,7 +247,7 @@ En la app de App Store Connect completá, con lo que está en `tiendas/textos-ti
 - Textos (subtítulo, texto promocional, descripción, palabras clave), categoría Educación, precio gratis y países.
 - Capturas de iPhone de 6,9 pulgadas: `tiendas/imagenes/iphone-1.png` a `iphone-6.png`.
 - Privacidad de la app, clasificación por edad (queda 4+), URL de la política de privacidad y URL de soporte (puede ser la del sitio).
-- **Información para la revisión:** tu contacto, las notas y la cuenta de prueba (el correo y el código de `REVIEW_LOGIN`).
+- **Información para la revisión:** tu contacto, las notas y la cuenta de prueba (el correo y la contraseña de `REVIEW_LOGIN`).
 
 Elegí la versión que subiste y tocá **Enviar a revisión**. Apple suele responder en uno a tres días. A veces rechaza apps que ven como "un sitio web envuelto"; si pasa, respondé contando lo que la app hace en el teléfono: funciona sin conexión, lee las tarjetas con la voz del sistema, manda el recordatorio diario, vibra al fallar y comparte el certificado.
 
@@ -263,6 +263,6 @@ Elegí la versión que subiste y tocá **Enviar a revisión**. Apple suele respo
 - `subida.jks` y sus contraseñas (Android).
 - El archivo `.p8` de App Store Connect, su Key ID y el Issuer ID (iOS).
 - La dirección de Neon y la clave de Resend.
-- El correo y el código de `REVIEW_LOGIN`.
+- El correo y la contraseña de `REVIEW_LOGIN`.
 
 Ninguna de estas cosas va en el repositorio: se cargan en Render y en los secretos de GitHub.

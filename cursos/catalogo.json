@@ -22,7 +22,8 @@
    "area": "prog",
    "title": "Python desde cero",
    "photo": "python",
-   "desc": "Aprendé a programar en Python sin saber nada de antes: de tu primera línea de código a programas que deciden, repiten y guardan datos en listas.",
+   "py": true,
+   "desc": "Aprendé a programar en Python sin saber nada de antes: de tu primera línea de código a programas completos con funciones, archivos, clases y pruebas. Escribís y ejecutás código en la app.",
    "levels": [
     {
      "name": "Principiante",
@@ -185,15 +186,480 @@
     },
     {
      "name": "Intermedio",
-     "goal": "Ordenar tu código con funciones, trabajar con diccionarios y leer y escribir archivos."
+     "goal": "Ordenar tu código con funciones y trabajar a fondo con listas, texto y diccionarios.",
+     "file": "cursos/python/intermedio.json",
+     "units": [
+      {
+       "title": "Funciones",
+       "sessions": [
+        {
+         "id": "py2-01",
+         "title": "Tus propias funciones",
+         "desc": "Agrupás instrucciones bajo un nombre con def y las usás todas las veces que quieras.",
+         "points": [
+          "Definir una función con def",
+          "Llamar a una función",
+          "Pasarle datos con parámetros",
+          "Para qué sirven las funciones"
+         ]
+        },
+        {
+         "id": "py2-02",
+         "title": "Devolver un resultado",
+         "desc": "Con return, una función te devuelve un valor que podés guardar, usar en cuentas o mostrar.",
+         "points": [
+          "Devolver un valor con return",
+          "La diferencia entre return y print",
+          "Usar lo que devuelve una función",
+          "Funciones que devuelven None"
+         ]
+        },
+        {
+         "id": "py2-03",
+         "title": "Parámetros y alcance",
+         "desc": "Funciones con varios datos, valores por defecto y argumentos con nombre, y qué variables ve cada función.",
+         "points": [
+          "Funciones con varios parámetros",
+          "Valores por defecto",
+          "Argumentos por nombre",
+          "Variables locales"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Más listas",
+       "sessions": [
+        {
+         "id": "py2-04",
+         "title": "Cambiar una lista",
+         "desc": "Modificás una lista ya creada: cambiás elementos, agregás en cualquier lugar, sacás los que sobran y preguntás si algo está.",
+         "points": [
+          "Cambiar un elemento por su posición",
+          "Agregar y sacar con insert, remove y pop",
+          "Preguntar si algo está con in",
+          "Empezar con una lista vacía"
+         ]
+        },
+        {
+         "id": "py2-05",
+         "title": "Recorrer y calcular",
+         "desc": "Sacás cuentas con los datos de una lista: totales, el más grande y el más chico, cuántos cumplen algo y cómo ordenarlos.",
+         "points": [
+          "Sumar con sum y buscar extremos con max y min",
+          "Acumular en un bucle",
+          "Contar los que cumplen algo",
+          "Ordenar con sort y sorted"
+         ]
+        },
+        {
+         "id": "py2-06",
+         "title": "Rebanadas",
+         "desc": "Tomás partes de una lista o de un texto: desde el final, de una posición a otra, salteando elementos o al revés.",
+         "points": [
+          "Índices negativos",
+          "Rebanar con dos posiciones",
+          "El paso y la lista al revés",
+          "Rebanar texto"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Texto a fondo",
+       "sessions": [
+        {
+         "id": "py2-07",
+         "title": "Métodos de texto",
+         "desc": "Cambiás mayúsculas, limpiás espacios, reemplazás palabras y buscás adentro de un texto.",
+         "points": [
+          "Mayúsculas y minúsculas con upper, lower y capitalize",
+          "Sacar espacios con strip",
+          "Reemplazar con replace",
+          "Buscar con startswith, find y count"
+         ]
+        },
+        {
+         "id": "py2-08",
+         "title": "Partir y unir texto",
+         "desc": "Convertís un texto en una lista de palabras y una lista en un texto, para recorrer, contar y transformar.",
+         "points": [
+          "Partir un texto con split",
+          "Unir una lista con join",
+          "Recorrer las palabras de un texto",
+          "Contar palabras"
+         ]
+        },
+        {
+         "id": "py2-09",
+         "title": "Mostrar números prolijos",
+         "desc": "Redondeás, elegís cuántos decimales se ven, agregás separador de miles y armás columnas derechas.",
+         "points": [
+          "Redondear con round",
+          "Decimales en una f-string",
+          "Separador de miles",
+          "Ancho y alineación"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Diccionarios y tuplas",
+       "sessions": [
+        {
+         "id": "py2-10",
+         "title": "Diccionarios",
+         "desc": "Guardás datos con nombre: buscás por la clave y encontrás el valor, como en una agenda.",
+         "points": [
+          "Claves y valores",
+          "Leer con corchetes y con get",
+          "Agregar y cambiar valores",
+          "Preguntar si una clave está con in"
+         ]
+        },
+        {
+         "id": "py2-11",
+         "title": "Recorrer un diccionario",
+         "desc": "Recorrés claves y valores, contás cosas con un diccionario y borrás lo que ya no hace falta.",
+         "points": [
+          "Recorrer las claves con for",
+          "Claves y valores juntos con items",
+          "Contar con un diccionario",
+          "Borrar con del y pop"
+         ]
+        },
+        {
+         "id": "py2-12",
+         "title": "Tuplas y conjuntos",
+         "desc": "Usás tuplas para datos que van juntos y no cambian, y conjuntos para guardar cosas sin repetir.",
+         "points": [
+          "Tuplas: listas que no cambian",
+          "Desarmar una tupla en variables",
+          "Conjuntos: elementos sin repetir",
+          "Quitar repetidos de una lista"
+         ]
+        }
+       ]
+      }
+     ]
     },
     {
      "name": "Avanzado",
-     "goal": "Manejar errores, usar clases y objetos y aprovechar los módulos de Python."
+     "goal": "Manejar errores, usar módulos, leer y escribir archivos y crear tus propias clases.",
+     "file": "cursos/python/avanzado.json",
+     "units": [
+      {
+       "title": "Errores",
+       "sessions": [
+        {
+         "id": "py3-01",
+         "title": "Leer un error",
+         "desc": "Entendés qué dice un mensaje de error, reconocés los más comunes y encontrás dónde está el problema.",
+         "points": [
+          "Las partes de un mensaje de error",
+          "Los errores más comunes",
+          "La línea del error y dónde buscar",
+          "Errores de lógica, sin mensaje"
+         ]
+        },
+        {
+         "id": "py3-02",
+         "title": "try y except",
+         "desc": "Atrapás los errores para que el programa no se corte y reaccione con un mensaje propio.",
+         "points": [
+          "Atrapar un error con try y except",
+          "Atrapar un tipo de error",
+          "Varios except para varios errores",
+          "else y finally"
+         ]
+        },
+        {
+         "id": "py3-03",
+         "title": "Validar datos",
+         "desc": "Revisás lo que escribe la persona, lo pedís de nuevo hasta que sirva y avisás con mensajes claros.",
+         "points": [
+          "Pedir un dato hasta que sea válido",
+          "Repetir con while True y cortar con break",
+          "Lanzar tus propios errores con raise",
+          "Escribir mensajes de error claros"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Módulos",
+       "sessions": [
+        {
+         "id": "py3-04",
+         "title": "Importar módulos",
+         "desc": "Usás las herramientas que trae Python: importás módulos y sacás cuentas con math.",
+         "points": [
+          "Cargar un módulo con import",
+          "Traer solo lo que hace falta con from",
+          "El módulo math",
+          "Redondear para arriba y para abajo"
+         ]
+        },
+        {
+         "id": "py3-05",
+         "title": "El azar",
+         "desc": "Sorteás números, elegís y mezclás al azar, repetís resultados con una semilla y simulás un dado.",
+         "points": [
+          "Números al azar con randint",
+          "Elegir y mezclar con choice y shuffle",
+          "Repetir el azar con seed",
+          "Simular tiradas de un dado"
+         ]
+        },
+        {
+         "id": "py3-06",
+         "title": "Fechas",
+         "desc": "Creás fechas, calculás cuántos días faltan, sumás días y averiguás qué día de la semana cae algo.",
+         "points": [
+          "Crear fechas con date",
+          "Restar fechas para contar días",
+          "Sumar días con timedelta",
+          "El día de la semana y el formato"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Archivos",
+       "sessions": [
+        {
+         "id": "py3-07",
+         "title": "Escribir un archivo",
+         "desc": "Guardás datos en archivos de texto: creás, reemplazás y agregás líneas.",
+         "points": [
+          "Abrir un archivo con open y escribir con write",
+          "Cerrar solo con with",
+          "Reemplazar con w o agregar con a",
+          "Saltos de línea al escribir"
+         ]
+        },
+        {
+         "id": "py3-08",
+         "title": "Leer un archivo",
+         "desc": "Leés archivos de texto completos o línea por línea, los limpiás y manejás el caso de que no existan.",
+         "points": [
+          "Leer todo con read",
+          "Recorrer las líneas",
+          "Limpiar cada línea con strip",
+          "Archivos que no existen"
+         ]
+        },
+        {
+         "id": "py3-09",
+         "title": "Datos en CSV",
+         "desc": "Leés tablas guardadas como texto, partís cada fila en columnas y sacás cuentas con ellas.",
+         "points": [
+          "El formato CSV",
+          "Partir una fila por las comas",
+          "Sumar una columna",
+          "Leer con el módulo csv"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Clases y objetos",
+       "sessions": [
+        {
+         "id": "py3-10",
+         "title": "Tu primera clase",
+         "desc": "Creás tus propios tipos de datos: una clase es el molde y cada objeto, una pieza hecha con él.",
+         "points": [
+          "Clases y objetos",
+          "El constructor y self",
+          "Atributos",
+          "Crear muchos objetos con una clase"
+         ]
+        },
+        {
+         "id": "py3-11",
+         "title": "Métodos",
+         "desc": "Les das acciones a tus objetos: métodos que calculan, que cambian el objeto y que deciden cómo se muestra.",
+         "points": [
+          "Métodos: funciones de la clase",
+          "Métodos que cambian el objeto",
+          "Cómo se muestra un objeto con __str__",
+          "Métodos con parámetros"
+         ]
+        },
+        {
+         "id": "py3-12",
+         "title": "Objetos en equipo",
+         "desc": "Combinás objetos: listas de objetos, búsquedas, objetos que guardan otros objetos y cuentas entre todos.",
+         "points": [
+          "Listas de objetos",
+          "Buscar un objeto en una lista",
+          "Un objeto con una lista adentro",
+          "Cuentas entre varios objetos"
+         ]
+        }
+       ]
+      }
+     ]
     },
     {
      "name": "Experto",
-     "goal": "Escribir programas más grandes, con pruebas y buenas prácticas."
+     "goal": "Escribir código más claro, probarlo y armar programas completos con algoritmos clásicos.",
+     "file": "cursos/python/experto.json",
+     "units": [
+      {
+       "title": "Escribir mejor",
+       "sessions": [
+        {
+         "id": "py4-01",
+         "title": "Comprensiones",
+         "desc": "Armás listas y diccionarios en una sola línea, y aprendés cuándo conviene más un for común.",
+         "points": [
+          "Listas por comprensión",
+          "Comprensiones con if",
+          "Diccionarios por comprensión",
+          "Cuándo conviene un for común"
+         ]
+        },
+        {
+         "id": "py4-02",
+         "title": "Funciones como valores",
+         "desc": "Usás funciones como datos: las pasás a otras funciones, las escribís cortas con lambda y elegís cómo ordenar con key.",
+         "points": [
+          "Pasar una función como dato",
+          "Funciones cortas con lambda",
+          "Ordenar y buscar con key",
+          "map y filter"
+         ]
+        },
+        {
+         "id": "py4-03",
+         "title": "Herencia",
+         "desc": "Reutilizás clases: una clase hija hereda del padre, cambia lo que necesita y se reconoce con isinstance.",
+         "points": [
+          "Una clase hija",
+          "Llamar al padre con super()",
+          "Reemplazar un método",
+          "Preguntar el tipo con isinstance"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Pruebas",
+       "sessions": [
+        {
+         "id": "py4-04",
+         "title": "assert",
+         "desc": "Escribís pruebas que revisan solas que tus funciones den lo que tienen que dar.",
+         "points": [
+          "assert: revisar que algo sea cierto",
+          "Probar una función",
+          "Casos borde",
+          "Cuando una prueba falla"
+         ]
+        },
+        {
+         "id": "py4-05",
+         "title": "Pensar en los casos",
+         "desc": "Anticipás lo que puede romper un programa: listas vacías, límites, textos con sorpresas, y armás una prueba por cada caso.",
+         "points": [
+          "Listas vacías",
+          "Valores límite",
+          "Textos con espacios y mayúsculas",
+          "Una prueba por cada caso"
+         ]
+        },
+        {
+         "id": "py4-06",
+         "title": "Depurar",
+         "desc": "Encontrás errores con método: mirás las variables, leés el error, revisás los extremos y cuidás las listas compartidas.",
+         "points": [
+          "Imprimir para ver qué pasa",
+          "Leer el error de abajo para arriba",
+          "Errores por una posición",
+          "Cambiar una lista sin querer"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Algoritmos",
+       "sessions": [
+        {
+         "id": "py4-07",
+         "title": "Buscar",
+         "desc": "Comparás formas de buscar: mirar uno por uno, devolver la posición o partir una lista ordenada a la mitad.",
+         "points": [
+          "Búsqueda lineal",
+          "Devolver la posición",
+          "Búsqueda binaria",
+          "Cuánto tarda cada búsqueda"
+         ]
+        },
+        {
+         "id": "py4-08",
+         "title": "Ordenar",
+         "desc": "Ordenás datos como quieras: por un criterio, de mayor a menor, por varios criterios, y ves cómo funciona un ordenamiento por dentro.",
+         "points": [
+          "Ordenar con sort y key",
+          "De mayor a menor con reverse",
+          "Ordenar por varios criterios",
+          "Cómo funciona un ordenamiento"
+         ]
+        },
+        {
+         "id": "py4-09",
+         "title": "Recursión",
+         "desc": "Resolvés problemas con funciones que se llaman a sí mismas, con un caso base que las hace terminar.",
+         "points": [
+          "Una función que se llama a sí misma",
+          "El caso base",
+          "Factorial",
+          "Sumar una lista con recursión"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Programas completos",
+       "sessions": [
+        {
+         "id": "py4-10",
+         "title": "Expresiones regulares",
+         "desc": "Buscás patrones en un texto: números, fechas y códigos, y revisás que un dato tenga la forma correcta.",
+         "points": [
+          "Buscar un patrón con re.search",
+          "Dígitos y repeticiones",
+          "Encontrar todos con findall",
+          "Validar un dato con fullmatch"
+         ]
+        },
+        {
+         "id": "py4-11",
+         "title": "Organizar un programa",
+         "desc": "Ordenás un programa como lo hacen los profesionales: una función main, constantes con nombre y nombres que se entienden.",
+         "points": [
+          "Una función main que arranca todo",
+          "Arrancar solo al ejecutar el archivo",
+          "Constantes con mayúsculas",
+          "Nombres claros"
+         ]
+        },
+        {
+         "id": "py4-12",
+         "title": "Proyecto final",
+         "desc": "Armás un programa completo, un resumen de gastos del mes, y ves cómo seguir aprendiendo después del curso.",
+         "points": [
+          "Un programa con todo lo aprendido",
+          "Leer los datos de un archivo",
+          "Calcular y mostrar un resumen",
+          "Cómo seguir aprendiendo"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -203,7 +669,7 @@
    "title": "Inglés para viajar",
    "photo": "londres",
    "lang": "en",
-   "desc": "Las frases que vas a necesitar en el aeropuerto, el hotel, el restaurante y la calle, para moverte con confianza.",
+   "desc": "Las frases que vas a necesitar en el aeropuerto, el hotel, el restaurante y la calle, y después conversaciones de verdad: escuchás, completás diálogos y escribís en inglés.",
    "levels": [
     {
      "name": "Principiante",
@@ -366,7 +832,480 @@
     },
     {
      "name": "Intermedio",
-     "goal": "Conversar con más soltura y resolver imprevistos durante el viaje."
+     "goal": "Planear un viaje, moverte por la ciudad y contar lo que hiciste.",
+     "file": "cursos/ingles-viajar/intermedio.json",
+     "units": [
+      {
+       "title": "Planear el viaje",
+       "sessions": [
+        {
+         "id": "en2-01",
+         "title": "Días, meses y fechas",
+         "desc": "Decís los días y los meses, leés fechas como en Estados Unidos y en el Reino Unido, y usás on, in y at para decir cuándo.",
+         "points": [
+          "Los días de la semana",
+          "Los meses y los años",
+          "Fechas y números ordinales",
+          "On, in y at para decir cuándo"
+         ]
+        },
+        {
+         "id": "en2-02",
+         "title": "Reservar",
+         "desc": "Reservás una habitación, decís cuántas noches y cuántas personas, deletreás tu nombre y confirmás la reserva.",
+         "points": [
+          "Pedir una habitación",
+          "Noches, personas y precio",
+          "Deletrear tu nombre",
+          "Confirmar y cancelar"
+         ]
+        },
+        {
+         "id": "en2-03",
+         "title": "Planes",
+         "desc": "Contás lo que vas a hacer con going to y will, hablás de lo que ya arreglaste y preguntás por los planes de otros.",
+         "points": [
+          "Going to para lo que pensás hacer",
+          "Will para decidir en el momento",
+          "Lo que ya está arreglado",
+          "Preguntar por planes"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "En camino",
+       "sessions": [
+        {
+         "id": "en2-04",
+         "title": "Anuncios del aeropuerto",
+         "desc": "Entendés los anuncios y las pantallas del aeropuerto: embarques, demoras, cambios de puerta y última llamada.",
+         "points": [
+          "Embarque y puerta",
+          "A horario, demorado o cancelado",
+          "Última llamada y cambios de puerta",
+          "Los carteles del aeropuerto"
+         ]
+        },
+        {
+         "id": "en2-05",
+         "title": "Vuelos y valijas con problemas",
+         "desc": "Resolvés una conexión perdida, avisás que tu valija no llegó, la describís y completás el formulario.",
+         "points": [
+          "Perdí la conexión",
+          "La valija no llegó",
+          "Describir tu valija",
+          "El formulario"
+         ]
+        },
+        {
+         "id": "en2-06",
+         "title": "Alquilar un auto",
+         "desc": "Alquilás un auto, cargás nafta, estacionás y entendés las señales de tránsito.",
+         "points": [
+          "La licencia y el seguro",
+          "La estación de servicio",
+          "Estacionar",
+          "Las señales"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Contar lo que pasó",
+       "sessions": [
+        {
+         "id": "en2-07",
+         "title": "El pasado de los verbos regulares",
+         "desc": "Contás lo que hiciste con los verbos regulares, usás was y were, preguntás con did y negás con didn’t.",
+         "points": [
+          "El pasado de los verbos regulares",
+          "Was y were",
+          "Preguntas con did",
+          "Negaciones con didn’t"
+         ]
+        },
+        {
+         "id": "en2-08",
+         "title": "Verbos irregulares de viaje",
+         "desc": "Usás los verbos irregulares que más aparecen en un viaje, contás cuando algo salió mal y preguntás con did.",
+         "points": [
+          "Went, took y saw",
+          "Ate, bought y flew",
+          "Cuando algo sale mal",
+          "Preguntas y negaciones"
+         ]
+        },
+        {
+         "id": "en2-09",
+         "title": "Contar tu día",
+         "desc": "Contás un día de viaje en orden, decís cuándo pasó cada cosa y unís las ideas con because, so y but.",
+         "points": [
+          "First, then y finally",
+          "Ago y last",
+          "Because, so y but",
+          "Un relato corto"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Charlas y tiempo libre",
+       "sessions": [
+        {
+         "id": "en2-10",
+         "title": "Charlar con desconocidos",
+         "desc": "Charlás con gente que conocés en el viaje: de dónde son, a qué se dedican, cómo seguir la charla y cómo despedirte.",
+         "points": [
+          "De dónde sos y a qué te dedicás",
+          "Tu primera vez",
+          "Preguntas para seguir la charla",
+          "Despedirte bien"
+         ]
+        },
+        {
+         "id": "en2-11",
+         "title": "El clima y la ropa",
+         "desc": "Hablás del clima, pasás grados Fahrenheit a Celsius, elegís qué ropa llevar y entendés el pronóstico.",
+         "points": [
+          "El clima",
+          "Fahrenheit y Celsius",
+          "Qué ropa llevar",
+          "El pronóstico"
+         ]
+        },
+        {
+         "id": "en2-12",
+         "title": "Visitas y entradas",
+         "desc": "Averiguás horarios, comprás entradas, pedís descuentos y te sumás a visitas guiadas.",
+         "points": [
+          "Horarios",
+          "Comprar entradas",
+          "Descuentos",
+          "Tours y guías"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Avanzado",
+     "goal": "Comparar opciones, reclamar cuando algo sale mal y resolver temas de salud y seguridad.",
+     "file": "cursos/ingles-viajar/avanzado.json",
+     "units": [
+      {
+       "title": "Comparar y elegir",
+       "sessions": [
+        {
+         "id": "en3-01",
+         "title": "Comparar",
+         "desc": "Comparás hoteles, vuelos y lugares: más barato, más cómodo, el mejor y tan bueno como.",
+         "points": [
+          "Más barato y más cómodo",
+          "Comparar con than",
+          "El mejor y el más",
+          "Tan bueno como"
+         ]
+        },
+        {
+         "id": "en3-02",
+         "title": "Pedir y dar recomendaciones",
+         "desc": "Pedís recomendaciones, das consejos con should y respondés con cortesía a lo que te sugieren.",
+         "points": [
+          "Qué me recomendás",
+          "Consejos con should",
+          "Pedir sugerencias con cortesía",
+          "Responder a una recomendación"
+         ]
+        },
+        {
+         "id": "en3-03",
+         "title": "La comida con detalle",
+         "desc": "Avisás alergias y dietas, preguntás cómo está hecho un plato y pedís dividir la cuenta.",
+         "points": [
+          "Alergias",
+          "Vegetariano y sin TACC",
+          "Cómo está hecho",
+          "Dividir la cuenta"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Quejas y soluciones",
+       "sessions": [
+        {
+         "id": "en3-04",
+         "title": "Quejarse con cortesía",
+         "desc": "Avisás que algo anda mal sin sonar brusco, pedís con could y would y decís qué solución querés.",
+         "points": [
+          "Me temo que",
+          "Parece que hay un problema",
+          "Could y would",
+          "Pedir una solución"
+         ]
+        },
+        {
+         "id": "en3-05",
+         "title": "Cambios y devoluciones",
+         "desc": "Cambiás o devolvés algo que compraste: pedís la plata o un cambio, mostrás el ticket, explicás qué pasa y preguntás por la garantía.",
+         "points": [
+          "Devolución o cambio",
+          "El ticket",
+          "No me queda",
+          "La garantía"
+         ]
+        },
+        {
+         "id": "en3-06",
+         "title": "Banco y cambio",
+         "desc": "Sacás plata del cajero, cambiás moneda, preguntás por comisiones y resolvés una tarjeta rechazada.",
+         "points": [
+          "El cajero",
+          "El tipo de cambio",
+          "Comisiones",
+          "Tarjeta rechazada"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Salud y seguridad",
+       "sessions": [
+        {
+         "id": "en3-07",
+         "title": "En el médico",
+         "desc": "Le contás al médico qué te pasa, desde cuándo y dónde te duele, y entendés lo que te indica.",
+         "points": [
+          "Síntomas",
+          "Desde cuándo",
+          "El cuerpo",
+          "La receta"
+         ]
+        },
+        {
+         "id": "en3-08",
+         "title": "En la farmacia",
+         "desc": "Comprás remedios de venta libre, entendés cada cuánto tomarlos y sus efectos, y le pedís consejo al farmacéutico.",
+         "points": [
+          "Remedios de venta libre",
+          "Cada cuánto",
+          "Efectos",
+          "Preguntar al farmacéutico"
+         ]
+        },
+        {
+         "id": "en3-09",
+         "title": "Seguridad",
+         "desc": "Hacés una denuncia, describís a una persona y un objeto, y sabés qué hacer si perdés el pasaporte.",
+         "points": [
+          "Denunciar un robo",
+          "Describir a alguien",
+          "Describir un objeto",
+          "El consulado"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Experiencias",
+       "sessions": [
+        {
+         "id": "en3-10",
+         "title": "Experiencias",
+         "desc": "Contás lo que hiciste alguna vez en la vida, dónde estuviste y lo que ya hiciste o todavía no.",
+         "points": [
+          "Alguna vez",
+          "Estuve en",
+          "Nunca y ya",
+          "Todavía no"
+         ]
+        },
+        {
+         "id": "en3-11",
+         "title": "Describir lugares",
+         "desc": "Describís lugares con más precisión, decís qué vale la pena, hablás de cantidades y recomendás un destino.",
+         "points": [
+          "Adjetivos para lugares",
+          "Vale la pena",
+          "Mucho y poco",
+          "Recomendar un lugar"
+         ]
+        },
+        {
+         "id": "en3-12",
+         "title": "Mensajes y reseñas",
+         "desc": "Le escribís al anfitrión, mandás un correo formal, escribís una reseña y elegís el tono justo.",
+         "points": [
+          "Mensajes al anfitrión",
+          "Un correo formal",
+          "Una reseña",
+          "Formal o informal"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Experto",
+     "goal": "Entender anuncios y conversaciones reales y arreglártelas solo en cualquier imprevisto.",
+     "file": "cursos/ingles-viajar/experto.json",
+     "units": [
+      {
+       "title": "Entender mejor",
+       "sessions": [
+        {
+         "id": "en4-01",
+         "title": "Británico y americano",
+         "desc": "Reconocés las palabras, los pisos, la ortografía y la pronunciación que cambian entre el Reino Unido y Estados Unidos.",
+         "points": [
+          "Palabras distintas",
+          "La planta baja",
+          "La ortografía",
+          "La pronunciación"
+         ]
+        },
+        {
+         "id": "en4-02",
+         "title": "Frases rápidas",
+         "desc": "Entendés el inglés hablado rápido: contracciones, formas como gonna y wanna, muletillas, y cómo pedir que repitan.",
+         "points": [
+          "Contracciones",
+          "Gonna y wanna",
+          "Muletillas",
+          "Pedir que repitan"
+         ]
+        },
+        {
+         "id": "en4-03",
+         "title": "Phrasal verbs de viaje",
+         "desc": "Usás los verbos con partícula más comunes en un viaje: check in, pick up, get on, run out of y otros.",
+         "points": [
+          "Check in y check out",
+          "Pick up y drop off",
+          "Get on y get off",
+          "Run out of"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Situaciones complejas",
+       "sessions": [
+        {
+         "id": "en4-04",
+         "title": "Trabajar o estudiar afuera",
+         "desc": "Entendés los trámites de una visa, respondés en una entrevista, contás tu experiencia y hacés tus propias preguntas.",
+         "points": [
+          "Visas",
+          "Una entrevista",
+          "Tu experiencia",
+          "Preguntas para hacer"
+         ]
+        },
+        {
+         "id": "en4-05",
+         "title": "Alquilar un departamento",
+         "desc": "Alquilás por meses: entendés el contrato y el depósito, preguntás por los servicios, hablás con el dueño y negociás condiciones con if.",
+         "points": [
+          "Depósito y contrato",
+          "Servicios",
+          "El dueño",
+          "Condiciones con if"
+         ]
+        },
+        {
+         "id": "en4-06",
+         "title": "Negociar",
+         "desc": "Pedís un descuento, hacés una oferta, aceptás o rechazás con cortesía y cerrás el trato.",
+         "points": [
+          "Pedir un descuento",
+          "Ofrecer",
+          "Aceptar o rechazar",
+          "Cerrar el trato"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Conversaciones",
+       "sessions": [
+        {
+         "id": "en4-07",
+         "title": "Opinar",
+         "desc": "Das tu opinión, estás de acuerdo o no con cortesía y explicás tus razones.",
+         "points": [
+          "Dar tu opinión",
+          "Estar de acuerdo",
+          "No estar de acuerdo con cortesía",
+          "Dar razones"
+         ]
+        },
+        {
+         "id": "en4-08",
+         "title": "Contar anécdotas",
+         "desc": "Contás una anécdota de viaje: armás la escena, decís qué pasó, reaccionás a las historias de otros y cerrás la tuya.",
+         "points": [
+          "Lo que estaba pasando",
+          "When y while",
+          "Reaccionar",
+          "Terminar una historia"
+         ]
+        },
+        {
+         "id": "en4-09",
+         "title": "Invitar y responder",
+         "desc": "Invitás con cortesía, aceptás, decís que no sin quedar mal y proponés otro día.",
+         "points": [
+          "Te gustaría",
+          "Aceptar",
+          "Decir que no con cortesía",
+          "Proponer otro día"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Listo para viajar solo",
+       "sessions": [
+        {
+         "id": "en4-10",
+         "title": "Llamadas",
+         "desc": "Hacés y atendés llamadas: te presentás, pedís que hablen más fuerte, dejás un mensaje y dictás nombres y números.",
+         "points": [
+          "Presentarte por teléfono",
+          "Cuando se escucha mal",
+          "Dejar un mensaje",
+          "Deletrear y números"
+         ]
+        },
+        {
+         "id": "en4-11",
+         "title": "Buenos modales",
+         "desc": "Sabés cuánta propina dejar, respetás la fila, elegís temas de charla seguros y pedís perdón y agradecés como corresponde.",
+         "points": [
+          "Propinas",
+          "Hacer fila",
+          "Temas de charla",
+          "Pedir perdón y agradecer"
+         ]
+        },
+        {
+         "id": "en4-12",
+         "title": "Un viaje completo",
+         "desc": "Repasás un viaje de punta a punta, evitás los errores más comunes, sabés cómo seguir practicando y medís tu nivel con un examen gratuito.",
+         "points": [
+          "Repaso del viaje",
+          "Los errores más comunes",
+          "Seguir practicando",
+          "Medir tu nivel gratis"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -375,7 +1314,7 @@
    "area": "negocios",
    "title": "Finanzas personales",
    "photo": "ahorro",
-   "desc": "Armá un presupuesto, ahorrá con un objetivo y entendé cómo funcionan las tasas, la inflación y las inversiones más comunes.",
+   "desc": "Armá un presupuesto, ahorrá con un objetivo y entendé cómo funcionan las tasas, la inflación, el crédito y las inversiones más comunes, con cuentas reales.",
    "levels": [
     {
      "name": "Principiante",
@@ -538,7 +1477,480 @@
     },
     {
      "name": "Intermedio",
-     "goal": "Comparar tasas, cuidar tus ahorros de la inflación y conocer las inversiones más comunes."
+     "goal": "Usar bien los bancos y los pagos digitales, entender tu recibo de sueldo, pedir crédito con cuidado y proteger tu plata.",
+     "file": "cursos/finanzas/intermedio.json",
+     "units": [
+      {
+       "title": "Bancos y pagos",
+       "sessions": [
+        {
+         "id": "fi2-01",
+         "title": "Cuentas y billeteras",
+         "desc": "Conocés la caja de ahorro y la cuenta sueldo, distinguís el CBU, el CVU y el alias, y transferís sin errores.",
+         "points": [
+          "La caja de ahorro",
+          "La cuenta sueldo",
+          "CBU, CVU y alias",
+          "Transferencias"
+         ]
+        },
+        {
+         "id": "fi2-02",
+         "title": "Medios de pago",
+         "desc": "Elegís cómo pagar: efectivo, débito, crédito, QR o transferencia, y revisás el resumen para que no se te escape nada.",
+         "points": [
+          "Efectivo y débito",
+          "La tarjeta de crédito",
+          "QR y transferencias",
+          "Revisar el resumen"
+         ]
+        },
+        {
+         "id": "fi2-03",
+         "title": "Estafas",
+         "desc": "Reconocés los engaños por mensaje, cuidás tus claves y códigos, detectás las señales de alerta y sabés qué hacer si te pasa.",
+         "points": [
+          "El engaño por mensaje",
+          "Las claves y los códigos",
+          "Señales de alerta",
+          "Qué hacer si te pasa"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Tu sueldo",
+       "sessions": [
+        {
+         "id": "fi2-04",
+         "title": "Bruto y neto",
+         "desc": "Leés tu recibo de sueldo, calculás los aportes y sabés cuánto cobrás de aguinaldo y de vacaciones.",
+         "points": [
+          "El recibo de sueldo",
+          "Los aportes",
+          "El aguinaldo",
+          "Las vacaciones"
+         ]
+        },
+        {
+         "id": "fi2-05",
+         "title": "Trabajar por tu cuenta",
+         "desc": "Entendés el monotributo, facturás lo que cobrás, separás la plata del trabajo de la tuya y planeás con ingresos que varían.",
+         "points": [
+          "El monotributo",
+          "Facturar",
+          "Separar el dinero",
+          "Ingresos que varían"
+         ]
+        },
+        {
+         "id": "fi2-06",
+         "title": "Impuestos de todos los días",
+         "desc": "Calculás el IVA de una compra, ves los impuestos que hay en los precios, entendés ganancias y sabés para qué sirven.",
+         "points": [
+          "El IVA",
+          "Impuestos en el precio",
+          "Ganancias",
+          "Para qué sirven"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Crédito con cuidado",
+       "sessions": [
+        {
+         "id": "fi2-07",
+         "title": "Préstamos",
+         "desc": "Leés la TNA, la TEA y el CFT de un préstamo, calculás cuánto devolvés con la cuota fija y comparás ofertas.",
+         "points": [
+          "TNA y TEA",
+          "El costo financiero total",
+          "La cuota fija",
+          "Comparar préstamos"
+         ]
+        },
+        {
+         "id": "fi2-08",
+         "title": "Tu historial",
+         "desc": "Entendés qué es la Central de Deudores, leés tu situación, la consultás gratis y sabés cómo mejorarla.",
+         "points": [
+          "La Central de Deudores",
+          "Las situaciones",
+          "Consultarla gratis",
+          "Mejorarla"
+         ]
+        },
+        {
+         "id": "fi2-09",
+         "title": "Salir de las deudas",
+         "desc": "Hacés la lista de tus deudas, elegís un método para pagarlas, bola de nieve o avalancha, y sabés cuándo conviene refinanciar.",
+         "points": [
+          "Listar las deudas",
+          "Bola de nieve",
+          "Avalancha",
+          "Refinanciar"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Proteger lo que tenés",
+       "sessions": [
+        {
+         "id": "fi2-10",
+         "title": "Seguros",
+         "desc": "Entendés cómo funciona un seguro: la prima, la cobertura y la franquicia, y decidís qué conviene asegurar.",
+         "points": [
+          "La prima",
+          "La cobertura",
+          "La franquicia",
+          "Cuándo conviene"
+         ]
+        },
+        {
+         "id": "fi2-11",
+         "title": "La salud",
+         "desc": "Distinguís la obra social de la prepaga, sabés qué cubre el PMO, calculás los costos de un plan y manejás los aumentos.",
+         "points": [
+          "Obra social y prepaga",
+          "El PMO",
+          "Los costos",
+          "Los aumentos"
+         ]
+        },
+        {
+         "id": "fi2-12",
+         "title": "Grandes compras",
+         "desc": "Comparás contado y cuotas, entendés cómo pesan las cuotas con inflación, calculás lo que cuesta tener un auto y comparás ofertas.",
+         "points": [
+          "Contado o cuotas",
+          "Cuotas e inflación",
+          "El costo de tener un auto",
+          "Comparar ofertas"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Avanzado",
+     "goal": "Comparar tasas contra la inflación y conocer los instrumentos de inversión más comunes, con sus riesgos.",
+     "file": "cursos/finanzas/avanzado.json",
+     "units": [
+      {
+       "title": "Tasas e inflación",
+       "sessions": [
+        {
+         "id": "fi3-01",
+         "title": "Tasas",
+         "desc": "Pasás de una tasa nominal anual a una mensual y a una efectiva anual, y calculás la tasa real con la cuenta exacta.",
+         "points": [
+          "La tasa nominal anual",
+          "La tasa mensual",
+          "La tasa efectiva anual",
+          "La tasa real"
+         ]
+        },
+        {
+         "id": "fi3-02",
+         "title": "Plazo fijo",
+         "desc": "Sabés cómo funciona un plazo fijo, calculás su interés por días, conocés el plazo fijo UVA y qué cubre la garantía de los depósitos.",
+         "points": [
+          "Cómo funciona",
+          "Calcular el interés",
+          "El plazo fijo UVA",
+          "La garantía de los depósitos"
+         ]
+        },
+        {
+         "id": "fi3-03",
+         "title": "El tiempo a tu favor",
+         "desc": "Usás la regla del 72, ves cómo crecen los aportes de cada mes, comparás empezar antes o después y calculás el costo de esperar.",
+         "points": [
+          "La regla del 72",
+          "Aportes de cada mes",
+          "Empezar antes",
+          "El costo de esperar"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Invertir: lo básico",
+       "sessions": [
+        {
+         "id": "fi3-04",
+         "title": "Riesgo y rendimiento",
+         "desc": "Reconocés los tipos de riesgo, calculás el rendimiento de una inversión y elegís según el plazo, sabiendo que no hay ganancia sin riesgo.",
+         "points": [
+          "Qué es el riesgo",
+          "El rendimiento",
+          "El plazo",
+          "No hay ganancia sin riesgo"
+         ]
+        },
+        {
+         "id": "fi3-05",
+         "title": "Tu perfil de inversor",
+         "desc": "Conocés los perfiles conservador, moderado y agresivo, definís el horizonte de cada meta, medís cuánto podés perder y entendés el test de perfil.",
+         "points": [
+          "Conservador, moderado y agresivo",
+          "El horizonte",
+          "Cuánto podés perder",
+          "El test de perfil"
+         ]
+        },
+        {
+         "id": "fi3-06",
+         "title": "Diversificar",
+         "desc": "Repartís tu plata para que un problema no te haga perder todo: mezclás instrumentos y plazos, y rebalanceás tu cartera.",
+         "points": [
+          "No todo en un lugar",
+          "Mezclar instrumentos",
+          "Mezclar plazos",
+          "Rebalancear"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Instrumentos",
+       "sessions": [
+        {
+         "id": "fi3-07",
+         "title": "Fondos comunes de inversión",
+         "desc": "Entendés qué son las cuotapartes, distinguís los fondos money market, de renta fija y de renta variable, y sabés cómo rescatar.",
+         "points": [
+          "Las cuotapartes",
+          "Money market",
+          "Renta fija y variable",
+          "Rescatar"
+         ]
+        },
+        {
+         "id": "fi3-08",
+         "title": "Bonos",
+         "desc": "Entendés qué es un bono, calculás el cupón, sabés qué pasa al vencimiento y cómo pesa el riesgo de que no paguen.",
+         "points": [
+          "Qué es un bono",
+          "El cupón",
+          "El vencimiento",
+          "El riesgo de que no paguen"
+         ]
+        },
+        {
+         "id": "fi3-09",
+         "title": "Acciones y CEDEARs",
+         "desc": "Entendés qué significa ser socio de una empresa, calculás dividendos, ves por qué cambia el precio y conocés los CEDEARs.",
+         "points": [
+          "Ser socio",
+          "Dividendos",
+          "El precio cambia",
+          "CEDEARs"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Invertir con criterio",
+       "sessions": [
+        {
+         "id": "fi3-10",
+         "title": "Cómo empezar a invertir",
+         "desc": "Elegís un ALyC registrado, abrís tu cuenta comitente, calculás las comisiones y empezás de a poco.",
+         "points": [
+          "La ALyC",
+          "La cuenta comitente",
+          "Las comisiones",
+          "Empezar de a poco"
+         ]
+        },
+        {
+         "id": "fi3-11",
+         "title": "Estafas de inversión",
+         "desc": "Reconocés las señales de una estafa de inversión: la ganancia garantizada, el esquema Ponzi y la presión para decidir, y sabés verificar en la CNV.",
+         "points": [
+          "Ganancia garantizada",
+          "El esquema Ponzi",
+          "Presión para decidir",
+          "Verificar en la CNV"
+         ]
+        },
+        {
+         "id": "fi3-12",
+         "title": "El dólar y otras monedas",
+         "desc": "Entendés el tipo de cambio y la brecha, medís el riesgo cambiario y repartís tus ahorros en monedas.",
+         "points": [
+          "El tipo de cambio",
+          "La brecha",
+          "El riesgo cambiario",
+          "Repartir en monedas"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Experto",
+     "goal": "Planear metas grandes y el retiro, ordenar las cuentas de un emprendimiento y decidir mejor con tu plata.",
+     "file": "cursos/finanzas/experto.json",
+     "units": [
+      {
+       "title": "Metas grandes",
+       "sessions": [
+        {
+         "id": "fi4-01",
+         "title": "Tu patrimonio y tu plan",
+         "desc": "Separás activos y pasivos, calculás tu patrimonio neto, escribís metas medibles y armás un plan a 1, 5 y 10 años.",
+         "points": [
+          "Activos y pasivos",
+          "El patrimonio neto",
+          "Metas medibles",
+          "Un plan a 1, 5 y 10 años"
+         ]
+        },
+        {
+         "id": "fi4-02",
+         "title": "La vivienda",
+         "desc": "Comparás alquilar y comprar, leés un contrato de alquiler, entendés el crédito hipotecario y calculás el anticipo y los gastos.",
+         "points": [
+          "Alquilar o comprar",
+          "El contrato de alquiler",
+          "El crédito hipotecario",
+          "El anticipo y los gastos"
+         ]
+        },
+        {
+         "id": "fi4-03",
+         "title": "Tu carrera",
+         "desc": "Invertís en vos, calculás cuánto vale tu hora, preparás un pedido de aumento y comparás bien antes de cambiar de trabajo.",
+         "points": [
+          "Invertir en vos",
+          "Cuánto vale tu hora",
+          "Pedir un aumento",
+          "Cambiar de trabajo"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "El retiro",
+       "sessions": [
+        {
+         "id": "fi4-04",
+         "title": "La jubilación",
+         "desc": "Entendés cómo funciona la jubilación en la Argentina, qué años de aportes y qué edad pide, y cómo aportar si trabajás por tu cuenta.",
+         "points": [
+          "Cómo funciona",
+          "Los años de aportes",
+          "La edad",
+          "Aportar por tu cuenta"
+         ]
+        },
+        {
+         "id": "fi4-05",
+         "title": "Ahorrar para el retiro",
+         "desc": "Ves por qué conviene empezar temprano, estimás cuánto vas a necesitar, usás la regla del 4 % y elegís dónde ahorrar.",
+         "points": [
+          "Empezar temprano",
+          "Cuánto vas a necesitar",
+          "La regla del 4 %",
+          "Dónde ahorrar"
+         ]
+        },
+        {
+         "id": "fi4-06",
+         "title": "La familia y el dinero",
+         "desc": "Hablás de plata en pareja, elegís cómo compartir los gastos, sumás a tus hijos al presupuesto y dejás todo en orden.",
+         "points": [
+          "Hablar de plata en pareja",
+          "Cuentas compartidas",
+          "Hijos",
+          "Dejar todo en orden"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Emprender",
+       "sessions": [
+        {
+         "id": "fi4-07",
+         "title": "Los números de un emprendimiento",
+         "desc": "Separás costos fijos y variables, ponés un precio con criterio, calculás el margen y encontrás el punto de equilibrio.",
+         "points": [
+          "Costos fijos y variables",
+          "El precio",
+          "El margen",
+          "El punto de equilibrio"
+         ]
+        },
+        {
+         "id": "fi4-08",
+         "title": "El flujo de fondos",
+         "desc": "Seguís cuándo entra y cuándo sale la plata, calculás el capital de trabajo, cobrás a tiempo y separás las cuentas.",
+         "points": [
+          "Cuándo entra y cuándo sale",
+          "El capital de trabajo",
+          "Cobrar a tiempo",
+          "Separar las cuentas"
+         ]
+        },
+        {
+         "id": "fi4-09",
+         "title": "Crecer en orden",
+         "desc": "Formalizás tu emprendimiento, elegís cómo financiarte, reinvertís parte de la ganancia y sabés cuándo conviene contratar.",
+         "points": [
+          "Formalizarte",
+          "Financiarte",
+          "Reinvertir",
+          "Cuándo contratar"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Decidir mejor",
+       "sessions": [
+        {
+         "id": "fi4-10",
+         "title": "Los sesgos",
+         "desc": "Reconocés los sesgos que más te hacen perder plata: el presente que pesa más, el miedo a perder, seguir a la manada y el anclaje.",
+         "points": [
+          "El presente pesa más",
+          "Miedo a perder",
+          "Seguir a la manada",
+          "El anclaje"
+         ]
+        },
+        {
+         "id": "fi4-11",
+         "title": "Crisis y recuperación",
+         "desc": "Sabés qué hacer si perdés el ingreso, armás un presupuesto de emergencia, negociás tus deudas y volvés al orden.",
+         "points": [
+          "Perder el ingreso",
+          "El presupuesto de emergencia",
+          "Negociar deudas",
+          "Volver al orden"
+         ]
+        },
+        {
+         "id": "fi4-12",
+         "title": "Tu plan completo",
+         "desc": "Repasás todo el curso, armás tu plan en una página, lo revisás cada año y sabés dónde seguir aprendiendo gratis.",
+         "points": [
+          "Repaso",
+          "Tu plan en una página",
+          "Revisar cada año",
+          "Seguir aprendiendo gratis"
+         ]
+        }
+       ]
+      }
+     ]
     }
    ]
   }

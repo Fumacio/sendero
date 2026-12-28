@@ -1,6 +1,6 @@
 {
   const SD = window.SD, V1 = window.V1, V2 = window.V2;
-  const { today, uid, walk, levelDone, md, inline } = SD;
+  const { today, uid, walk, levelDone, md, inline, esc, stats } = SD;
   const app = document.getElementById('app');
   const $ = id => document.getElementById(id);
   const FALLBACK = 'sendero:sin-cuenta';
@@ -83,7 +83,7 @@
     if (!p.summit && S.courses.some(SD.courseDone)) { p.summit = true; changed = true; }
     if (typeof p.lessons !== 'number') { p.lessons = S.courses.reduce((a, c) => a + walk(c).list.filter(x => x.st === 'done').length, 0); changed = true; }
     if (typeof p.perfect !== 'number') { p.perfect = S.courses.reduce((a, c) => a + Object.values(c.progress || {}).filter(x => x && SD.accOf(x) >= 1).length, 0); changed = true; }
-    if (typeof p.lvls !== 'number') { p.lvls = SD.certsOf(S.courses).length; changed = true; }
+    if (typeof p.lvls !== 'number') { p.lvls = SD.certsOf(S.courses).filter(x => !x.course).length; changed = true; }
     if (typeof p.mastered !== 'number') { p.mastered = 0; changed = true; }
     if (typeof p.qDays !== 'number') { p.qDays = 0; changed = true; }
     /* a profile picture at random the first time; it stays until the person picks another */
@@ -96,11 +96,10 @@
     /* the new features are announced once to people who already studied; someone new finds them as they go */
     /* the news is for people who used Sendero before; the second one tells them about the catalog */
     if (!(p.news >= 2) && (S.own || !(p.lessons > 0 || Object.keys(p.days || {}).length))) { p.news = 2; changed = true; }
-    /* in the own app, someone without an account who already studied is offered to keep the progress in one */
-    const unsaved = S.own && !S.acct && !p.acctLater && (p.lessons > 0 || Object.keys(p.days || {}).length > 0);
-    S.notice = held.length ? { type: 'held', n: held.length } : planted.length ? { type: 'planted' } : items.length ? { type: 'items', ids: items.map(x => x.id) } : !(p.news >= 2) ? { type: 'news' } : unsaved ? { type: 'acct' } : null;
+    S.notice = held.length ? { type: 'held', n: held.length } : planted.length ? { type: 'planted' } : items.length ? { type: 'items', ids: items.map(x => x.id) } : !(p.news >= 2) ? { type: 'news' } : null;
     window.HITO.setWear(p.wear); applyTheme();
-    if (changed) saveProfile();
+    /* without an account and with nothing studied, nothing is written on the device */
+    if (changed && !(S.own && !S.acct && !S.courses.length)) saveProfile();
   }
   /* what the day's stone left: this week's pile, the streak, and the week planted if it was the seventh */
   const stoneRes = planted => ({ kinds: SD.pileOf(S.profile), streak: SD.streakOf(S.profile), plant: planted[0] || null, cunas: S.profile.cunas, weeks: S.profile.planted.length });
@@ -163,6 +162,8 @@
   }
   /* a new screen is drawn from scratch; the same screen drawn again is patched */
   function screenKey() {
+    if (S.view === 'auth') return 'auth:' + (S.au ? S.au.mode : '');
+    if (S.view === 'ob') return 'ob:' + (S.ob ? S.ob.step : '');
     if (S.view !== 'lesson') return S.view;
     const L = S.ls; if (!L) return 'lesson';
     return 'lesson:' + (L.loading ? 'load' : L.err ? 'err' : L.back != null ? 'b' + L.back : 'k' + L.k);
@@ -179,6 +180,8 @@
   function page() {
     if (S.view === 'boot' || S.view === 'welcome') return V1.welcome(S);
     if (S.view === 'setup') return V1.setup(S);
+    if (S.view === 'ob') return V1.onboard(S);
+    if (S.view === 'auth') return V1.auth(S);
     if (S.view === 'shell') return V1.shell(S, TABS[S.tab](S));
     return V2[S.view](S);
   }
@@ -191,7 +194,11 @@
     const sk = screenKey(), vk = sk + '|' + (S.view === 'shell' ? S.tab + ':' + (S.course ? S.course.id : '') : '');
     if (vk !== lastVisit) { S.visit = (S.visit || 0) + 1; lastVisit = vk; if (seer) { seer.disconnect(); seer = null; } }
     const html = page() + V2.sheet(S);
-    if (sk !== lastScreen || !app.firstChild) app.innerHTML = html; else patchHTML(app, html);
+    const fresh = sk !== lastScreen || !app.firstChild;
+    /* a password being typed is never in the HTML: it is carried over by hand */
+    const pws = !fresh && S.view === 'auth' ? [...app.querySelectorAll('#aupw, #aucode')].map(i => [i.id, i.value]) : [];
+    if (fresh) app.innerHTML = html; else patchHTML(app, html);
+    for (const [id, v] of pws) { const n = $(id); if (n && !n.value && v) n.value = v; }
     lastScreen = sk;
     S.fresh = false;
     /* a trail starts at its newest end; once there, it stays where you scrolled it */
@@ -209,11 +216,15 @@
     const sh = app.querySelector('.sheet');
     if (sh && prevType === shType) sh.scrollTop = shTop;
     if (sh && prevType !== shType) { (sh.querySelector('[data-autofocus]') || sh.querySelector('button:not([disabled])'))?.focus({ preventScroll: true }); return; }
+    /* a form newly shown: its first box is ready to type in */
+    if (fresh && !sh && S.view === 'auth') { const af = app.querySelector('[data-autofocus]'); if (af) { af.focus({ preventScroll: true }); return; } }
     /* once an answer is checked, Continue takes the focus unless something still on screen has it */
     if (refocus(fk)) return;
     const L = S.ls; if (sh || S.view !== 'lesson' || !L) return;
     if (L.back != null) app.querySelector('.fb [data-act="llive"]')?.focus({ preventScroll: true });
     else if (L.cur && L.cur.checked) app.querySelector('.fb [data-act="lnext"]')?.focus({ preventScroll: true });
+    /* an answer to write: the box is ready to type in as soon as the exercise appears */
+    else if (L.cur && !L.cur.fx && app.querySelector('.lsn input[data-f="typed"]')) { L.cur.fx = true; app.querySelector('.lsn input[data-f="typed"]').focus({ preventScroll: true }); }
   }
   function go(view) {
     if ((S.view === 'lesson' || S.view === 'read') && view !== S.view) stopTTS();
@@ -226,10 +237,17 @@
     window.scrollTo(0, 0); render(); idleAgain();
   }
   function openSheet(sheet) { S.sheetFrom = focusKey(document.activeElement); S.sheet = sheet; render(); }
-  function closeSheet() { S.sheet = null; S.afterNick = null; render(); refocus(S.sheetFrom); S.sheetFrom = null; idleAgain(); }
+  function closeSheet() {
+    if (S.sheet && S.sheet.type === 'keep') { PL.drop(); if (S.au) { S.au.busy = false; S.au.note = 'No entraste: en este dispositivo no cambió nada.'; } }
+    S.sheet = null; S.afterNick = null; render(); refocus(S.sheetFrom); S.sheetFrom = null; idleAgain();
+  }
 
   /* the feedback panel is fixed at the bottom: keep room for it, and once an answer is checked bring the answer into view */
   function afterLesson() {
+    drawLines();
+    const U0 = S.ls && S.ls.back == null && S.ls.cur;
+    if (U0 && U0.sayAuto && !S.sheet) { U0.sayAuto = false; setTimeout(() => { if (S.ls && S.ls.cur === U0 && !U0.checked) sayStep(false); }, 350); }
+    app.querySelectorAll('.edta').forEach(ta => syncScroll(ta));
     const fb = app.querySelector('.fb'), m = app.querySelector('.lsn'); if (!fb || !m) return;
     m.style.paddingBottom = fb.offsetHeight + 28 + 'px';
     if (S.ls) S.ls.anim = false;
@@ -363,7 +381,7 @@
     stopTTS();
     /* a lesson done before comes back with the other set of exercises */
     const set = c.cat && s.p ? 1 - (s.p.set | 0) : 0;
-    const L = S.ls = newRun({ s, cid: c.id, cat: !!c.cat, set, color: c.color, stones: SD.stonesOf(c, s.li), loading: true });
+    const L = S.ls = newRun({ s, cid: c.id, cat: !!c.cat, set, color: c.color, stones: SD.stonesOf(c, s.li), loading: true, py: V1.isPy(S, c) });
     go('lesson');
     let steps = null, failed = false;
     try { steps = await stepsOf(c, sid, set); } catch { failed = true; }
@@ -398,6 +416,12 @@
     if (st.type === 'fill') { U.toks = shuffle([...st.blanks, ...(st.extra || [])].map(t => ({ t }))); U.fills = st.blanks.map(() => null); }
     if (st.type === 'order') { let p, n = 0; do { p = perm(st.items.length); } while (n++ < 8 && p.every((v, i) => st.items[v] === st.items[i])); U.pool = p; U.seq = []; }
     if (st.type === 'match') Object.assign(U, { lv: perm(st.pairs.length), rv: perm(st.pairs.length), matched: [], selL: null, selR: null, bad: null, miss: 0 });
+    if (st.type === 'listen' || st.type === 'dialog') U.view = perm(st.options.length);
+    if (st.type === 'type' || st.type === 'number') U.val = '';
+    if (st.type === 'classify') { U.cls = st.items.map(() => null); U.order = perm(st.items.length); }
+    /* a code exercise you get back to starts with what you wrote last time */
+    if (st.type === 'code') { const L = S.ls; const kept = L && L.mem && L.k != null ? L.mem[L.k] : null; Object.assign(U, { code: kept != null ? kept : st.code, out: null, running: false, verdict: null }); }
+    if (st.say) U.sayAuto = true;
     return U;
   }
   function judge(st, U) {
@@ -405,6 +429,10 @@
     if (st.type === 'tf') return U.pick === (st.answer ? 1 : 0);
     if (st.type === 'fill') return U.fills.every((t, b) => U.toks[t].t === st.blanks[b]);
     if (st.type === 'order') return U.seq.every((v, i) => st.items[v] === st.items[i]);
+    if (st.type === 'listen' || st.type === 'dialog') return U.pick === st.answer;
+    if (st.type === 'type') return SD.typedOk(st, U.val);
+    if (st.type === 'number') return SD.numOk(st, U.val);
+    if (st.type === 'classify') return U.cls.every((c, i) => c === st.items[i][1]);
     return false;
   }
   /* the first try of each exercise is what counts for accuracy and review; a run of clean answers gets a cheer */
@@ -434,7 +462,79 @@
   function check() {
     const [L, st, U] = curStep();
     if (!st || st.type === 'learn' || st.type === 'match' || U.checked || !V2.ready(st, U)) return;
+    if (st.type === 'code') { checkCode(L, st, U); return; }
     U.checked = true; U.ok = judge(st, U); score(L, U.ok, U.ok); feel(U.ok); render();
+  }
+  /* ---------- code: run it, and check it against what the exercise asks ---------- */
+  async function runCode(L, st, U) {
+    if (U.running) return null;
+    U.running = true; render();
+    const res = await window.PY.run(U.code, { stdin: st.stdin, tests: '', files: st.files });
+    U.running = false;
+    if (S.ls !== L || L.cur !== U) return null;
+    U.out = res; render(); return res;
+  }
+  async function checkCode(L, st, U) {
+    if (U.running) return;
+    U.running = true; render();
+    const res = await window.PY.run(U.code, { stdin: st.stdin, tests: st.tests, files: st.files });
+    U.running = false;
+    if (S.ls !== L || L.cur !== U || U.checked) return;
+    const v = window.PY.verdict(st, res, U.code);
+    U.out = res;
+    /* without Python on this device the exercise can't be checked: it is shown solved and does not count against you */
+    if (v.kind === 'nopy') { U.checked = true; U.ok = true; U.verdict = v; U.nopy = true; score(L, true, true); toast(v.msg, 5200); render(); return; }
+    if (v.kind === 'empty') { toast(v.msg); render(); return; }
+    U.checked = true; U.ok = v.ok; U.verdict = v;
+    if (!v.ok) { L.mem = L.mem || {}; L.mem[L.k] = U.code; } else if (L.mem) delete L.mem[L.k];
+    score(L, U.ok, U.ok); feel(U.ok); render();
+  }
+  /* typing in the editor: the colours follow at once, without drawing the screen again */
+  function paintEditor(ta) {
+    const w = ta.closest('.edw'); const pre = w && w.querySelector('.edhl code'); if (pre) pre.innerHTML = SD.hl(ta.value) + '\n';
+    const n = ta.value.split('\n').length + 1; if (+ta.rows !== Math.max(5, n)) ta.rows = Math.max(5, n);
+    syncScroll(ta);
+  }
+  function syncScroll(ta) { const pre = ta.closest('.edw') && ta.closest('.edw').querySelector('.edhl'); if (pre) { pre.scrollTop = ta.scrollTop; pre.scrollLeft = ta.scrollLeft; } }
+  function editorInsert(ta, text) {
+    const a = ta.selectionStart, b = ta.selectionEnd;
+    ta.setRangeText(text, a, b, 'end');
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  /* the lines between matched pairs: from the middle of the right edge of one to the middle of the left edge of the other */
+  function drawLines() {
+    app.querySelectorAll('.mgrid').forEach(g => {
+      const svg = g.querySelector('.mlines'); if (!svg) return;
+      const box = g.getBoundingClientRect(); let h = '';
+      g.querySelectorAll('.mcol:first-of-type .mi.ok').forEach(l => {
+        const r = g.querySelector(`.mcol:last-of-type .mi.ok[data-k="${l.dataset.k}"]`); if (!r) return;
+        const a = l.getBoundingClientRect(), b = r.getBoundingClientRect(); const c = l.dataset.c || 0;
+        const x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top, x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top;
+        h += `<line class="ml c${c}" x1="${x1}" y1="${y1}" x2="${x2 - 6}" y2="${y2}"/><circle class="mc c${c}" cx="${x1}" cy="${y1}" r="4"/><path class="ma c${c}" d="M${x2 - 9} ${y2 - 5} L${x2} ${y2} L${x2 - 9} ${y2 + 5}Z"/>`;
+      });
+      svg.setAttribute('width', box.width); svg.setAttribute('height', box.height); svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+      if (svg.innerHTML !== h) svg.innerHTML = h;
+    });
+  }
+  /* ---------- the editor to try Python: from a card with code (with its code) or from the course (with what was left there) ---------- */
+  function openPlay(code) {
+    const pg = { code: code != null ? code : S.pgLast || '', stdin: '', out: null, running: false };
+    openSheet({ type: 'play', pg });
+    if (window.PY) window.PY.warm();
+  }
+  async function runPlay() {
+    const H = S.sheet; if (!H || H.type !== 'play') return; const P = H.pg; if (P.running) return;
+    if (!P.code.trim()) { toast('Escribí algo de código primero.'); return; }
+    P.running = true; render();
+    const stdin = String(P.stdin || '').replace(/\r/g, '').split('\n'); while (stdin.length && stdin[stdin.length - 1] === '') stdin.pop();
+    const res = await window.PY.run(P.code, { stdin, tests: '' });
+    P.running = false; if (S.sheet !== H) return;
+    P.out = res; render();
+  }
+  /* a phrase to hear is said once when its exercise appears; then with the buttons, at normal speed or slower */
+  function sayStep(slow) {
+    const [, st] = shown(); if (!st || !st.say || !VOX.ok) return;
+    stopTTS(); VOX.speak([{ t: st.say, lang: 'en' }], (slow ? 0.65 : 0.95) * (S.profile.rate || 1), () => {});
   }
   function next() {
     const [L, st, U] = curStep(); if (!st) return;
@@ -510,7 +610,7 @@
     const missed = exs.filter(k => !L.first[k]).map(k => L.steps[k]);
     c.weak = [...new Set([...(c.weak || []), ...missed.map(x => x.topic).filter(Boolean)])].slice(-20);
     const added = SD.reviewAdd(c, missed, s);
-    const xp = 10 + right * 5 + (acc === 1 ? 10 : 0) + (firstTime ? 10 : 0);
+    const xp = SD.lessonPts(right, exs.length, firstTime);
     const P = S.profile;
     P.xp = (P.xp || 0) + xp;
     const got = SD.addDay(P); const planted = got ? SD.plantWeeks(P) : [];
@@ -526,8 +626,6 @@
     const { cur } = walk(c);
     S.course = c;
     S.res = { cid: c.id, sid: s.id, title: s.title, li: s.li, acc, right, n: exs.length, xp, added, missed, mins: Math.max(1, Math.round((Date.now() - L.t0) / 60000)), next: cur && cur.id !== s.id ? cur : null, levelUp, stone: got ? stoneRes(planted) : null, wear, quests, ach };
-    /* in the own app, a guest who just studied finds the offer to keep the progress when back on Inicio */
-    if (S.own && !S.acct && !P.acctLater && !S.notice) S.notice = { type: 'acct' };
     S.ls = null; go('done'); SFX('done');
     await saveCourse(c); await saveProfile();
     warm(c);
@@ -546,7 +644,7 @@
   /* a short practice to save the day: five exercises from what you already did, the ones to review first */
   async function startPractice() {
     const c = S.course; const pool = []; const seen = new Set();
-    const add = x => { const k = x.type + '|' + (x.q || ''); if (seen.has(k)) return; seen.add(k); pool.push(x); };
+    const add = x => { const k = SD.exKey(x); if (seen.has(k)) return; seen.add(k); pool.push(x); };
     S.courses.forEach(k => k.review.forEach(r => add({ ...r.ex, rk: r.k, rdue: r.due, rc: k.id, rs: r.sid || '', rt: r.title || '', rcourse: k.topic })));
     if (pool.length < 5 && c) {
       for (const x of walk(c).list.filter(y => y.st === 'done').slice(-6).reverse()) {
@@ -578,12 +676,13 @@
     });
     const right = ks.filter(k => L.first[k]).length;
     const P = S.profile;
-    P.xp = (P.xp || 0) + right * 5; P.okTotal = (P.okTotal || 0) + right; P.mastered = (P.mastered || 0) + mastered;
+    const xp = SD.reviewPts(right);
+    P.xp = (P.xp || 0) + xp; P.okTotal = (P.okTotal || 0) + right; P.mastered = (P.mastered || 0) + mastered;
     /* a practice, or a review of five or more, counts as a lesson for the day's goal */
     const got = L.practice || ks.length >= 5 ? SD.addDay(P) : false; const planted = got ? SD.plantWeeks(P) : [];
-    const { quests, ach } = rewards({ ok: right, xp: right * 5, rev: ks.filter(k => L.steps[k].rk).length, run: runOf(L) });
+    const { quests, ach } = rewards({ ok: right, xp, rev: ks.filter(k => L.steps[k].rk).length, run: runOf(L) });
     const wear = SD.newItems(P).map(x => x.id);
-    S.res = { review: true, practice: !!L.practice, cid: L.cid, right, n: ks.length, xp: right * 5, mastered, items: ks.map(k => ({ st: L.steps[k], ok: L.first[k] })), stone: got ? stoneRes(planted) : null, wear, quests, ach };
+    S.res = { review: true, practice: !!L.practice, cid: L.cid, right, n: ks.length, xp, mastered, items: ks.map(k => ({ st: L.steps[k], ok: L.first[k] })), stone: got ? stoneRes(planted) : null, wear, quests, ach };
     S.ls = null; go('done'); SFX('done');
     for (const c of touched) await saveCourse(c);
     await saveProfile();
@@ -698,6 +797,7 @@
     }
     return { ok: !!synth, speak, stop };
   })();
+  window.SDVOX = VOX;
   function paintSpeak() {
     const b = app.querySelector('[data-act="lspeak"]'); if (!b) return;
     b.setAttribute('aria-pressed', String(!!S.ttsState));
@@ -867,7 +967,7 @@
     g.drawImage(logo, X, 102, 251, 60);
     g.textBaseline = 'alphabetic'; g.textAlign = 'right'; g.fillStyle = deep; g.font = `800 24px ${SANS}`;
     if ('letterSpacing' in g) g.letterSpacing = '3px';
-    g.fillText('CERTIFICADO DE NIVEL', W - X, 144);
+    g.fillText(ce.course ? 'CERTIFICADO DE CURSO' : 'CERTIFICADO DE NIVEL', W - X, 144);
     if ('letterSpacing' in g) g.letterSpacing = '0px';
     g.textAlign = 'left';
     /* Hito on a disc in the course colour */
@@ -879,10 +979,17 @@
     let fs = 96; g.font = `600 ${fs}px ${SERIF}`;
     while (fs > 56 && g.measureText(who).width > TW) { fs -= 4; g.font = `600 ${fs}px ${SERIF}`; }
     y += 24 + fs * .9; g.fillStyle = INK; g.fillText(lines(g, who, TW, 1)[0], X, y);
-    y += 72; g.fillStyle = INK2; g.font = `500 32px ${SANS}`; g.fillText('por completar el nivel', X, y);
-    y += 78; g.fillStyle = deep; g.font = `800 68px ${SANS}`; g.fillText(lines(g, ce.level, TW, 1)[0], X, y);
-    y += 64; g.fillStyle = INK; g.font = `700 42px ${SANS}`;
-    lines(g, 'de ' + ce.topic, TW, 2).forEach(l => { g.fillText(l, X, y); y += 54; });
+    y += 72; g.fillStyle = INK2; g.font = `500 32px ${SANS}`; g.fillText(ce.course ? 'por completar el curso' : 'por completar el nivel', X, y);
+    if (ce.course) {
+      g.fillStyle = deep; g.font = `800 64px ${SANS}`;
+      lines(g, ce.topic, TW, 2).forEach(l => { y += 76; g.fillText(l, X, y); });
+      y += 60; g.fillStyle = INK; g.font = `700 38px ${SANS}`;
+      g.fillText(lines(g, ce.from === ce.to ? 'Nivel ' + ce.to : `Niveles ${ce.from} a ${ce.to}`, TW, 1)[0], X, y); y += 54;
+    } else {
+      y += 78; g.fillStyle = deep; g.font = `800 68px ${SANS}`; g.fillText(lines(g, ce.level, TW, 1)[0], X, y);
+      y += 64; g.fillStyle = INK; g.font = `700 42px ${SANS}`;
+      lines(g, 'de ' + ce.topic, TW, 2).forEach(l => { g.fillText(l, X, y); y += 54; });
+    }
     y += 30; g.fillStyle = INK2; g.font = `600 30px ${SANS}`;
     g.fillText(`${SD.plural(ce.n, 'lección', 'lecciones')}  ·  ${Math.round(ce.acc * 100)}% de aciertos`, X, y);
     y += 46; g.fillText(SD.fullDate(ce.at), X, y);
@@ -979,28 +1086,47 @@
     else if (f === 'edate' && S.edit) S.edit.date = el.value;
     else if (f === 'etarget' && S.edit) { S.edit.target = +el.value; const g = $('egv'); if (g) g.textContent = el.value; }
     else if (f === 'remind' && /^([01]\d|2[0-3]):[0-5]\d$/.test(el.value)) { S.profile.remind = el.value; saveProfileSoon(); }
-    else if (f === 'legal' && S.sheet && S.sheet.type === 'login') {
-      /* without drawing the sheet again, so the email being typed stays */
-      S.sheet.legal = el.checked;
-      if (el.checked && S.sheet.err === LEGAL_ERR) { S.sheet.err = ''; const fe = app.querySelector('.sheet .ferr'); if (fe) fe.remove(); }
+    else if (f === 'typed' || f === 'code') {
+      const [, st, U] = curStep(); if (!st || !U || U.checked) return;
+      if (f === 'code') { U.code = el.value; paintEditor(el); } else U.val = el.value;
+      const b = app.querySelector('.fb [data-act="lcheck"]'); if (b) b.disabled = !V2.ready(st, U);
+      const r = app.querySelector('[data-act="creset"]'); if (f === 'code' && !r !== (U.code === st.code)) render();
     }
+    else if ((f === 'pcode' || f === 'pin') && S.sheet && S.sheet.type === 'play') {
+      const P = S.sheet.pg;
+      if (f === 'pin') { P.stdin = el.value; return; }
+      const had = !!P.code; P.code = S.pgLast = el.value; paintEditor(el);
+      if (had !== !!P.code) render();
+    }
+    else if (f === 'aulegal' && S.au) {
+      /* without drawing the screen again, so what is being typed stays */
+      S.au.legal = el.checked;
+      if (el.checked && S.au.err === LEGAL_ERR) { S.au.err = ''; const fe = app.querySelector('.au .ferr'); if (fe) fe.remove(); }
+    }
+    else if (f === 'obremind' && S.ob && /^([01]\d|2[0-3]):[0-5]\d$/.test(el.value)) S.ob.remind = el.value;
   });
   app.addEventListener('submit', e => {
     e.preventDefault();
     if (e.target.dataset.act === 'nick') { const n = $('nickq'); setNick(n && n.value); }
-    if (e.target.dataset.act === 'lemail') { const n = $('lmailq'); loginSend(n && n.value); }
-    if (e.target.dataset.act === 'lcode') { const n = $('lcodeq'); loginCode(n && n.value); }
-  });
-  /* the six numbers of the code are sent as soon as they are all there */
-  app.addEventListener('input', e => {
-    if (e.target.id !== 'lcodeq') return;
-    const d = e.target.value.replace(/\D/g, '');
-    if (d.length === 6 && S.sheet && S.sheet.type === 'login' && !S.sheet.busy) loginCode(d);
+    if (e.target.dataset.act === 'auform') authSubmit();
+    if (e.target.dataset.act === 'pwform') pwSave();
   });
 
   /* ---------- clicks ---------- */
   const ACT = {
-    start: () => (S.courses.length ? toTab('home') : newCourse()),
+    start: () => (S.courses.length ? toTab('home') : S.own && !S.acct ? startOb() : newCourse()),
+    signup: () => openAuth('signup', 'legacy'),
+    obnext: () => obNext(),
+    obback: () => obBack(),
+    obremind: () => obRemind(),
+    obskip: () => { S.ob.remindOn = false; obNext(); },
+    aumode: b => { const A = S.au; if (!A || A.busy) return; keepTyped(); A.mode = b.dataset.v; A.err = ''; A.note = ''; render(); },
+    aunew: () => { if (S.au && S.au.busy) return; keepTyped(); if (S.courses.length) openAuth('signup', 'legacy'); else startOb(); },
+    aushow: () => { const A = S.au; if (!A) return; keepTyped(); A.show = !A.show; render(); const p = $('aupw'); if (p) p.focus(); },
+    auback: () => authBack(),
+    auresend: () => { const A = S.au; if (A && !A.busy) sendCode(A.email, true); },
+    keepmine: () => keepPick('mine'),
+    keeptheirs: () => keepPick('theirs'),
     tab: b => toTab(b.dataset.v),
     switch: b => { if (pickCourse(b.dataset.cid)) toTab('course'); },
     switcher: () => { S.swq = ''; openSheet({ type: 'switcher' }); },
@@ -1038,6 +1164,16 @@
     rdback: () => closeRead(),
     lcheck: () => check(),
     lpick: b => { const [, st, U] = curStep(); if (!st || U.checked) return; U.pick = +b.dataset.k; render(); },
+    lsay: () => sayStep(false),
+    ltry: () => { const [, st] = shown(); if (st) openPlay(V2.cardCode(st)); },
+    play: () => openPlay(null),
+    prun: () => runPlay(),
+    pclear: () => { const H = S.sheet; if (!H || H.type !== 'play') return; H.pg.code = ''; H.pg.out = null; S.pgLast = ''; render(); const ta = app.querySelector('.sheet .edta'); if (ta) ta.focus(); },
+    lsayslow: () => sayStep(true),
+    lcls: b => { const [, st, U] = curStep(); if (!st || st.type !== 'classify' || U.checked) return; const i = +b.dataset.k, v = +b.dataset.v; if (st.items[i] && st.cats[v] != null) { U.cls[i] = U.cls[i] === v ? null : v; render(); } },
+    crun: () => { const [L, st, U] = curStep(); if (st && st.type === 'code' && !U.checked) runCode(L, st, U); },
+    creset: () => { const [, st, U] = curStep(); if (!st || st.type !== 'code' || U.checked) return; U.code = st.code; U.out = null; const ta = app.querySelector('.lsn .edta'); if (ta) { ta.value = st.code; paintEditor(ta); } render(); },
+    ckey: b => { const ta = app.querySelector('.edta:not([readonly])'); if (!ta) return; if (document.activeElement !== ta) { ta.focus({ preventScroll: true }); } editorInsert(ta, b.dataset.v); },
     ltok: b => fillTok(+b.dataset.k),
     lslot: b => fillSlot(+b.dataset.k),
     lseq: b => orderAdd(+b.dataset.k),
@@ -1054,6 +1190,8 @@
     goal: b => { S.profile.goal = +b.dataset.v; render(); saveProfile(); },
     sumar: () => { const c = S.course; const nx = c && walk(c).cur; if (nx) openLesson(nx.id, c.id); else startPractice(); },
     practice: () => startPractice(),
+    /* the exercises of the end screen, folded or open */
+    missx: () => { if (S.res) { S.res.open = !S.res.open; render(); } },
     cuna: () => {
       if (!SD.useCuna(S.profile)) return;
       SFX('stone'); render(); saveProfile();
@@ -1095,15 +1233,13 @@
     },
     armario: () => { S.notice = null; toTab('profile'); const a = document.getElementById('armario'); if (a) a.scrollIntoView({ block: 'start' }); },
     rateset: b => { S.profile.rate = +b.dataset.v; render(); saveProfile(); },
-    login: () => openLogin(),
-    lchange: () => { const H = S.sheet; if (H && H.type === 'login' && !H.busy) { H.step = 'email'; H.err = ''; H.note = ''; render(); } },
-    lresend: () => { const H = S.sheet; if (H && H.type === 'login') loginSend(H.email); },
+    login: () => openAuth('login'),
     logout: () => openSheet({ type: 'logout' }),
     logoutyes: () => logout(false),
     logoutforce: () => logout(true),
     delacct: () => openSheet({ type: 'delacct' }),
+    pwedit: () => openSheet({ type: 'pw', busy: false, err: '' }),
     delacctyes: () => deleteAccount(),
-    acctlater: () => { S.profile.acctLater = true; S.notice = null; render(); saveProfile(); },
     remindoff: () => remindOff(),
     syncnow: () => { PL.flush().then(() => toast('Tu progreso está guardado en tu cuenta.')).catch(e => toast(e.message || 'No se pudo guardar ahora. Probá más tarde.')); }
   };
@@ -1113,6 +1249,33 @@
     if (b.dataset.act !== 'scrim') e.preventDefault();
     f(b, e);
   });
+  /* keys in the code editor: Tab indents, Enter keeps the indentation (and adds one after a colon), Ctrl+Enter runs, Esc leaves */
+  app.addEventListener('keydown', e => {
+    const ta = e.target.closest && e.target.closest('.edta'); if (!ta || ta.readOnly) return;
+    /* Esc leaves the editor first (Tab writes spaces in it); a second Esc closes what is open */
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); ta.blur(); return; }
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (S.sheet && S.sheet.type === 'play') ACT.prun(); else ACT.crun(); return; }
+    if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); editorInsert(ta, '    '); return; }
+    if (e.key === 'Tab' && e.shiftKey) {
+      e.preventDefault(); const a = ta.selectionStart; const ls = ta.value.lastIndexOf('\n', a - 1) + 1; const lead = /^ {1,4}/.exec(ta.value.slice(ls));
+      if (lead) { ta.setRangeText('', ls, ls + lead[0].length, 'end'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+      return;
+    }
+    if (e.key === 'Enter' && !e.shiftKey && !e.altKey) {
+      e.preventDefault(); const a = ta.selectionStart; const ls = ta.value.lastIndexOf('\n', a - 1) + 1; const line = ta.value.slice(ls, a);
+      const ind = /^ */.exec(line)[0] + (/:\s*$/.test(line) ? '    ' : '');
+      editorInsert(ta, '\n' + ind);
+    }
+  });
+  app.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !(e.target.matches && e.target.matches('input[data-f="typed"]'))) return;
+    e.preventDefault(); const [, st, U] = curStep(); if (!st) return;
+    if (U.checked) next(); else check();
+  });
+  app.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('edta')) syncScroll(e.target); }, true);
+  /* the symbols under the editor write without taking the focus away from it, so the phone keyboard stays open */
+  app.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.edkb')) e.preventDefault(); });
+  window.addEventListener('resize', () => { if (S.view === 'lesson') drawLines(); });
   /* keys in a lesson: 1 to 9 (or a to d) pick, Backspace takes back a piece, Enter checks and continues */
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && S.sheet) { closeSheet(); return; }
@@ -1136,7 +1299,8 @@
     }
     if (U.checked || (key.length !== 1 && e.key !== 'Backspace')) return;
     const d = '123456789'.indexOf(key);
-    if (st.type === 'choice') { const i = d >= 0 ? d : 'abcd'.indexOf(key); if (i >= 0 && i < U.view.length) { e.preventDefault(); U.pick = U.view[i]; render(); } }
+    if (st.type === 'listen' && key === 'e') { e.preventDefault(); sayStep(false); return; }
+    if (st.type === 'choice' || st.type === 'listen' || st.type === 'dialog') { const i = d >= 0 ? d : 'abcd'.indexOf(key); if (i >= 0 && i < U.view.length) { e.preventDefault(); U.pick = U.view[i]; render(); } }
     else if (st.type === 'tf') { const v = key === '1' || key === 'v' ? 1 : key === '2' || key === 'f' ? 0 : null; if (v != null) { e.preventDefault(); U.pick = v; render(); } }
     else if (st.type === 'fill') {
       if (e.key === 'Backspace') { e.preventDefault(); let b = -1; U.fills.forEach((x, i) => { if (x != null) b = i; }); if (b >= 0) fillSlot(b); }
@@ -1159,6 +1323,7 @@
   const BUSY = new Set(['boot', 'lesson', 'done', 'stone', 'levelup', 'read']);
   function busyNow() { const b = BUSY.has(S.view) || !!S.sheet; if (b) S.pullLater = true; return b; }
   function idleAgain() {
+    if (S.own && !S.acct && S.reauth != null && !busyNow()) { const e = S.reauth; S.reauth = null; openAuth('login', '', e); S.au.note = 'Tu sesión terminó. Entrá de nuevo: lo que hiciste en este dispositivo se guarda en tu cuenta.'; render(); return; }
     if (!S.own || !S.acct || busyNow()) return;
     if (S.stale) { refresh(); return; }
     if (S.pullLater) { S.pullLater = false; PL.flush().catch(() => {}); }
@@ -1178,14 +1343,21 @@
   }
   function onRemote() { if (busyNow()) S.stale = true; else refresh(); }
   function onSyncState() { if (S.view === 'shell' && S.tab === 'profile' && !S.sheet) render(); }
+  /* the session ended on the server (closed from another device, or after months without use): enter again.
+     What is on this device stays and goes up to the account on entering */
   function onEnded() {
+    const was = S.acct && S.acct.email;
     S.acct = null; S.mode = 'local';
-    toast('Tu sesión terminó. Tu progreso sigue en este dispositivo: entrá de nuevo para guardarlo en tu cuenta.', 6500);
-    if (!S.sheet) render();
+    if (S.view === 'lesson' || S.view === 'done' || S.sheet) { S.reauth = was || ''; toast('Tu sesión terminó. Al terminar, volvé a entrar para guardar tu progreso.', 6500); return; }
+    openAuth('login', '', was || '');
+    S.au.note = 'Tu sesión terminó. Entrá de nuevo: lo que hiciste en este dispositivo se guarda en tu cuenta.';
+    render();
   }
   /* Android's back button: closes what is open, steps back, and at the start leaves the app */
   function onBack() {
-    if (S.sheet) { if (!(S.sheet.type === 'login' && S.sheet.busy)) closeSheet(); return true; }
+    if (S.sheet) { if (!S.sheet.busy) closeSheet(); return true; }
+    if (S.view === 'ob') { obBack(); return true; }
+    if (S.view === 'auth') { authBack(); return true; }
     if (S.view === 'lesson') { quitLesson(false); return true; }
     if (S.view === 'read') { closeRead(); return true; }
     if (S.view === 'trail') { ACT.trailback(); return true; }
@@ -1206,41 +1378,149 @@
     if (S.acct) PL.flush().catch(() => {});
   }
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  const LEGAL_ERR = 'Para seguir, marcá la casilla: aceptás los términos y la política de privacidad.';
-  function openLogin() { S.notice = null; openSheet({ type: 'login', step: 'email', email: S.loginEmail || '', busy: false, err: '', note: '' }); }
-  async function loginSend(email) {
-    const H = S.sheet; if (!H || H.type !== 'login' || H.busy) return;
-    const e = String(email || '').trim();
-    if (!EMAIL.test(e) || e.length > 254) { H.email = e; H.err = 'Revisá el correo: no parece una dirección válida.'; render(); return; }
-    /* the box is ticked by the person, never by the app: it is their consent */
-    if (!H.legal) { H.email = e; H.err = LEGAL_ERR; render(); const cb = $('llegal'); if (cb) cb.focus({ preventScroll: false }); return; }
-    const again = H.step === 'code' && H.email === e;
-    H.email = e; S.loginEmail = e; H.busy = true; H.err = ''; H.note = ''; render();
-    try {
-      await PL.start(e);
-      if (S.sheet !== H) return;
-      H.step = 'code'; H.note = again ? 'Te mandamos un código nuevo.' : '';
-    } catch (err) {
-      if (S.sheet !== H) return;
-      if (err.code === 'wait') { H.step = 'code'; H.note = err.message; }
-      else H.err = err.message;
-    }
-    H.busy = false; render();
+  const LEGAL_ERR = 'Para crear tu cuenta, marcá la casilla: aceptás los términos y la política de privacidad.';
+  /* ---------- the first time: course, level, goal, reminder, account ---------- */
+  function startOb() {
+    Object.assign(S.form, { examOn: false, date: '', goal: S.form.goal || 1 });
+    S.ob = { step: 'course', remind: (S.ob && S.ob.remind) || REMIND, remindOn: false };
+    fixForm(); go('ob');
+    if (!S.cat) loadCatalog().catch(() => {});
   }
-  async function loginCode(code) {
-    const H = S.sheet; if (!H || H.type !== 'login' || H.busy) return;
-    const c = String(code || '').replace(/\D/g, '');
-    if (c.length !== 6) { H.err = 'El código tiene 6 números.'; render(); return; }
-    H.busy = true; H.err = ''; H.note = ''; render();
+  function obNext() {
+    const O = S.ob; if (!O) return;
+    const k = V1.setupCourse(S);
+    if (O.step === 'course' && (!k || k.soon)) return;
+    if (O.step === 'level') { const l = k && k.levels.find(x => x.name === S.form.start); if (!l || !l.units) return; }
+    const i = V1.OB_STEPS.indexOf(O.step);
+    if (V1.OB_STEPS[i + 1] === 'signup') { openAuth('signup', 'ob'); return; }
+    O.step = V1.OB_STEPS[i + 1]; O.denied = false; render(); window.scrollTo(0, 0);
+  }
+  function obBack() {
+    const O = S.ob; if (!O || O.busy) return;
+    const i = V1.OB_STEPS.indexOf(O.step);
+    if (i <= 0) { S.ob = null; go('welcome'); return; }
+    O.step = V1.OB_STEPS[i - 1]; render();
+  }
+  /* the reminder is set now, on the phone: the system asks for permission right after the person chose to have it */
+  async function obRemind() {
+    const O = S.ob; if (!O || O.busy) return;
+    const hm = O.remind || REMIND;
+    if (PL.reminder) {
+      O.busy = true; render();
+      let r = null; try { r = await PL.reminder.set(hm); } catch {}
+      O.busy = false;
+      if (r && r.denied) { O.denied = true; O.remindOn = false; render(); return; }
+      O.remindOn = !!(r && r.ok);
+      if (!O.remindOn) toast('No se pudo programar el aviso. Lo podés activar después en Perfil.');
+      else toast(`Listo: te avisamos todos los días a las ${hm}.`);
+    } else if (S.dl) {
+      await saveFile('sendero-recordatorio.ics', icsFor(hm), `Abrí el archivo para sumar el recordatorio de las ${hm} a tu calendario.`);
+    }
+    obNext();
+  }
+
+  /* ---------- the account: create it, enter, or choose a new password ---------- */
+  function openAuth(mode, from, email) {
+    S.sheet = null;
+    const prev = S.au || {};
+    S.au = { mode, from: from || (prev.mode === 'signup' ? prev.from : ''), email: email != null ? email : prev.email || S.loginEmail || '', legal: !!prev.legal, busy: false, err: '', note: '', show: false };
+    go('auth');
+  }
+  /* what is typed survives the screen being drawn again */
+  function keepTyped() { const A = S.au; if (!A) return; const m = $('aumail'); if (m) A.email = m.value.trim(); }
+  function authBack() {
+    const A = S.au; if (!A || A.busy) return;
+    if (A.mode === 'code') { A.mode = 'reset'; A.err = ''; A.note = ''; render(); return; }
+    if (A.mode === 'reset') { A.mode = 'login'; A.err = ''; A.note = ''; render(); return; }
+    if (A.mode === 'signup' && A.from === 'ob' && S.ob) { S.ob.step = 'remind'; S.au = null; go('ob'); return; }
+    S.au = null; go('welcome');
+  }
+  const pwErr = p => (p.length < 8 ? 'La contraseña tiene que tener al menos 8 caracteres.' : p.length > 128 ? 'La contraseña puede tener hasta 128 caracteres.' : '');
+  function fail(A, msg, focusId) { A.busy = false; A.err = msg; render(); const n = focusId && $(focusId); if (n) n.focus(); }
+  const helpLine = () => (PL.contact ? ` Si no te llega, escribinos a <a href="mailto:${esc(PL.contact)}">${esc(PL.contact)}</a> desde ese correo y te ayudamos.` : '');
+  async function sendCode(email, again) {
+    const A = S.au; if (!A) return;
+    A.busy = true; A.err = ''; A.note = ''; render();
+    try { await PL.start(email); if (S.au !== A) return; A.mode = 'code'; A.busy = false; A.note = again ? 'Te mandamos un código nuevo.' : ''; render(); }
+    catch (err) {
+      if (S.au !== A) return;
+      if (err.code === 'wait') { A.mode = 'code'; A.busy = false; A.note = esc(err.message); render(); return; }
+      if (err.code === 'mail_off') { A.busy = false; A.note = 'Todavía no podemos mandar correos desde Sendero.' + (helpLine() || ' Probá de nuevo más adelante.'); render(); return; }
+      fail(A, err.message);
+    }
+  }
+  async function authSubmit() {
+    const A = S.au; if (!A || A.busy) return;
+    keepTyped();
+    const email = A.email; const pwN = $('aupw'); const pw = pwN ? pwN.value : '';
+    if (A.mode !== 'code' && (!EMAIL.test(email) || email.length > 254)) { fail(A, 'Revisá el correo: no parece una dirección válida.', 'aumail'); return; }
+    S.loginEmail = email;
+    if (A.mode === 'reset') { sendCode(email, false); return; }
+    let code = '';
+    if (A.mode === 'code') { const c = $('aucode'); code = String(c ? c.value : '').replace(/\D/g, ''); if (code.length !== 6) { fail(A, 'El código tiene 6 números.', 'aucode'); return; } }
+    if (A.mode === 'login' && !pw) { fail(A, 'Escribí tu contraseña.', 'aupw'); return; }
+    if (A.mode !== 'login') { const e = pwErr(pw); if (e) { fail(A, e, 'aupw'); return; } }
+    /* the box is ticked by the person, never by the app: it is their consent */
+    if (A.mode === 'signup' && !A.legal) { fail(A, LEGAL_ERR, 'aulegal'); return; }
+    A.busy = true; A.err = ''; A.note = ''; render();
     clearTimeout(profT);
-    try { if (S.loaded) await S.store.set('profile', S.profile); } catch {}
+    try { if (S.loaded && S.courses.length) await S.store.set('profile', S.profile); } catch {}
     let r;
-    try { r = await PL.verify(H.email, c, H.legal ? PL.legal : 0); }
+    try {
+      r = A.mode === 'signup' ? await PL.signup(email, pw, PL.legal) : A.mode === 'login' ? await PL.login(email, pw) : await PL.reset(email, code, pw);
+    } catch (err) {
+      if (S.au !== A) return;
+      if (err.code === 'exists') { A.mode = 'login'; fail(A, 'Ya hay una cuenta con ese correo. Entrá con tu contraseña.', 'aupw'); return; }
+      if (err.code === 'legal' && A.mode === 'code') { fail(A, 'No encontramos una cuenta con ese correo. Creá una nueva desde el principio.'); return; }
+      if (err.code === 'wrong' && A.mode === 'login') { fail(A, err.message + ' Si tu cuenta es de antes y nunca elegiste una contraseña, tocá ¿Olvidaste tu contraseña?', 'aupw'); return; }
+      fail(A, err.message, err.code === 'password' || err.code === 'weak' ? 'aupw' : err.code === 'code' || err.code === 'expired' ? 'aucode' : null);
+      return;
+    }
+    if (S.au !== A) return;
+    if (r.choose) { openSheet({ type: 'keep', mine: sumUp(r.choose.mine), theirs: sumUp(r.choose.theirs), email: r.email }); return; }
+    await entered(r);
+  }
+  async function pwSave() {
+    const H = S.sheet; if (!H || H.type !== 'pw' || H.busy) return;
+    const cur = ($('pwcur') || {}).value || '', nw = ($('pwnew') || {}).value || '';
+    const e = pwErr(nw); if (e) { H.err = e; render(); const n = $('pwnew'); if (n) n.focus(); return; }
+    H.busy = true; H.err = ''; render();
+    try { await PL.changePassword(cur, nw); }
     catch (err) { if (S.sheet === H) { H.busy = false; H.err = err.message; render(); } return; }
-    S.acct = PL.account(); S.mode = 'sendero'; S.sheet = null; S.notice = null;
+    closeSheet(); toast('Cambiaste tu contraseña.');
+  }
+  /* what each side has, for choosing which one stays */
+  function sumUp(side) {
+    const p = side.profile || {}; const cs = cleanCourses(side.courses || []);
+    return { xp: p.xp || 0, days: Object.keys(p.days || {}).length, done: cs.reduce((a, c) => a + stats(c).done, 0), topics: cs.map(c => c.topic) };
+  }
+  async function keepPick(which) {
+    const H = S.sheet; if (!H || H.type !== 'keep' || H.busy) return;
+    H.busy = true; render();
+    let r;
+    try { r = await PL.choose(which); }
+    catch (err) { H.busy = false; H.err = err.message; render(); return; }
+    S.sheet = null;
+    await entered(r);
+  }
+  async function entered(r) {
+    const A = S.au; const fromOb = !!(A && A.mode === 'signup' && A.from === 'ob' && S.ob);
+    S.acct = PL.account(); S.mode = 'sendero'; S.sheet = null; S.notice = null; S.reauth = null;
     S.profile = newProfile(); S.courses = []; S.course = null;
-    await load();
-    toast(r.merged ? 'Listo: cargamos el progreso de tu cuenta.' : 'Listo: desde ahora tu progreso se guarda en tu cuenta.', 5200);
+    await load(fromOb ? obFinish : null);
+    S.au = null;
+    toast(r.created ? (fromOb ? 'Listo: tu cuenta está creada. Empezá por la primera lección.' : 'Listo: tu cuenta está creada y tu progreso quedó guardado.')
+      : r.kept === 'mine' ? 'Listo: tu cuenta ahora tiene el progreso de este dispositivo.' : 'Listo: entraste a tu cuenta.', 5200);
+  }
+  /* after the account: the course chosen at the start, the goal, and the reminder */
+  function obFinish() {
+    const O = S.ob || {}; const F = S.form;
+    if ([1, 2, 3, 5].includes(F.goal)) S.profile.goal = F.goal;
+    if (O.remind) S.profile.remind = O.remind;
+    if (O.remindOn) S.profile.remindOn = true;
+    S.ob = null;
+    const k = V1.setupCourse(S);
+    if (k && V1.setupOk(S)) createCourse(); else { saveProfile(); newCourse(); }
   }
   /* closing the session or deleting the account leaves this device as new */
   async function resetAll(msg) {
@@ -1267,7 +1547,7 @@
   }
 
   /* ---------- boot: account, data ---------- */
-  async function load() {
+  async function load(after) {
     const timer = setTimeout(() => toast('Tus datos tardan en llegar. Seguimos intentando.'), 10000);
     try {
       const [profile, courses] = await Promise.all([S.store.get('profile'), S.store.list('course')]);
@@ -1280,7 +1560,12 @@
       S.loaded = true;
       if (S.cat) S.courses.forEach(c => { if (SD.syncCourse(c, S.cat)) saveCourse(c); });
       settle();
-      if (S.courses.length) toTab('home'); else go('welcome');
+      /* in the own app nothing opens without an account */
+      if (after) after();
+      else if (S.own && !S.acct) go('welcome');
+      else if (S.courses.length) toTab('home');
+      else if (S.own) newCourse();
+      else go('welcome');
       if (S.course) warm(S.course);
       Promise.all(S.courses.map(checkGone)).then(r => { if (r.some(Boolean) && S.view !== 'lesson' && S.view !== 'done') render(); });
     } catch (e) {

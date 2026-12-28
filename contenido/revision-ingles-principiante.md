@@ -29,15 +29,19 @@ Explicación: *Hello* es el saludo que sirve siempre. *Hey* es muy informal, *By
 
 Pista: Es el primer saludo de la tarjeta.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escuchar*
 
-**2. *Hi* es un saludo más informal que *Hello*.**
+**2. Escuchá el saludo y elegí cuál es.**
 
-Respuesta: **Verdadero**
+Se escucha: *Hello.*
 
-Explicación: Las dos palabras quieren decir “hola”, pero *Hi* suena más relajado. Igual se usa muchísimo, también en un mostrador o en un negocio.
+- **[correcta]** Hello
+- Goodbye
+- Thank you
 
-Pista: Fijate qué dice la tarjeta de cada saludo.
+Explicación: Dice *Hello*, “hola”: el saludo que sirve en cualquier situación.
+
+Pista: Es un saludo, no una despedida.
 
 #### Tarjeta: Saludos según la hora
 
@@ -62,7 +66,7 @@ Explicación: Hasta el mediodía se saluda con *Good morning*, que equivale a nu
 
 Pista: ¿Qué parte del día es a las 9?
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **4. Uní cada saludo con el momento en que se usa.**
 
@@ -127,15 +131,21 @@ Explicación: *See you tomorrow* es “hasta mañana”: literalmente, “te veo
 
 Pista: ¿Cómo se dice “mañana”, el día que viene?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, completar el diálogo*
 
-**8. Si alguien te dice *Have a nice day*, podés responder *Thanks, you too*.**
+**8. Completá el diálogo: te vas del hotel.**
 
-Respuesta: **Verdadero**
+> **Vos:** Goodbye.
+> **Recepcionista:** Bye. Have a nice day.
+> **Vos:** ___
 
-Explicación: *Thanks, you too* quiere decir “gracias, igualmente”: es la respuesta justa a *Have a nice day*.
+- **[correcta]** Thanks, you too.
+- Good morning.
+- How are you?
 
-Pista: Pensá cómo responderías “que tengas un buen día” en castellano.
+Explicación: A *Have a nice day* se responde *Thanks, you too*: “gracias, igualmente”. *Good morning* saluda y *How are you?* pregunta cómo está.
+
+Pista: ¿Qué contestás cuando te desean un buen día?
 
 #### Ejercicios alternativos
 
@@ -152,28 +162,29 @@ Explicación: *Hi* es “hola”, en un tono informal. *Bye* es “chau”, *nig
 
 Pista: Es un saludo corto, de dos letras.
 
+*Alternativo, escuchar*
+
+**2. Escuchá y elegí qué quiere decir.**
+
+Se escucha: *Hi.*
+
+- **[correcta]** Hola
+- Adiós
+- Gracias
+
+Explicación: *Hi* es “hola”, en un tono informal y amable.
+
+Pista: Es la palabra más corta para saludar.
+
 *Alternativo, verdadero o falso*
 
-**2. *Good night* sirve para saludar cuando entrás a un restaurante a la noche.**
+**3. *Good night* sirve para saludar cuando entrás a un restaurante a la noche.**
 
 Respuesta: **Falso**
 
 Explicación: Al llegar a un lugar de noche se dice *Good evening*. *Good night* es para despedirte o para irte a dormir.
 
 Pista: ¿*Good night* saluda o despide?
-
-*Alternativo, elegir*
-
-**3. Son las 3 de la tarde y entrás a un negocio. ¿Qué saludo usás?**
-
-- **[correcta]** Good afternoon.
-- Good morning.
-- Good night.
-- Goodbye.
-
-Explicación: Desde el mediodía hasta que oscurece se saluda con *Good afternoon*, “buenas tardes”.
-
-Pista: ¿Qué parte del día es a las 3 de la tarde?
 
 *Alternativo, completar*
 
@@ -187,7 +198,7 @@ Explicación: De noche, al llegar, se saluda con *Good evening*. *Good night* de
 
 Pista: Es el saludo de la noche, no la despedida.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **5. Uní cada frase con su traducción.**
 
@@ -200,9 +211,19 @@ Explicación: Son las frases de todos los días: *How are you?*, la respuesta *I
 
 Pista: Empezá por las que reconozcas más rápido.
 
+*Alternativo, escribir la respuesta*
+
+**6. Escribí en inglés la pregunta “¿cómo estás?”.**
+
+Respuestas que valen: `How are you?`, `How are you doing?`
+
+Explicación: Se pregunta *How are you?* y casi siempre viene después del saludo.
+
+Pista: Son tres palabras y la primera es *How*.
+
 *Alternativo, ordenar*
 
-**6. Ordená las palabras para desearle un buen día a alguien.**
+**7. Ordená las palabras para desearle un buen día a alguien.**
 
 Orden correcto:
 
@@ -217,7 +238,7 @@ Pista: El adjetivo va antes de *day*.
 
 *Alternativo, elegir*
 
-**7. Te despedís del recepcionista y te dice *Have a nice day*. ¿Qué respondés?**
+**8. Te despedís del recepcionista y te dice *Have a nice day*. ¿Qué respondés?**
 
 - **[correcta]** Thanks, you too.
 - Good morning.
@@ -227,16 +248,6 @@ Pista: El adjetivo va antes de *day*.
 Explicación: A *Have a nice day* se responde *Thanks, you too*: “gracias, igualmente”.
 
 Pista: Te desean un buen día. ¿Qué le deseás vos?
-
-*Alternativo, verdadero o falso*
-
-**8. En Estados Unidos, cuando te preguntan *How are you?* al saludarte, se espera una respuesta corta.**
-
-Respuesta: **Verdadero**
-
-Explicación: Muchas veces *How are you?* es parte del saludo: alcanza con una respuesta como *Good, thanks. And you?*, sin más detalles.
-
-Pista: Pensá en lo que dice la tarjeta sobre esa pregunta.
 
 ### en1-02 · Presentarte
 
@@ -300,7 +311,7 @@ Explicación: Con *I* va *am* y con *you* va *are*: *I am Ana*, *you are Tom*. *
 
 Pista: *I* va con una forma y *you* con otra.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **4. Uní cada forma larga con su forma corta.**
 
@@ -336,18 +347,19 @@ Explicación: La pregunta empieza con *Where* (“dónde”), sigue con *are you
 
 Pista: *From* va al final.
 
-*Ejercicio, elegir*
+*Ejercicio, escuchar*
 
-**6. ¿Cuál de estas frases está bien escrita?**
+**6. Escuchá la pregunta y elegí qué significa.**
 
-- **[correcta]** I'm from Argentina.
-- I from Argentina.
-- I'm of Argentina.
-- I am Argentina from.
+Se escucha: *Where are you from?*
 
-Explicación: Para decir de dónde sos hace falta el verbo, *I'm*, y la palabra *from*: *I'm from Argentina*.
+- **[correcta]** ¿De dónde sos?
+- ¿Dónde estás?
+- ¿Cómo te llamás?
 
-Pista: Tiene que estar el verbo y la palabra que viste en la tarjeta.
+Explicación: *Where are you from?* pregunta de dónde sos. Sin *from* al final, *Where are you?* sería “¿dónde estás?”.
+
+Pista: Fijate en la última palabra: *from*.
 
 #### Tarjeta: Mucho gusto
 
@@ -371,21 +383,71 @@ Explicación: *Too* significa “también”: *Nice to meet you too* es “igual
 
 Pista: Las tres palabras suenan igual. ¿Cuál quiere decir “también”?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, completar el diálogo*
 
-**8. *Nice to meet you* se dice la primera vez que conocés a alguien.**
+**8. Completá la charla con Emma.**
 
-Respuesta: **Verdadero**
+> **Emma:** Hi, I'm Emma. I'm from the UK.
+> **Vos:** ___
+> **Emma:** Nice to meet you too.
 
-Explicación: Es el “mucho gusto” del inglés: se usa al conocer a alguien, después de decir los nombres.
+- **[correcta]** Hi, Emma. I'm Juan. Nice to meet you.
+- Where are you from?
+- Good night, Emma.
 
-Pista: ¿Cuándo decís “mucho gusto”?
+Explicación: Emma responde *Nice to meet you too*, así que antes le dijiste *Nice to meet you*. Preguntarle de dónde es no tiene sentido: ya te lo dijo.
+
+Pista: Mirá qué contesta Emma después.
 
 #### Ejercicios alternativos
 
+*Alternativo, verdadero o falso*
+
+**1. *What's* es la forma corta de *What is*.**
+
+Respuesta: **Verdadero**
+
+Explicación: *What's your name?* es lo mismo que *What is your name?*, dicho más corto.
+
+Pista: Pensá en *I'm*, que viene de *I am*.
+
+*Alternativo, completar*
+
+**2. Completá para preguntarle el nombre a alguien.**
+
+What's your ___?
+
+Piezas correctas, en orden: `name`. De más: `from`, `names`.
+
+Explicación: *What's your name?* pregunta por un solo nombre, el de la persona: va *name*, sin la *s*.
+
+Pista: Es la palabra que significa “nombre”.
+
+*Alternativo, escribir la respuesta*
+
+**3. Escribí en inglés “estoy cansado”.**
+
+Respuestas que valen: `I'm tired.`, `I am tired.`
+
+Explicación: El verbo *to be* cubre “ser” y “estar”: “estoy cansado” es *I'm tired*, con la forma corta de *I am*.
+
+Pista: Empezá con *I'm*.
+
+*Alternativo, completar*
+
+**4. Completá con *am* o *is*.**
+
+I ___ from Peru. Emma ___ from the UK.
+
+Piezas correctas, en orden: `am`, `is`. De más: `are`.
+
+Explicación: Con *I* va *am*, y con una persona de la que hablás, como Emma, va *is*: *Emma is from the UK*.
+
+Pista: Emma es ella: *she*.
+
 *Alternativo, elegir*
 
-**1. ¿Qué quiere decir *I'm from Mendoza* en castellano?**
+**5. ¿Qué quiere decir *I'm from Mendoza* en castellano?**
 
 - **[correcta]** Soy de Mendoza.
 - Estoy en Mendoza.
@@ -396,31 +458,21 @@ Explicación: *I'm from* es “soy de”: la frase dice de dónde sos.
 
 Pista: *From* indica el origen.
 
-*Alternativo, verdadero o falso*
+*Alternativo, unir con flechas*
 
-**2. *What's* es la forma corta de *What is*.**
+**6. Uní cada pregunta con su respuesta.**
 
-Respuesta: **Verdadero**
+- `What's your name?` con I'm Emma.
+- `Where are you from?` con I'm from the UK.
+- `How are you?` con I'm fine, thanks.
 
-Explicación: *What's your name?* es lo mismo que *What is your name?*, dicho más corto.
+Explicación: A *What's your name?* respondés con tu nombre, a *Where are you from?* con tu país o ciudad, y a *How are you?* con cómo estás.
 
-Pista: Pensá en *I'm*, que viene de *I am*.
-
-*Alternativo, completar*
-
-**3. Completá para preguntarle el nombre a alguien.**
-
-What's your ___?
-
-Piezas correctas, en orden: `name`. De más: `from`, `names`.
-
-Explicación: *What's your name?* pregunta por un solo nombre, el de la persona: va *name*, sin la *s*.
-
-Pista: Es la palabra que significa “nombre”.
+Pista: Fijate qué pide cada pregunta: un nombre, un lugar o un estado.
 
 *Alternativo, ordenar*
 
-**4. Ordená las palabras para responder “igualmente” cuando te dicen mucho gusto.**
+**7. Ordená las palabras para responder “igualmente” cuando te dicen mucho gusto.**
 
 Orden correcto:
 
@@ -434,52 +486,19 @@ Explicación: Se repite *Nice to meet you* y se agrega *too*, “también”, al
 
 Pista: *Too* va al final.
 
-*Alternativo, unir pares*
+*Alternativo, escuchar*
 
-**5. Uní cada pregunta con su respuesta.**
+**8. Escuchá y elegí qué significa.**
 
-- `What's your name?` con I'm Emma.
-- `Where are you from?` con I'm from the UK.
-- `How are you?` con I'm fine, thanks.
+Se escucha: *Nice to meet you too.*
 
-Explicación: A *What's your name?* respondés con tu nombre, a *Where are you from?* con tu país o ciudad, y a *How are you?* con cómo estás.
+- **[correcta]** Igualmente.
+- Mucho gusto.
+- De nada.
 
-Pista: Fijate qué pide cada pregunta: un nombre, un lugar o un estado.
+Explicación: Con *too* al final, *Nice to meet you too* es “igualmente”: la respuesta a *Nice to meet you*.
 
-*Alternativo, elegir*
-
-**6. Tom te dice *Nice to meet you*. ¿Qué le respondés?**
-
-- **[correcta]** Nice to meet you too.
-- I'm fine, thanks.
-- Good night.
-- Where are you from?
-
-Explicación: A *Nice to meet you* se responde *Nice to meet you too*, “igualmente”.
-
-Pista: Te dice “mucho gusto”.
-
-*Alternativo, verdadero o falso*
-
-**7. En inglés, el pronombre *I* va en minúscula cuando está en el medio de una frase.**
-
-Respuesta: **Falso**
-
-Explicación: *I* (“yo”) va siempre en mayúscula, esté donde esté: *Tom and I are friends*.
-
-Pista: Revisá el aviso de la tarjeta sobre tu nombre.
-
-*Alternativo, completar*
-
-**8. Completá con *am* o *is*.**
-
-I ___ from Peru. Emma ___ from the UK.
-
-Piezas correctas, en orden: `am`, `is`. De más: `are`.
-
-Explicación: Con *I* va *am*, y con una persona de la que hablás, como Emma, va *is*: *Emma is from the UK*.
-
-Pista: Emma es ella: *she*.
+Pista: Prestá atención a la última palabra.
 
 ### en1-03 · Por favor, gracias y pedir ayuda
 
@@ -493,7 +512,7 @@ Para agradecer: *Thank you* o, más informal, *Thanks*. Para agradecer mucho: *T
 
 Cuando te agradecen, respondés *You're welcome* (“de nada”). También vas a escuchar *No problem* o *Sure*.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **1. Uní cada palabra de cortesía con su significado.**
 
@@ -540,15 +559,19 @@ Explicación: *Excuse me* llama la atención de alguien de forma amable, antes d
 
 Pista: Es como “disculpe” en castellano.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escuchar*
 
-**4. Si te chocás con alguien sin querer, le decís *Sorry*.**
+**4. Escuchá y elegí en qué situación se dice.**
 
-Respuesta: **Verdadero**
+Se escucha: *Sorry.*
 
-Explicación: *Sorry* es “perdón”: lo usás cuando te disculpás por algo que pasó.
+- **[correcta]** Cuando te chocás con alguien sin querer
+- Cuando alguien te da las gracias
+- Cuando saludás a la mañana
 
-Pista: ¿Qué palabra es para disculparte?
+Explicación: *Sorry* es “perdón”: sirve para disculparte, por ejemplo si te chocás con alguien o llegás tarde.
+
+Pista: ¿Es para saludar, para agradecer o para disculparte?
 
 #### Tarjeta: Cuando no entendés
 
@@ -609,15 +632,22 @@ Explicación: *Do you speak Spanish?* pregunta si la persona habla castellano. *
 
 Pista: La pregunta necesita el verbo *speak*, “hablar”.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, completar el diálogo*
 
-**8. *I speak a little English* significa “no hablo nada de inglés”.**
+**8. Completá el diálogo en la calle.**
 
-Respuesta: **Falso**
+> **Vos:** Excuse me. Do you speak Spanish?
+> **Señora:** No, sorry.
+> **Vos:** ___
+> **Señora:** Sure.
 
-Explicación: Significa “hablo un poco de inglés”: *a little* es “un poco”.
+- **[correcta]** OK. I speak a little English. Can you help me, please?
+- You're welcome.
+- Nice to meet you too.
 
-Pista: ¿Qué quiere decir *a little*?
+Explicación: Como ella no habla castellano, seguís en inglés: avisás que hablás un poco y pedís ayuda con *please*. Ella responde *Sure*, “claro”.
+
+Pista: Ella contesta *Sure*: ¿qué le pediste?
 
 #### Ejercicios alternativos
 
@@ -633,32 +663,9 @@ Explicación: *You're welcome* es “de nada”. Con *please* o *sorry* la frase
 
 Pista: Es la palabra que también se usa para dar la bienvenida.
 
-*Alternativo, elegir*
+*Alternativo, unir con flechas*
 
-**2. ¿Qué quiere decir *Thanks a lot* en castellano?**
-
-- **[correcta]** Muchas gracias.
-- Por favor.
-- De nada.
-- Perdón.
-
-Explicación: *Thanks* es “gracias” y *a lot* es “mucho”: *Thanks a lot* es “muchas gracias”.
-
-Pista: *Thanks* ya lo conocés.
-
-*Alternativo, verdadero o falso*
-
-**3. *Excuse me* sirve para llamar la atención de alguien antes de hacerle una pregunta.**
-
-Respuesta: **Verdadero**
-
-Explicación: Es la forma amable de empezar una pregunta, como en *Excuse me, can you help me?* (“disculpe, ¿me puede ayudar?”).
-
-Pista: Es como “disculpe”.
-
-*Alternativo, unir pares*
-
-**4. Uní cada situación con lo que decís.**
+**2. Uní cada situación con lo que decís.**
 
 - `Pasar entre la gente` con Excuse me.
 - `Llegar tarde` con Sorry.
@@ -669,9 +676,56 @@ Explicación: *Excuse me* pide permiso, *Sorry* pide perdón, *Thank you* agrade
 
 Pista: Pensá qué dirías en castellano en cada caso.
 
+*Alternativo, escribir la respuesta*
+
+**3. Llegás tarde a un tour y el guía te estaba esperando. Escribí en inglés cómo te disculpás.**
+
+Respuestas que valen: `Sorry.`, `I'm sorry.`, `Sorry, I'm late.`, `I'm sorry, I'm late.`
+
+Explicación: Para disculparte se usa *Sorry*, “perdón”. *Excuse me* es para pedir permiso o llamar la atención.
+
+Pista: Es la palabra para pedir perdón.
+
+*Alternativo, verdadero o falso*
+
+**4. *Excuse me* sirve para llamar la atención de alguien antes de hacerle una pregunta.**
+
+Respuesta: **Verdadero**
+
+Explicación: Es la forma amable de empezar una pregunta, como en *Excuse me, can you help me?* (“disculpe, ¿me puede ayudar?”).
+
+Pista: Es como “disculpe”.
+
+*Alternativo, elegir*
+
+**5. No entendiste lo que te dijeron. ¿Qué frase usás?**
+
+- **[correcta]** Sorry, I don't understand.
+- You're welcome.
+- Nice to meet you.
+- Have a nice day.
+
+Explicación: *Sorry, I don't understand* es “perdón, no entiendo”. Después podés pedir que te repitan.
+
+Pista: Buscá la frase con *understand*, “entender”.
+
+*Alternativo, escuchar*
+
+**6. Escuchá y elegí qué te piden.**
+
+Se escucha: *Can you repeat that, please?*
+
+- **[correcta]** Que repitas lo que dijiste
+- Que hables más despacio
+- Que los ayudes
+
+Explicación: *Can you repeat that, please?* es “¿podés repetir, por favor?”. Hablar más despacio sería *speak more slowly*.
+
+Pista: *Repeat* se parece a una palabra en castellano.
+
 *Alternativo, ordenar*
 
-**5. Ordená las palabras para pedir ayuda.**
+**7. Ordená las palabras para pedir ayuda.**
 
 Orden correcto:
 
@@ -684,29 +738,6 @@ Orden correcto:
 Explicación: *Can you help me, please?* es “¿me podés ayudar, por favor?”. Como otros pedidos, empieza con *Can you*.
 
 Pista: Empezá con *Can you*.
-
-*Alternativo, elegir*
-
-**6. No entendiste lo que te dijeron. ¿Qué frase usás?**
-
-- **[correcta]** Sorry, I don't understand.
-- You're welcome.
-- Nice to meet you.
-- Have a nice day.
-
-Explicación: *Sorry, I don't understand* es “perdón, no entiendo”. Después podés pedir que te repitan.
-
-Pista: Buscá la frase con *understand*, “entender”.
-
-*Alternativo, verdadero o falso*
-
-**7. *Pardon?*, dicho como pregunta, sirve para que te repitan lo último que dijeron.**
-
-Respuesta: **Verdadero**
-
-Explicación: Igual que *Sorry?*, es una forma corta y amable de pedir que te repitan.
-
-Pista: Es como un “¿perdón?” en castellano.
 
 *Alternativo, completar*
 
@@ -738,7 +769,7 @@ El cero es *zero*, aunque en números de vuelo, de teléfono o de habitación mu
 
 > **Ojo:** del 13 al 19 terminan en *teen* y la voz carga la fuerza en esa última parte.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **1. Uní cada número con cómo se escribe en inglés.**
 
@@ -752,18 +783,19 @@ Explicación: Del 13 al 19 terminan en *teen*, como *fifteen*. El 11 y el 12, *e
 
 Pista: Empezá por los números del 1 al 10.
 
-*Ejercicio, elegir*
+*Ejercicio, escuchar*
 
-**2. Tu habitación es la 14. ¿Cómo lo decís en inglés?**
+**2. Escuchá el número de tu habitación y elegí cuál es.**
 
-- **[correcta]** Fourteen
-- Forty
-- Four
-- Four hundred
+Se escucha: *Your room is fourteen.*
 
-Explicación: 14 es *fourteen*: *four* más la terminación *teen*. *Forty* es 40.
+- **[correcta]** 14
+- 40
+- 4
 
-Pista: Del 13 al 19 terminan en *teen*.
+Explicación: Dice *fourteen*, 14: termina en *teen* y la fuerza va al final. *Forty*, 40, carga la fuerza al principio.
+
+Pista: ¿Escuchás *teen* al final?
 
 #### Tarjeta: Las decenas
 
@@ -848,15 +880,21 @@ Frases que vas a ver y escuchar:
 - *The flight is delayed* (“el vuelo está demorado”).
 - *The flight is cancelled* (“el vuelo está cancelado”).
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, completar el diálogo*
 
-**7. *The flight is delayed* significa que el vuelo está demorado.**
+**7. Completá el diálogo en la puerta de embarque.**
 
-Respuesta: **Verdadero**
+> **Empleada:** Sorry, the flight is delayed.
+> **Vos:** ___
+> **Empleada:** Boarding starts at eleven thirty.
 
-Explicación: *Delayed* es “demorado”: el vuelo sale, pero más tarde. Si no sale, la palabra es *cancelled*.
+- **[correcta]** What time is boarding?
+- Thank you very much.
+- Good morning.
 
-Pista: Revisá la lista de frases de la tarjeta.
+Explicación: La empleada contesta con una hora, así que le preguntaste a qué hora es el embarque. *Delayed* es “demorado”: el vuelo sale más tarde.
+
+Pista: La respuesta de la empleada es una hora.
 
 *Ejercicio, completar*
 
@@ -872,17 +910,15 @@ Pista: Media hora son 30 minutos.
 
 #### Ejercicios alternativos
 
-*Alternativo, completar*
+*Alternativo, escribir la respuesta*
 
-**1. Completá para preguntar la hora.**
+**1. Escribí con letras, en inglés, el número 18.**
 
-What ___ is it?
+Respuestas que valen: `eighteen`
 
-Piezas correctas, en orden: `time`. De más: `hour`, `clock`.
+Explicación: Del 13 al 19 los números terminan en *teen*: 18 es *eighteen*, con una sola *t* en el medio.
 
-Explicación: Para preguntar la hora se usa *What time is it?*. *Hour* es “hora” como duración y *clock* es “reloj”.
-
-Pista: Es la palabra que aparece en la pregunta de la tarjeta.
+Pista: Empieza como *eight*.
 
 *Alternativo, verdadero o falso*
 
@@ -907,9 +943,23 @@ Explicación: Las decenas terminan en *ty*: 90 es *ninety*. *Nineteen* es 19.
 
 Pista: Las decenas terminan en *ty*.
 
-*Alternativo, unir pares*
+*Alternativo, escuchar*
 
-**4. Uní cada hora con cómo se dice.**
+**4. Escuchá el número de la puerta y elegí cuál es.**
+
+Se escucha: *Gate thirty.*
+
+- **[correcta]** 30
+- 13
+- 33
+
+Explicación: Dice *thirty*, 30: las decenas terminan en *ty* y llevan la fuerza al principio. 13 sería *thirteen*.
+
+Pista: ¿Termina en *ty* o en *teen*?
+
+*Alternativo, unir con flechas*
+
+**5. Uní cada hora con cómo se dice.**
 
 - `7:15` con Seven fifteen
 - `7:30` con Seven thirty
@@ -919,19 +969,6 @@ Pista: Las decenas terminan en *ty*.
 Explicación: La hora se lee como en el reloj: primero la hora y después los minutos. A la hora en punto se le agrega *o'clock*.
 
 Pista: Leé los minutos de cada hora.
-
-*Alternativo, elegir*
-
-**5. Te dicen *Boarding starts at nine*. ¿Qué significa?**
-
-- **[correcta]** El embarque empieza a las nueve.
-- El vuelo llega a las nueve.
-- La puerta es la nueve.
-- El vuelo sale en nueve minutos.
-
-Explicación: *Boarding* es el embarque y *starts* es “empieza”: el embarque empieza a las nueve.
-
-Pista: *Boarding* viene de *board*, “subir al avión”.
 
 *Alternativo, ordenar*
 
@@ -948,15 +985,18 @@ Explicación: Primero la hora, *eight*, después los minutos, *thirty*, y al fin
 
 Pista: Las 20 son las 8 de la noche.
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**7. En inglés, 8 p.m. es una hora de la mañana.**
+**7. Te dicen *Boarding starts at nine*. ¿Qué significa?**
 
-Respuesta: **Falso**
+- **[correcta]** El embarque empieza a las nueve.
+- El vuelo llega a las nueve.
+- La puerta es la nueve.
+- El vuelo sale en nueve minutos.
 
-Explicación: *p.m.* es después del mediodía: *8 p.m.* son las 20. Las horas de la mañana llevan *a.m.*, como *8 a.m.*, las 8 de la mañana.
+Explicación: *Boarding* es el embarque y *starts* es “empieza”: el embarque empieza a las nueve.
 
-Pista: ¿*p.m.* es antes o después del mediodía?
+Pista: *Boarding* viene de *board*, “subir al avión”.
 
 *Alternativo, elegir*
 
@@ -1016,7 +1056,7 @@ En el mostrador te pueden preguntar *Do you have any bags to check?* (“¿tiene
 
 Para responder alcanza con *Yes, one bag* (“sí, una valija”) o *No, just a carry-on* (“no, solo equipaje de mano”).
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **3. Uní cada palabra del aeropuerto con su significado.**
 
@@ -1049,16 +1089,20 @@ Al llegar a otro país pasás por migraciones (*immigration*). Las preguntas má
 
 Respondé corto y claro. Si no entendés, pedí que te repitan: *Sorry, can you repeat that?*
 
-*Ejercicio, elegir*
+*Ejercicio, completar el diálogo*
 
-**5. En migraciones te preguntan *What's the purpose of your visit?* ¿Qué respondés si viajás de vacaciones?**
+**5. Completá el diálogo en migraciones.**
+
+> **Oficial:** Good morning. What's the purpose of your visit?
+> **Vos:** ___
+> **Oficial:** Where are you staying?
+> **Vos:** At a hotel.
 
 - **[correcta]** Tourism.
-- Business.
-- At a hotel.
 - Two weeks.
+- I'm from Argentina.
 
-Explicación: Te preguntan el motivo del viaje: si son vacaciones, la respuesta es *Tourism*. *Business* es por trabajo.
+Explicación: Te preguntan el motivo del viaje: si es de vacaciones, *Tourism*. *Two weeks* respondería cuánto tiempo te quedás.
 
 Pista: *Purpose* es “motivo”.
 
@@ -1100,34 +1144,25 @@ Explicación: La duración va con *for*: *for ten days*. *In ten days* significa
 
 Pista: Es la palabra que viste en la tarjeta para la duración.
 
-*Ejercicio, elegir*
+*Ejercicio, escuchar*
 
-**8. Te preguntan *How long are you staying?* ¿Cuál es una buena respuesta?**
+**8. Escuchá la respuesta y elegí qué significa.**
 
-- **[correcta]** Two weeks.
-- At a hotel.
-- Tourism.
-- I'm from Argentina.
+Se escucha: *I'm staying for two weeks.*
 
-Explicación: *How long* pregunta “cuánto tiempo”: la respuesta es una duración, como *Two weeks*.
+- **[correcta]** Me quedo dos semanas.
+- Me voy en dos semanas.
+- Llegué hace dos semanas.
 
-Pista: *How long* pregunta por tiempo.
+Explicación: *I'm staying for two weeks* es “me quedo dos semanas”: la duración va con *for*.
+
+Pista: *Staying* viene de *stay*, “quedarse”.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
-
-**1. *Aisle seat* es el asiento del pasillo.**
-
-Respuesta: **Verdadero**
-
-Explicación: *Aisle* es “pasillo”: el *aisle seat* es el asiento que da al pasillo. El de la ventanilla es el *window seat*.
-
-Pista: Recordá las dos opciones de asiento de la tarjeta.
-
 *Alternativo, elegir*
 
-**2. En el mostrador te dicen *Can I see your passport, please?* ¿Qué te piden?**
+**1. En el mostrador te dicen *Can I see your passport, please?* ¿Qué te piden?**
 
 - **[correcta]** Que muestres el pasaporte.
 - Que despaches la valija.
@@ -1138,34 +1173,9 @@ Explicación: *Can I see* es “¿puedo ver?”: te piden que muestres el pasapo
 
 Pista: *Passport* se parece mucho a la palabra en castellano.
 
-*Alternativo, completar*
-
-**3. Completá la pregunta del mostrador sobre el equipaje.**
-
-Do you have any bags to ___?
-
-Piezas correctas, en orden: `check`. De más: `checking`, `checks`.
-
-Explicación: Después de *to* va el verbo tal cual: *bags to check*, “valijas para despachar”.
-
-Pista: Después de *to* va el verbo sin cambios.
-
-*Alternativo, unir pares*
-
-**4. Uní cada pregunta de migraciones con una respuesta.**
-
-- `What's the purpose of your visit?` con Tourism.
-- `Where are you staying?` con At a hotel.
-- `How long are you staying?` con Two weeks.
-- `Where are you from?` con I'm from Argentina.
-
-Explicación: Cada pregunta pide algo distinto: el motivo, el lugar donde te alojás, la duración del viaje y tu país.
-
-Pista: Fijate en la primera palabra de cada pregunta.
-
 *Alternativo, ordenar*
 
-**5. Ordená las palabras para pedir un asiento del lado del pasillo.**
+**2. Ordená las palabras para pedir un asiento del lado del pasillo.**
 
 Orden correcto:
 
@@ -1180,19 +1190,21 @@ Explicación: *Can I have...?* es la forma amable de pedir algo. *Aisle* empieza
 
 Pista: Empezá con *Can I have*.
 
-*Alternativo, verdadero o falso*
+*Alternativo, completar*
 
-**6. Si te preguntan *How long are you staying?*, te están preguntando dónde te vas a alojar.**
+**3. Completá la pregunta del mostrador sobre el equipaje.**
 
-Respuesta: **Falso**
+Do you have any bags to ___?
 
-Explicación: *How long* pregunta cuánto tiempo te quedás. Para saber dónde te alojás preguntan *Where are you staying?*, “¿dónde se va a alojar?”.
+Piezas correctas, en orden: `check`. De más: `checking`, `checks`.
 
-Pista: *How long* pregunta por tiempo.
+Explicación: Después de *to* va el verbo tal cual: *bags to check*, “valijas para despachar”.
+
+Pista: Después de *to* va el verbo sin cambios.
 
 *Alternativo, elegir*
 
-**7. ¿Qué quiere decir *carry-on* en castellano?**
+**4. ¿Qué quiere decir *carry-on* en castellano?**
 
 - **[correcta]** Equipaje de mano.
 - Equipaje despachado.
@@ -1202,6 +1214,43 @@ Pista: *How long* pregunta por tiempo.
 Explicación: El *carry-on* es el equipaje de mano, el que llevás con vos en la cabina.
 
 Pista: *Carry* es “llevar”.
+
+*Alternativo, escuchar*
+
+**5. Escuchá la pregunta del oficial y elegí qué significa.**
+
+Se escucha: *Where are you staying?*
+
+- **[correcta]** ¿Dónde se va a alojar?
+- ¿De dónde es?
+- ¿Cuánto tiempo se queda?
+
+Explicación: *Where are you staying?* pregunta dónde te alojás. Se responde, por ejemplo, *At a hotel*.
+
+Pista: *Where* pregunta por un lugar.
+
+*Alternativo, unir con flechas*
+
+**6. Uní cada pregunta de migraciones con una respuesta.**
+
+- `What's the purpose of your visit?` con Tourism.
+- `Where are you staying?` con At a hotel.
+- `How long are you staying?` con Two weeks.
+- `Where are you from?` con I'm from Argentina.
+
+Explicación: Cada pregunta pide algo distinto: el motivo, el lugar donde te alojás, la duración del viaje y tu país.
+
+Pista: Fijate en la primera palabra de cada pregunta.
+
+*Alternativo, escribir la respuesta*
+
+**7. En migraciones te preguntan cuánto tiempo te quedás. Escribí en inglés que te quedás tres semanas.**
+
+Respuestas que valen: `Three weeks.`, `For three weeks.`, `I'm staying for three weeks.`, `I am staying three weeks.`
+
+Explicación: Alcanza con *Three weeks*. Con la frase completa es *I'm staying for three weeks*: la duración va con *for*.
+
+Pista: Semanas se dice *weeks*.
 
 *Alternativo, completar*
 
@@ -1295,7 +1344,7 @@ Por ejemplo: *The restroom is on the left* (“el baño está a la izquierda”)
 
 > **Ojo:** *right* también significa “correcto”, así que *That's right* es “así es”, no “a la derecha”.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **5. Uní cada indicación con su significado.**
 
@@ -1308,18 +1357,19 @@ Explicación: *Left* es izquierda, *right* es derecha y *straight ahead* es dere
 
 Pista: *Right* tiene dos significados.
 
-*Ejercicio, elegir*
+*Ejercicio, escuchar*
 
-**6. Te dicen *The gate is on the right*. ¿Dónde está la puerta?**
+**6. Escuchá dónde está el baño y elegí la respuesta.**
 
-- **[correcta]** A la derecha.
-- A la izquierda.
-- Derecho.
-- Atrás.
+Se escucha: *The restroom is on the left.*
 
-Explicación: *On the right* es “a la derecha”.
+- **[correcta]** A la izquierda
+- A la derecha
+- Derecho
 
-Pista: *Right*, en una indicación, es derecha.
+Explicación: *On the left* es “a la izquierda”. A la derecha sería *on the right*, y derecho, *straight ahead*.
+
+Pista: ¿Escuchás *left* o *right*?
 
 #### Tarjeta: Al lado, enfrente, arriba y abajo
 
@@ -1349,56 +1399,27 @@ Explicación: *Next to* es “al lado de”, y va entre las dos cosas: *The caf�
 
 Pista: *Next* y *to* van juntos.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, completar el diálogo*
 
-**8. *Downstairs* significa que algo está en el piso de arriba.**
+**8. Completá el diálogo en el aeropuerto.**
 
-Respuesta: **Falso**
+> **Vos:** Excuse me. Where is the café?
+> **Empleado:** ___
+> **Vos:** Upstairs? OK, thank you.
 
-Explicación: *Downstairs* es abajo, en el piso de abajo. Arriba es *upstairs*.
+- **[correcta]** It's upstairs, next to gate five.
+- It's downstairs, on the left.
+- There are two cafés.
 
-Pista: *Down* es “abajo”.
+Explicación: Vos repetís *Upstairs?* para confirmar, así que te dijo que está arriba. *Downstairs* sería abajo.
+
+Pista: ¿Qué palabra repetís después?
 
 #### Ejercicios alternativos
 
-*Alternativo, elegir*
-
-**1. Un turista te pregunta *Is there a pharmacy near here?* ¿Qué busca?**
-
-- **[correcta]** Una farmacia cerca.
-- Un banco cerca.
-- El baño.
-- Una parada de colectivo.
-
-Explicación: *Pharmacy* es “farmacia” y *near here* es “cerca de acá”. En Estados Unidos también se dice *drugstore*.
-
-Pista: *Pharmacy* se parece a la palabra en castellano.
-
-*Alternativo, completar*
-
-**2. Completá: el baño está a la izquierda.**
-
-The restroom is on the ___.
-
-Piezas correctas, en orden: `left`. De más: `right`, `straight`.
-
-Explicación: *On the left* es “a la izquierda”. *On the right* sería a la derecha.
-
-Pista: Es lo contrario de *right*.
-
-*Alternativo, verdadero o falso*
-
-**3. *That's right* significa “está a la derecha”.**
-
-Respuesta: **Falso**
-
-Explicación: *That's right* significa “así es” o “correcto”. Para decir “a la derecha” se usa *on the right*.
-
-Pista: *Right* también significa “correcto”.
-
 *Alternativo, ordenar*
 
-**4. Ordená las palabras para preguntar dónde están los taxis.**
+**1. Ordená las palabras para preguntar dónde están los taxis.**
 
 Orden correcto:
 
@@ -1411,22 +1432,34 @@ Explicación: Son varios taxis, así que va *are*, no *is*.
 
 Pista: Empezá con *Where*.
 
-*Alternativo, unir pares*
+*Alternativo, escribir la respuesta*
 
-**5. Uní cada palabra de lugar con su significado.**
+**2. Escribí en inglés la pregunta “¿dónde está el hotel?”.**
 
-- `Next to` con Al lado de
-- `Upstairs` con Arriba
-- `Downstairs` con Abajo
-- `Across from` con Enfrente de
+Respuestas que valen: `Where is the hotel?`, `Where's the hotel?`
 
-Explicación: *Up* es arriba y *down* es abajo; *next to* es al lado y *across from*, enfrente.
+Explicación: Para una sola cosa se pregunta con *Where is*: *Where is the hotel?* En una charla se dice *Where's*.
 
-Pista: *Up* es arriba y *down* es abajo.
+Pista: Empezá con *Where is*.
+
+*Alternativo, escuchar*
+
+**3. Un turista te pregunta algo. Escuchá y elegí qué busca.**
+
+Se escucha: *Is there a pharmacy near here?*
+
+- **[correcta]** Una farmacia cerca
+- Un banco cerca
+- El baño
+- Una parada de colectivo
+
+Explicación: *Is there a pharmacy near here?* es “¿hay una farmacia cerca?”: para preguntar si hay algo, *is* va primero.
+
+Pista: *Pharmacy* se parece a una palabra en castellano.
 
 *Alternativo, elegir*
 
-**6. ¿Cuál de estas preguntas está bien armada?**
+**4. ¿Cuál de estas preguntas está bien armada?**
 
 - **[correcta]** Is there a bank near here?
 - Are there a bank near here?
@@ -1437,15 +1470,40 @@ Explicación: Un banco es una sola cosa, así que va *is there*, y en la pregunt
 
 Pista: Una sola cosa va con *is*.
 
+*Alternativo, completar*
+
+**5. Completá: el baño está a la izquierda.**
+
+The restroom is on the ___.
+
+Piezas correctas, en orden: `left`. De más: `right`, `straight`.
+
+Explicación: *On the left* es “a la izquierda”. *On the right* sería a la derecha.
+
+Pista: Es lo contrario de *right*.
+
 *Alternativo, verdadero o falso*
 
-**7. *Where is* se usa para preguntar por una sola cosa, y *where are* para varias.**
+**6. *That's right* significa “está a la derecha”.**
 
-Respuesta: **Verdadero**
+Respuesta: **Falso**
 
-Explicación: Igual que *there is* y *there are*: *is* para una cosa y *are* para varias.
+Explicación: *That's right* significa “así es” o “correcto”. Para decir “a la derecha” se usa *on the right*.
 
-Pista: Pensá en *there is* y *there are*.
+Pista: *Right* también significa “correcto”.
+
+*Alternativo, unir con flechas*
+
+**7. Uní cada palabra de lugar con su significado.**
+
+- `Next to` con Al lado de
+- `Upstairs` con Arriba
+- `Downstairs` con Abajo
+- `Across from` con Enfrente de
+
+Explicación: *Up* es arriba y *down* es abajo; *next to* es al lado y *across from*, enfrente.
+
+Pista: *Up* es arriba y *down* es abajo.
 
 *Alternativo, completar*
 
@@ -1488,18 +1546,21 @@ Explicación: *I have a reservation* es “tengo una reserva”. Empieza con *I*
 
 Pista: Empezá por “yo”.
 
-*Ejercicio, elegir*
+*Ejercicio, completar el diálogo*
 
-**2. En la recepción te preguntan *What name is it under?* ¿Qué quieren saber?**
+**2. Completá el diálogo en la recepción.**
 
-- **[correcta]** A nombre de quién está la reserva.
-- Cuántas noches te quedás.
-- De dónde sos.
-- Cómo vas a pagar.
+> **Vos:** Hi, I have a reservation.
+> **Recepcionista:** What name is it under?
+> **Vos:** ___
 
-Explicación: *What name is it under?* pregunta a nombre de quién está la reserva: respondés con tu apellido.
+- **[correcta]** It's under Pérez.
+- Two nights, please.
+- I'd like to check out.
 
-Pista: Fijate en la palabra *name*.
+Explicación: Te preguntan a nombre de quién está la reserva: se responde con el apellido, *It's under Pérez*.
+
+Pista: *Name* es “nombre”.
 
 #### Tarjeta: El desayuno, el wifi y la habitación
 
@@ -1523,7 +1584,7 @@ Explicación: *Is breakfast included?* es “¿el desayuno está incluido?”. *
 
 Pista: Buscá la palabra que significa “incluido”.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **4. Uní cada palabra del hotel con su significado.**
 
@@ -1558,15 +1619,19 @@ Explicación: Después de *doesn't* el verbo va sin cambios: *doesn't work*. La 
 
 Pista: Después de *doesn't* el verbo no lleva *s*.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escuchar*
 
-**6. *There are no towels* significa que no hay toallas.**
+**6. Escuchá el reclamo y elegí qué pasa.**
 
-Respuesta: **Verdadero**
+Se escucha: *The air conditioning doesn't work.*
 
-Explicación: *There are* es “hay” y *no towels* es “ninguna toalla”: no hay toallas.
+- **[correcta]** El aire acondicionado no funciona.
+- No hay aire acondicionado.
+- El aire acondicionado está muy fuerte.
 
-Pista: Recordá *there is* y *there are*.
+Explicación: *Doesn't work* es “no funciona”: el aire está, pero no anda. Si no hubiera, se diría *There is no air conditioning*.
+
+Pista: *Work* también significa “funcionar”.
 
 #### Tarjeta: El *check-out*
 
@@ -1618,9 +1683,23 @@ Explicación: *Reservation* y *booking* significan lo mismo. *Booking* se usa m�
 
 Pista: Revisá la primera tarjeta.
 
+*Alternativo, escuchar*
+
+**2. Escuchá lo que te pide el recepcionista y elegí qué es.**
+
+Se escucha: *Can I have your passport and a credit card, please?*
+
+- **[correcta]** El pasaporte y una tarjeta de crédito
+- El pasaporte y el número de la reserva
+- Una tarjeta de crédito y tu dirección
+
+Explicación: Te pide *your passport*, el pasaporte, y *a credit card*, una tarjeta de crédito.
+
+Pista: *Card* es “tarjeta”.
+
 *Alternativo, completar*
 
-**2. Completá para preguntar la contraseña del wifi.**
+**3. Completá para preguntar la contraseña del wifi.**
 
 What's the Wi-Fi ___?
 
@@ -1630,35 +1709,9 @@ Explicación: *Password* es “contraseña”. Ojo con *passport*, que se parece
 
 Pista: Es la palabra que significa “contraseña”.
 
-*Alternativo, elegir*
-
-**3. ¿Qué significa *I'd like*?**
-
-- **[correcta]** Quisiera.
-- Tengo.
-- Necesito.
-- Me gusta.
-
-Explicación: *I'd like* es la forma corta de *I would like*, “quisiera”. “Me gusta” sería *I like*.
-
-Pista: Es la forma amable de pedir algo.
-
-*Alternativo, unir pares*
-
-**4. Uní cada frase del hotel con su significado.**
-
-- `The shower doesn't work.` con La ducha no funciona.
-- `There are no towels.` con No hay toallas.
-- `Can I have another towel?` con ¿Me da otra toalla?
-- `Is breakfast included?` con ¿El desayuno está incluido?
-
-Explicación: Con estas cuatro frases resolvés casi cualquier pedido en la recepción.
-
-Pista: Buscá las palabras que ya conocés: *shower*, *towel*, *breakfast*.
-
 *Alternativo, ordenar*
 
-**5. Ordená las palabras para preguntar a qué hora es el desayuno.**
+**4. Ordená las palabras para preguntar a qué hora es el desayuno.**
 
 Orden correcto:
 
@@ -1671,19 +1724,22 @@ Explicación: *What time is breakfast?* es “¿a qué hora es el desayuno?”. 
 
 Pista: Empezá con *What time*.
 
-*Alternativo, verdadero o falso*
+*Alternativo, unir con flechas*
 
-**6. En un hotel, *floor* es el piso donde está tu habitación.**
+**5. Uní cada frase del hotel con su significado.**
 
-Respuesta: **Verdadero**
+- `The shower doesn't work.` con La ducha no funciona.
+- `There are no towels.` con No hay toallas.
+- `Can I have another towel?` con ¿Me da otra toalla?
+- `Is breakfast included?` con ¿El desayuno está incluido?
 
-Explicación: *Floor* es el piso: *on the fifth floor* es “en el quinto piso”.
+Explicación: Con estas cuatro frases resolvés casi cualquier pedido en la recepción.
 
-Pista: Recordá la frase de la habitación 512.
+Pista: Buscá las palabras que ya conocés: *shower*, *towel*, *breakfast*.
 
 *Alternativo, elegir*
 
-**7. Te falta una toalla en la habitación. ¿Qué pedís?**
+**6. Te falta una toalla en la habitación. ¿Qué pedís?**
 
 - **[correcta]** Can I have another towel, please?
 - Can I leave my bag here?
@@ -1693,6 +1749,16 @@ Pista: Recordá la frase de la habitación 512.
 Explicación: *Can I have another towel?* es “¿me da otra toalla?”. *Another* es “otro” u “otra”.
 
 Pista: Buscá la palabra *towel*.
+
+*Alternativo, escribir la respuesta*
+
+**7. Querés saber hasta qué hora podés quedarte el último día. Escribí la pregunta en inglés.**
+
+Respuestas que valen: `What time is check-out?`, `What time is checkout?`, `What time is check out?`
+
+Explicación: Se pregunta *What time is check-out?*: “¿a qué hora hay que dejar la habitación?”.
+
+Pista: Empezá con *What time*.
 
 *Alternativo, completar*
 
@@ -1730,13 +1796,17 @@ Explicación: *A table for four* es “una mesa para cuatro”: *for* es “para
 
 Pista: Es la palabra que significa “para”.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escuchar*
 
-**2. Si ves el cartel *Please wait to be seated*, podés sentarte en cualquier mesa.**
+**2. Escuchá el cartel que te leen en la entrada y elegí qué te piden.**
 
-Respuesta: **Falso**
+Se escucha: *Please wait to be seated.*
 
-Explicación: El cartel pide que esperes en la entrada hasta que alguien te lleve a una mesa.
+- **[correcta]** Que esperes a que te ubiquen
+- Que te sientes donde quieras
+- Que pagues antes de sentarte
+
+Explicación: *Please wait to be seated* es “espere a que lo ubiquen”: en muchos restaurantes de Estados Unidos te lleva alguien a la mesa.
 
 Pista: *Wait* es “esperar”.
 
@@ -1788,7 +1858,7 @@ Preguntas útiles sobre el menú:
 
 En el menú, *starters* o *appetizers* son las entradas, *main course* es el plato principal y *dessert* es el postre.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **5. Uní cada parte del menú con su significado.**
 
@@ -1834,15 +1904,22 @@ Explicación: En Estados Unidos la cuenta es *the check*. En el Reino Unido se d
 
 Pista: Es la palabra que viste en la tarjeta.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, completar el diálogo*
 
-**8. En Estados Unidos, la propina se suele dejar entre el 15 y el 20 % de la cuenta.**
+**8. Completá el diálogo para pagar.**
 
-Respuesta: **Verdadero**
+> **Vos:** Excuse me. Can I have the check, please?
+> **Mozo:** Sure.
+> **Vos:** ___
+> **Mozo:** Yes, no problem.
 
-Explicación: En Estados Unidos la propina es parte del sueldo de quien te atiende, por eso es tan alta y casi obligatoria.
+- **[correcta]** Can I pay by card?
+- A table for two, please.
+- What do you recommend?
 
-Pista: Revisá el aviso de la tarjeta.
+Explicación: Ya pediste la cuenta y el mozo te contesta que sí, así que falta preguntar si podés pagar con tarjeta. Por eso dice *Yes, no problem*.
+
+Pista: Es lo que se pregunta después de pedir la cuenta.
 
 #### Ejercicios alternativos
 
@@ -1859,31 +1936,9 @@ Explicación: *How many?* pregunta para cuántas personas es la mesa: *A table f
 
 Pista: *How many* es “cuántos”.
 
-*Alternativo, verdadero o falso*
+*Alternativo, unir con flechas*
 
-**2. *I'd like* es la forma corta de *I would like*.**
-
-Respuesta: **Verdadero**
-
-Explicación: *I'd* junta *I* y *would*. *I'd like* es “quisiera”.
-
-Pista: Pensá en *I'm*, que viene de *I am*.
-
-*Alternativo, completar*
-
-**3. Completá para pedir un vaso de agua.**
-
-Can I have a glass ___ water?
-
-Piezas correctas, en orden: `of`. De más: `for`, `with`.
-
-Explicación: *A glass of water* es “un vaso de agua”: *of* es “de”.
-
-Pista: Es la palabra que significa “de”.
-
-*Alternativo, unir pares*
-
-**4. Uní cada pregunta del restaurante con su traducción.**
+**2. Uní cada pregunta del restaurante con su traducción.**
 
 - `Are you ready to order?` con ¿Ya saben qué van a pedir?
 - `Anything to drink?` con ¿Algo para tomar?
@@ -1893,6 +1948,32 @@ Pista: Es la palabra que significa “de”.
 Explicación: Dos las hace el mozo, *Are you ready to order?* y *Anything to drink?*, y dos las hacés vos.
 
 Pista: Buscá *order*, *drink*, *recommend* y *card*.
+
+*Alternativo, escuchar*
+
+**3. Escuchá el pedido y elegí qué significa.**
+
+Se escucha: *I'd like the chicken, please.*
+
+- **[correcta]** Quisiera el pollo, por favor.
+- Me gusta el pollo, gracias.
+- No quiero pollo, por favor.
+
+Explicación: *I'd like*, la forma corta de *I would like*, es “quisiera”: la forma amable de pedir.
+
+Pista: *I'd like* es la forma amable de pedir algo.
+
+*Alternativo, completar*
+
+**4. Completá para pedir un vaso de agua.**
+
+Can I have a glass ___ water?
+
+Piezas correctas, en orden: `of`. De más: `for`, `with`.
+
+Explicación: *A glass of water* es “un vaso de agua”: *of* es “de”.
+
+Pista: Es la palabra que significa “de”.
 
 *Alternativo, ordenar*
 
@@ -1922,15 +2003,15 @@ Explicación: *Dessert* es el postre. Las entradas son *starters* y el plato pri
 
 Pista: Es lo último que se come.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir la respuesta*
 
-**7. *Server* y *waiter* son dos formas de llamar al mozo.**
+**7. Escribí la palabra en inglés para “propina”.**
 
-Respuesta: **Verdadero**
+Respuestas que valen: `tip`, `a tip`, `the tip`
 
-Explicación: Las dos palabras nombran a quien te atiende en la mesa. *Server* se usa mucho en Estados Unidos.
+Explicación: La propina es *tip*. En Estados Unidos se suele dejar entre el 15 y el 20 % de la cuenta.
 
-Pista: Revisá la tarjeta de pedir la comida.
+Pista: Es una palabra de tres letras.
 
 *Alternativo, elegir*
 
@@ -1988,7 +2069,7 @@ En el Reino Unido la moneda es la libra (*pound*): *£20* es *twenty pounds*.
 
 > **Ojo:** en Estados Unidos el precio de la etiqueta muchas veces no incluye los impuestos (*tax*), que se suman al pagar.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **3. Uní cada precio con cómo se dice.**
 
@@ -2001,18 +2082,19 @@ Explicación: Ojo con *fifteen* (15) y *fifty* (50). En los precios con centavos
 
 Pista: Fijate cómo termina cada número: *teen* o *ty*.
 
-*Ejercicio, elegir*
+*Ejercicio, escuchar*
 
-**4. La etiqueta dice $8.99. ¿Cuánto cuesta?**
+**4. Escuchá el precio y elegí cuál es.**
 
-- **[correcta]** Ocho dólares con noventa y nueve centavos.
-- Ochocientos noventa y nueve dólares.
-- Ocho dólares con nueve centavos.
-- Ochenta y nueve dólares.
+Se escucha: *It's thirty-four ninety-nine.*
 
-Explicación: En inglés el punto separa los centavos: $8.99 son ocho dólares con noventa y nueve centavos.
+- **[correcta]** $34.99
+- $43.99
+- $34.19
 
-Pista: El punto, en inglés, separa los decimales.
+Explicación: Dice *thirty-four ninety-nine*: treinta y cuatro dólares con noventa y nueve centavos. Primero van los dólares y después los centavos.
+
+Pista: Prestá atención a cada número por separado.
 
 #### Tarjeta: Pagar
 
@@ -2064,18 +2146,21 @@ En la ropa, el talle es *size*. Los más comunes son S (*small*), M (*medium*) y
 
 Si te lo llevás: *I'll take it* (“me lo llevo”).
 
-*Ejercicio, elegir*
+*Ejercicio, completar el diálogo*
 
-**7. La remera te queda grande. ¿Qué decís?**
+**7. Completá el diálogo en el probador.**
 
-- **[correcta]** It's too big.
+> **Vendedora:** Is it OK?
+> **Vos:** ___
+> **Vendedora:** Sure. Here is a small.
+
+- **[correcta]** It's too big. Do you have this in a small?
 - It's too small.
 - I'll take it.
-- I'm just looking.
 
-Explicación: *Big* es “grande” y *too* es “demasiado”: *It's too big* es “me queda grande”.
+Explicación: La vendedora te trae un talle más chico, así que te quedaba grande: *It's too big*. Con *Do you have this in a small?* pedís el talle S.
 
-Pista: *Big* es “grande”.
+Pista: ¿Qué talle te trae después?
 
 *Ejercicio, completar*
 
@@ -2103,19 +2188,45 @@ Explicación: Para una sola cosa va *is*: *How much is this?* Con varias cosas v
 
 Pista: Una sola cosa va con *is*.
 
+*Alternativo, escuchar*
+
+**2. Se te acerca alguien a atenderte. Escuchá lo que le decís y elegí qué significa.**
+
+Se escucha: *I'm just looking, thanks.*
+
+- **[correcta]** Solo estoy mirando, gracias.
+- Estoy buscando a alguien, gracias.
+- Ya me atendieron, gracias.
+
+Explicación: *I'm just looking* es “solo estoy mirando”: sirve para avisar con amabilidad que todavía no necesitás ayuda.
+
+Pista: *Look* es “mirar”.
+
 *Alternativo, verdadero o falso*
 
-**2. En inglés, $12.50 se puede decir *twelve fifty*.**
+**3. En Estados Unidos, el precio de la etiqueta siempre incluye los impuestos.**
 
-Respuesta: **Verdadero**
+Respuesta: **Falso**
 
-Explicación: Es la forma más común de decir un precio con centavos: primero los dólares y después los centavos.
+Explicación: Muchas veces no los incluye: el impuesto, *tax*, se suma cuando pagás.
 
-Pista: Revisá la tarjeta de los precios.
+Pista: Revisá el aviso de la tarjeta de los precios.
+
+*Alternativo, completar*
+
+**4. Completá: en Londres, algo cuesta veinte libras.**
+
+It's twenty ___.
+
+Piezas correctas, en orden: `pounds`. De más: `dollars`, `pound`.
+
+Explicación: En el Reino Unido la moneda es la libra, *pound*. Con *twenty* va en plural: *twenty pounds*.
+
+Pista: Son veinte: va en plural.
 
 *Alternativo, elegir*
 
-**3. En la caja te preguntan *Cash or card?* ¿Qué quieren saber?**
+**5. En la caja te preguntan *Cash or card?* ¿Qué quieren saber?**
 
 - **[correcta]** Si pagás en efectivo o con tarjeta.
 - Si querés una bolsa.
@@ -2126,9 +2237,9 @@ Explicación: *Cash* es efectivo y *card* es tarjeta: te preguntan cómo vas a p
 
 Pista: *Cash* es “efectivo”.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
-**4. Uní cada palabra de compras con su significado.**
+**6. Uní cada palabra de compras con su significado.**
 
 - `Receipt` con Ticket
 - `Cash` con Efectivo
@@ -2141,7 +2252,7 @@ Pista: Empezá por *cash*.
 
 *Alternativo, ordenar*
 
-**5. Ordená las palabras para preguntar si tienen el mismo modelo en talle M.**
+**7. Ordená las palabras para preguntar si tienen el mismo modelo en talle M.**
 
 Orden correcto:
 
@@ -2157,40 +2268,15 @@ Explicación: *Do you have this in a medium?* es “¿lo tiene en talle M?”. E
 
 Pista: Empezá con *Do you have*.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir la respuesta*
 
-**6. En Estados Unidos, el precio de la etiqueta siempre incluye los impuestos.**
+**8. Encontraste una remera que te queda bien. Escribí en inglés “me la llevo”.**
 
-Respuesta: **Falso**
+Respuestas que valen: `I'll take it.`, `I will take it.`, `I'll take this.`, `I'll take it, thanks.`
 
-Explicación: Muchas veces no los incluye: el impuesto, *tax*, se suma cuando pagás.
+Explicación: Para decir que comprás algo se usa *I'll take it*, “me lo llevo”.
 
-Pista: Revisá el aviso de la tarjeta de los precios.
-
-*Alternativo, elegir*
-
-**7. ¿Qué significa *It's too small*?**
-
-- **[correcta]** Me queda chico.
-- Me queda grande.
-- Me lo llevo.
-- Es muy caro.
-
-Explicación: *Small* es “chico” y *too* es “demasiado”: *It's too small* es “me queda chico”.
-
-Pista: *Small* es lo contrario de *big*.
-
-*Alternativo, completar*
-
-**8. Completá: en Londres, algo cuesta veinte libras.**
-
-It's twenty ___.
-
-Piezas correctas, en orden: `pounds`. De más: `dollars`, `pound`.
-
-Explicación: En el Reino Unido la moneda es la libra, *pound*. Con *twenty* va en plural: *twenty pounds*.
-
-Pista: Son veinte: va en plural.
+Pista: Empieza con *I'll*.
 
 ## Unidad: Moverse por la ciudad
 
@@ -2247,7 +2333,7 @@ Las indicaciones más comunes:
 
 Se pueden encadenar: *Go straight and turn left at the bank* (“seguí derecho y doblá a la izquierda en el banco”).
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **3. Uní cada indicación con lo que tenés que hacer.**
 
@@ -2293,15 +2379,19 @@ Explicación: *Block* es “cuadra”: está a dos cuadras.
 
 Pista: *Block* es “cuadra”.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escuchar*
 
-**6. *On the corner* significa “en la esquina”.**
+**6. Escuchá la indicación y elegí qué te dicen.**
 
-Respuesta: **Verdadero**
+Se escucha: *Walk three blocks and turn left at the corner.*
 
-Explicación: *Corner* es “esquina”: *It's on the corner* es “está en la esquina”.
+- **[correcta]** Caminá tres cuadras y doblá a la izquierda en la esquina.
+- Caminá dos cuadras y doblá a la derecha en la esquina.
+- Doblá a la izquierda y caminá tres cuadras.
 
-Pista: Revisá la tarjeta de las cuadras.
+Explicación: Primero *walk three blocks*, caminar tres cuadras, y después *turn left at the corner*, doblar a la izquierda en la esquina. El orden importa.
+
+Pista: Escuchá el número de cuadras y hacia qué lado se dobla.
 
 #### Tarjeta: ¿Está lejos?
 
@@ -2325,18 +2415,21 @@ Explicación: *A ten-minute walk* es “diez minutos caminando”. *Minute* va e
 
 Pista: Es la palabra que significa “caminata”.
 
-*Ejercicio, elegir*
+*Ejercicio, completar el diálogo*
 
-**8. Preguntás *Is it far?* y te responden *It's close*. ¿Qué te dijeron?**
+**8. Completá el diálogo en la calle.**
 
-- **[correcta]** Que está cerca.
-- Que está cerrado.
-- Que está lejos.
-- Que no saben.
+> **Vos:** Excuse me. How do I get to the museum?
+> **Señor:** Go straight and turn right. It's a twenty-minute walk.
+> **Vos:** ___
 
-Explicación: Acá *close* es “cerca”. Ojo: cerrado se dice *closed*, que suena parecido.
+- **[correcta]** Twenty minutes? Should I take a taxi?
+- On the left? OK, thanks.
+- Two blocks? OK, thanks.
 
-Pista: Es lo mismo que *near*.
+Explicación: Te dijo que son veinte minutos caminando, así que tiene sentido preguntar si conviene un taxi. Las otras respuestas no coinciden con lo que dijo: doblar a la derecha y veinte minutos.
+
+Pista: Fijate cuánto tarda y hacia dónde hay que doblar.
 
 #### Ejercicios alternativos
 
@@ -2352,15 +2445,19 @@ Explicación: *How do I get to...?* es la forma de preguntar cómo llegar. *Arri
 
 Pista: Es el verbo de *How do I ___ to*.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escuchar*
 
-**2. *Turn right* significa “seguí derecho”.**
+**2. Escuchá la pregunta y elegí qué busca la persona.**
 
-Respuesta: **Falso**
+Se escucha: *Excuse me, where is the train station?*
 
-Explicación: *Turn right* es “doblá a la derecha”. Seguir derecho es *go straight*.
+- **[correcta]** La estación de tren
+- El horario del tren
+- El precio del boleto
 
-Pista: *Turn* es “doblar”.
+Explicación: *Where is the train station?* es “¿dónde está la estación de tren?”: busca un lugar.
+
+Pista: *Where* pregunta por un lugar.
 
 *Alternativo, elegir*
 
@@ -2375,9 +2472,22 @@ Explicación: *Cross* es “cruzar” y *street* es “calle”.
 
 Pista: *Cross* se parece a “cruzar”.
 
+*Alternativo, elegir*
+
+**4. Te indican *Turn left at the corner*. ¿Qué hacés?**
+
+- **[correcta]** Doblo a la izquierda en la esquina.
+- Doblo a la derecha en la esquina.
+- Sigo derecho hasta la esquina.
+- Cruzo en la esquina.
+
+Explicación: *Turn left* es doblar a la izquierda y *at the corner* es en la esquina.
+
+Pista: *Left* es izquierda.
+
 *Alternativo, ordenar*
 
-**4. Ordená las palabras para decir que está a dos cuadras.**
+**5. Ordená las palabras para decir que está a dos cuadras.**
 
 Orden correcto:
 
@@ -2391,9 +2501,19 @@ Explicación: *It's two blocks from here* es “está a dos cuadras de acá”. 
 
 Pista: Empezá con *It's*.
 
-*Alternativo, unir pares*
+*Alternativo, escribir la respuesta*
 
-**5. Uní cada respuesta con su significado.**
+**6. Escribí en inglés “está en la esquina”.**
+
+Respuestas que valen: `It's on the corner.`, `It is on the corner.`
+
+Explicación: La esquina es *the corner*, y “en la esquina” se dice *on the corner*: *It's on the corner*.
+
+Pista: Empezá con *It's on*.
+
+*Alternativo, unir con flechas*
+
+**7. Uní cada respuesta con su significado.**
 
 - `It's near.` con Está cerca.
 - `It's far.` con Está lejos.
@@ -2403,29 +2523,6 @@ Pista: Empezá con *It's*.
 Explicación: *Near* es cerca, *far* es lejos y *corner* es esquina. *A five-minute walk* son cinco minutos caminando.
 
 Pista: Empezá por *near* y *far*.
-
-*Alternativo, verdadero o falso*
-
-**6. *Traffic lights* son los semáforos.**
-
-Respuesta: **Verdadero**
-
-Explicación: El semáforo es *traffic light*, y en las indicaciones se suele decir en plural: *at the traffic lights*.
-
-Pista: *Light* es “luz”.
-
-*Alternativo, elegir*
-
-**7. Te indican *Turn left at the corner*. ¿Qué hacés?**
-
-- **[correcta]** Doblo a la izquierda en la esquina.
-- Doblo a la derecha en la esquina.
-- Sigo derecho hasta la esquina.
-- Cruzo en la esquina.
-
-Explicación: *Turn left* es doblar a la izquierda y *at the corner* es en la esquina.
-
-Pista: *Left* es izquierda.
 
 *Alternativo, completar*
 
@@ -2454,7 +2551,7 @@ Los nombres que vas a necesitar:
 
 Para decir cómo vas a un lugar se usa *by*: *by bus*, *by train*, *by taxi*. A pie es *on foot*.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **1. Uní cada medio de transporte con su nombre en castellano.**
 
@@ -2467,15 +2564,19 @@ Explicación: *Bus* es el colectivo y *bus stop*, su parada. El subte de Estados
 
 Pista: Empezá por *train*, que se parece al castellano.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escuchar*
 
-**2. En Londres, el subte se llama *the Tube*.**
+**2. Escuchá la pregunta y elegí qué significa.**
 
-Respuesta: **Verdadero**
+Se escucha: *By bus or by train?*
 
-Explicación: En Londres el subte es *the Underground*, y todos lo llaman *the Tube*. En Estados Unidos es el *subway*.
+- **[correcta]** ¿En colectivo o en tren?
+- ¿En taxi o a pie?
+- ¿Colectivo o subte?
 
-Pista: Revisá la lista de la tarjeta.
+Explicación: Con *by* se dice cómo vas: *by bus* es en colectivo y *by train*, en tren.
+
+Pista: *Bus* es colectivo.
 
 #### Tarjeta: Comprar un boleto
 
@@ -2538,15 +2639,21 @@ Explicación: *Which bus goes to...?* es “¿qué colectivo va a...?”. *Which
 
 Pista: Empezá con *Which bus*.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, completar el diálogo*
 
-**6. *Downtown* significa “las afueras de la ciudad”.**
+**6. Completá el diálogo en la parada.**
 
-Respuesta: **Falso**
+> **Vos:** Excuse me. Does this bus go downtown?
+> **Señora:** ___
+> **Vos:** OK. Thank you.
 
-Explicación: *Downtown* es el centro de la ciudad, donde suelen estar los comercios y las oficinas.
+- **[correcta]** No, take the number 12.
+- A round-trip ticket, please.
+- Can you tell me when to get off?
 
-Pista: Revisá la tarjeta.
+Explicación: Preguntaste si ese colectivo va al centro, *downtown*. La respuesta que tiene sentido dice que no y qué línea tomar.
+
+Pista: Ella tiene que responder si va al centro o no.
 
 #### Tarjeta: Subir, bajar y llegar
 
@@ -2618,9 +2725,49 @@ Explicación: En el Reino Unido el boleto de ida y vuelta es *return*. En Estado
 
 Pista: Es la palabra británica para ida y vuelta.
 
+*Alternativo, unir con flechas*
+
+**4. Uní cada frase del transporte con su significado.**
+
+- `Get on` con Subir
+- `Get off` con Bajar
+- `One-way` con Solo ida
+- `Round-trip` con Ida y vuelta
+
+Explicación: *On* y *off* marcan subir y bajar. *One-way* y *round-trip* son los dos tipos de boleto.
+
+Pista: Empezá por *get on* y *get off*.
+
+*Alternativo, elegir*
+
+**5. Querés saber cada cuánto pasa el colectivo. ¿Qué preguntás?**
+
+- **[correcta]** How often does the bus come?
+- How much is the bus?
+- Which bus goes downtown?
+- Is this my stop?
+
+Explicación: *How often* es “cada cuánto”: la pregunta completa es *How often does the bus come?*, “¿cada cuánto pasa el colectivo?”.
+
+Pista: *Often* tiene que ver con la frecuencia.
+
+*Alternativo, escuchar*
+
+**6. Escuchá la respuesta y elegí qué significa.**
+
+Se escucha: *The bus comes every ten minutes.*
+
+- **[correcta]** Pasa cada diez minutos.
+- Llega en diez minutos.
+- Tarda diez minutos en llegar.
+
+Explicación: *Every ten minutes* es “cada diez minutos”: es la respuesta a *How often does the bus come?*.
+
+Pista: *Every* es “cada”.
+
 *Alternativo, ordenar*
 
-**4. Ordená las palabras para pedir que te avisen dónde bajar.**
+**7. Ordená las palabras para pedir que te avisen dónde bajar.**
 
 Orden correcto:
 
@@ -2636,54 +2783,15 @@ Explicación: *Can you tell me when to get off?* es “¿me avisa cuándo tengo 
 
 Pista: Empezá con *Can you tell me*.
 
-*Alternativo, unir pares*
+*Alternativo, escribir la respuesta*
 
-**5. Uní cada frase del transporte con su significado.**
+**8. Escribí en inglés la pregunta “¿esta es mi parada?”.**
 
-- `Get on` con Subir
-- `Get off` con Bajar
-- `One-way` con Solo ida
-- `Round-trip` con Ida y vuelta
+Respuestas que valen: `Is this my stop?`
 
-Explicación: *On* y *off* marcan subir y bajar. *One-way* y *round-trip* son los dos tipos de boleto.
+Explicación: Para confirmar dónde bajar se pregunta *Is this my stop?*. La parada es *stop* o *bus stop*.
 
-Pista: Empezá por *get on* y *get off*.
-
-*Alternativo, elegir*
-
-**6. Querés saber cada cuánto pasa el colectivo. ¿Qué preguntás?**
-
-- **[correcta]** How often does the bus come?
-- How much is the bus?
-- Which bus goes downtown?
-- Is this my stop?
-
-Explicación: *How often* es “cada cuánto”: la pregunta completa es *How often does the bus come?*, “¿cada cuánto pasa el colectivo?”.
-
-Pista: *Often* tiene que ver con la frecuencia.
-
-*Alternativo, verdadero o falso*
-
-**7. *Get off* significa subir al colectivo.**
-
-Respuesta: **Falso**
-
-Explicación: *Get off* es bajarse. Para subir se dice *get on*.
-
-Pista: *Off* es lo contrario de *on*.
-
-*Alternativo, elegir*
-
-**8. Estás en Nueva York y querés tomar el subte. ¿Qué buscás?**
-
-- **[correcta]** The subway.
-- The Tube.
-- The bus stop.
-- The taxi.
-
-Explicación: En Estados Unidos el subte es el *subway*. *The Tube* es el nombre del subte de Londres.
-
-Pista: Pensá en el nombre de Estados Unidos.
+Pista: Empezá con *Is this*.
 
 ### en1-12 · Problemas y emergencias
 
@@ -2709,7 +2817,7 @@ Explicación: *Lost* es “perdí”: el pasado de *lose*. *Loss* es “pérdida
 
 Pista: Ya pasó: va en pasado.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **2. Uní cada palabra con su significado.**
 
@@ -2769,15 +2877,19 @@ En una emergencia:
 
 El número de emergencias en Estados Unidos y en Canadá es el 911 (*nine one one*); en el Reino Unido, el 999, y en la Unión Europea, el 112.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escuchar*
 
-**5. En Estados Unidos, el número de emergencias es el 911.**
+**5. Escuchá y elegí qué te dicen.**
 
-Respuesta: **Verdadero**
+Se escucha: *It's an emergency. Call nine one one.*
 
-Explicación: En Estados Unidos y en Canadá es el 911, que se dice *nine one one*.
+- **[correcta]** Que es una emergencia y hay que llamar al 911
+- Que es una emergencia y hay que ir al hospital
+- Que no es una emergencia
 
-Pista: Revisá el final de la tarjeta.
+Explicación: *Call nine one one* es “llamá al 911”, el número de emergencias en Estados Unidos y en Canadá.
+
+Pista: *Call* es “llamar”.
 
 *Ejercicio, completar*
 
@@ -2813,40 +2925,47 @@ Explicación: *Prescription* es la receta del médico, que hace falta para algun
 
 Pista: Lo escribe un médico.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, completar el diálogo*
 
-**8. *Drugstore* es una forma de decir farmacia en Estados Unidos.**
+**8. Completá el diálogo en la farmacia.**
 
-Respuesta: **Verdadero**
+> **Farmacéutica:** Hello. Can I help you?
+> **Vos:** ___
+> **Farmacéutica:** For a headache? Sure. Take this.
 
-Explicación: En Estados Unidos se dice *pharmacy* o *drugstore*. En los *drugstores* también venden muchas otras cosas.
+- **[correcta]** I need something for a headache.
+- My stomach hurts.
+- I lost my passport.
 
-Pista: Revisá la tarjeta de la farmacia.
+Explicación: La farmacéutica repite *For a headache?*, así que le pediste algo para el dolor de cabeza.
+
+Pista: ¿Qué repite ella?
 
 #### Ejercicios alternativos
 
-*Alternativo, elegir*
+*Alternativo, escuchar*
 
-**1. Te robaron la billetera. ¿Qué decís?**
+**1. Escuchá y elegí qué te pasó.**
 
-- **[correcta]** Someone stole my wallet.
-- I lost my passport.
-- I need a doctor.
-- Where is the pharmacy?
+Se escucha: *Someone stole my wallet.*
 
-Explicación: *Stole* es “robó”, y *wallet* es “billetera”: *Someone stole my wallet* es “me robaron la billetera”.
+- **[correcta]** Me robaron la billetera.
+- Perdí la billetera.
+- Encontré una billetera.
 
-Pista: *Wallet* es “billetera”.
+Explicación: *Someone stole my wallet* es “me robaron la billetera”. Si la hubieras perdido, dirías *I lost my wallet*.
+
+Pista: *Stole* viene de *steal*, “robar”.
 
 *Alternativo, verdadero o falso*
 
-**2. *I feel sick* significa “me siento bien”.**
+**2. Si perdés el pasaporte en el exterior, tenés que ir al consulado argentino.**
 
-Respuesta: **Falso**
+Respuesta: **Verdadero**
 
-Explicación: *I feel sick* es “me siento mal”. Para decir que estás bien: *I feel fine*.
+Explicación: El consulado te puede dar un documento para volver al país. Antes, hacé la denuncia en la comisaría.
 
-Pista: *Sick* es “enfermo”.
+Pista: Revisá la tarjeta sobre lo que perdiste.
 
 *Alternativo, completar*
 
@@ -2860,9 +2979,21 @@ Explicación: Para decir qué te duele se usa *hurts*: *My stomach hurts*. *Pain
 
 Pista: Es la palabra que significa “duele”.
 
+*Alternativo, completar*
+
+**4. Completá: tenés dolor de cabeza.**
+
+I have a ___.
+
+Piezas correctas, en orden: `headache`. De más: `head`, `doctor`.
+
+Explicación: *Headache* es “dolor de cabeza”: junta *head*, cabeza, y *ache*, dolor.
+
+Pista: Es la palabra que junta cabeza y dolor.
+
 *Alternativo, ordenar*
 
-**4. Ordená las palabras para pedir que llamen a una ambulancia.**
+**5. Ordená las palabras para pedir que llamen a una ambulancia.**
 
 Orden correcto:
 
@@ -2875,9 +3006,9 @@ Explicación: *Please call an ambulance* es “por favor, llamen a una ambulanci
 
 Pista: Empezá con *Please*.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
-**5. Uní cada frase de emergencia con su significado.**
+**6. Uní cada frase de emergencia con su significado.**
 
 - `Help` con Ayuda
 - `It's an emergency.` con Es una emergencia.
@@ -2890,7 +3021,7 @@ Pista: Empezá por las que se parecen al castellano.
 
 *Alternativo, elegir*
 
-**6. ¿Cómo se dice farmacia en el Reino Unido, además de *pharmacy*?**
+**7. ¿Cómo se dice farmacia en el Reino Unido, además de *pharmacy*?**
 
 - **[correcta]** Chemist's
 - Drugstore
@@ -2901,24 +3032,12 @@ Explicación: En el Reino Unido se dice *pharmacy* o *chemist's*. *Drugstore* es
 
 Pista: Revisá la tarjeta de la farmacia.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir la respuesta*
 
-**7. Si perdés el pasaporte en el exterior, tenés que ir al consulado argentino.**
+**8. En la farmacia querés saber si necesitás receta. Escribí la pregunta en inglés.**
 
-Respuesta: **Verdadero**
+Respuestas que valen: `Do I need a prescription?`
 
-Explicación: El consulado te puede dar un documento para volver al país. Antes, hacé la denuncia en la comisaría.
+Explicación: La receta es *prescription*, así que la pregunta es *Do I need a prescription?*, “¿necesito receta?”.
 
-Pista: Revisá la tarjeta sobre lo que perdiste.
-
-*Alternativo, completar*
-
-**8. Completá: tenés dolor de cabeza.**
-
-I have a ___.
-
-Piezas correctas, en orden: `headache`. De más: `head`, `doctor`.
-
-Explicación: *Headache* es “dolor de cabeza”: junta *head*, cabeza, y *ache*, dolor.
-
-Pista: Es la palabra que junta cabeza y dolor.
+Pista: Empezá con *Do I need*.

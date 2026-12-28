@@ -1,5 +1,5 @@
 'use strict';
-/* El correo con el código para entrar. En producción sale por Resend; para probar, al registro o a archivos. */
+/* El correo con el código para elegir una contraseña nueva. En producción sale por Resend; para probar, al registro o a archivos. */
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -8,14 +8,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 /* site: la dirección del sitio; con ella, el correo lleva los enlaces a los términos y a la política de privacidad */
 function codeMail(code, minutes, site = '') {
   const spaced = code.slice(0, 3) + ' ' + code.slice(3);
-  const subject = `${code} es tu código para entrar a Sendero`;
+  const subject = `${code} es tu código de Sendero`;
   const web = /^https?:\/\/[^\s"'<>]+$/.test(site) ? site.replace(/\/+$/, '') : '';
   const text = [
     'Hola.',
     '',
-    `Tu código para entrar a Sendero es: ${spaced}`,
+    `Tu código para elegir una contraseña nueva en Sendero es: ${spaced}`,
     '',
-    `Vence en ${minutes} minutos. Si no lo pediste vos, ignorá este correo: sin el código nadie puede entrar a tu cuenta.`,
+    `Vence en ${minutes} minutos. Si no lo pediste vos, ignorá este correo: tu contraseña no cambia y sin el código nadie puede cambiarla.`,
     ...(web ? ['', `Términos y condiciones: ${web}/terminos`, `Política de privacidad: ${web}/privacidad`] : []),
     '',
     'Sendero'
@@ -24,10 +24,10 @@ function codeMail(code, minutes, site = '') {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center">
 <table role="presentation" width="100%" style="max-width:480px;background:#ffffff;border-radius:16px;padding:28px" cellspacing="0" cellpadding="0"><tr><td>
 <p style="margin:0 0 6px;font-size:15px;color:#5b6168">Sendero</p>
-<h1 style="margin:0 0 18px;font-size:22px;line-height:1.3">Tu código para entrar</h1>
+<h1 style="margin:0 0 18px;font-size:22px;line-height:1.3">Tu código para elegir una contraseña nueva</h1>
 <p style="margin:0 0 22px;font-size:34px;letter-spacing:6px;font-weight:700;color:#b13a12">${esc(spaced)}</p>
-<p style="margin:0 0 12px;font-size:15px;line-height:1.5">Escribilo en la app para entrar a tu cuenta. Vence en ${esc(minutes)} minutos.</p>
-<p style="margin:0;font-size:14px;line-height:1.5;color:#5b6168">Si no lo pediste vos, ignorá este correo: sin el código nadie puede entrar a tu cuenta.</p>${web ? `
+<p style="margin:0 0 12px;font-size:15px;line-height:1.5">Escribilo en la app, junto con tu contraseña nueva. Vence en ${esc(minutes)} minutos.</p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#5b6168">Si no lo pediste vos, ignorá este correo: tu contraseña no cambia y sin el código nadie puede cambiarla.</p>${web ? `
 <p style="margin:18px 0 0;font-size:13px;line-height:1.5;color:#5b6168"><a href="${esc(web)}/terminos" style="color:#5b6168">Términos y condiciones</a> · <a href="${esc(web)}/privacidad" style="color:#5b6168">Política de privacidad</a></p>` : ''}
 </td></tr></table></td></tr></table></body></html>`;
   return { subject, text, html };

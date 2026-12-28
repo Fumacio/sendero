@@ -64,7 +64,7 @@ window.PLAT = (() => {
   const SLOW = 65000;
   async function call(method, path, body, token, ms = 20000) {
     /* una app armada sin la dirección del servidor (solo para probar) no tiene adónde mandar nada */
-    if (native && !API) throw new ApiError(503, 'mail_off', 'Todavía no se pueden crear cuentas. Mientras tanto, tu progreso se guarda en este dispositivo.');
+    if (native && !API) throw new ApiError(503, 'no_api', 'Esta versión de prueba de la app no tiene servidor: no puede crear cuentas ni entrar.');
     const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), ms);
     let r;
     try {
@@ -92,8 +92,14 @@ window.PLAT = (() => {
   let flushing = null, again = false, timer = null, lastErr = null;
 
   async function saveMeta() { await data.set('_sync', meta); }
+  /* owner: el correo de la cuenta a la que pertenece lo que hay en este dispositivo */
   async function saveAcct() { if (ACCT.token) await data.set('_acct', { token: ACCT.token, email: ACCT.email }); else await data.del('_acct'); }
-  function mark(k) { meta.at[k] = Math.max(Date.now(), (meta.at[k] || 0) + 1); meta.dirty[k] = 1; }
+  /* the server keeps up to 400 KB per value and turns the whole batch down for one larger: such a value stays on the device
+     (and counts as not saved), so it does not stop the rest from syncing. It is measured again when it changes */
+  const MAX_VALUE = 400 * 1024;
+  const tooBig = new Set();
+  const toSend = () => Object.keys(meta.dirty).filter(k => !tooBig.has(k));
+  function mark(k) { meta.at[k] = Math.max(Date.now(), (meta.at[k] || 0) + 1); meta.dirty[k] = 1; tooBig.delete(k); }
   function soon(ms = 2000) { if (!ACCT.token) return; clearTimeout(timer); timer = setTimeout(() => { flush().catch(() => {}); }, ms); }
   const pending = () => Object.keys(meta.dirty).length;
 
@@ -126,11 +132,13 @@ window.PLAT = (() => {
       try {
         do {
           again = false;
-          const keys = Object.keys(meta.dirty).slice(0, 200);
+          const keys = toSend().slice(0, 200);
           const sent = {};
           const changes = [];
           for (const k of keys) {
-            const v = await data.get(k); sent[k] = meta.at[k];
+            const v = await data.get(k);
+            if (v != null && new TextEncoder().encode(JSON.stringify(v)).length > MAX_VALUE) { tooBig.add(k); console.warn('[sendero] no se puede guardar en la cuenta, es demasiado grande:', k); continue; }
+            sent[k] = meta.at[k];
             changes.push(v == null ? { k, d: true, at: meta.at[k] || Date.now() } : { k, v, at: meta.at[k] || Date.now() });
           }
           const busy = hooks.busy();
@@ -142,7 +150,7 @@ window.PLAT = (() => {
             await saveMeta();
             if (touched.length) hooks.remote(touched);
           } else await saveMeta();
-          if (pending()) again = true;
+          if (toSend().length) again = true;
         } while (again);
         lastErr = null;
       } catch (e) {
@@ -157,7 +165,7 @@ window.PLAT = (() => {
     return flushing;
   }
 
-  /* la sesión terminó en el servidor: el progreso queda en el dispositivo, sin cuenta */
+  /* la sesión terminó en el servidor: el progreso queda en el dispositivo hasta que la persona vuelva a entrar */
   async function ended() {
     ACCT.token = null; ACCT.email = null;
     await saveAcct();
@@ -165,47 +173,71 @@ window.PLAT = (() => {
     hooks.ended();
   }
 
+  /* el código por correo: para recuperar la contraseña */
   async function start(email) {
     return call('POST', '/api/auth/start', { email }, null, SLOW);
   }
+  const auth = (path, body) => call('POST', '/api/auth/' + path, { ...body, device: platform }, null, SLOW);
+  async function signup(email, password, legal) { return enter(await auth('signup', { email, password, legal: legal || 0 })); }
+  async function login(email, password) { return enter(await auth('login', { email, password })); }
+  async function reset(email, code, password) { return enter(await auth('verify', { email, code, password })); }
+  async function changePassword(current, password) { return call('POST', '/api/account/password', { current, password }, ACCT.token, SLOW); }
 
-  /* entrar: si la cuenta ya tiene progreso, se usa ese; los cursos que solo están en este dispositivo se suman.
-     Si la cuenta está vacía, sube lo de este dispositivo. */
-  async function verify(email, code, legal) {
-    const r = await call('POST', '/api/auth/verify', { email, code, device: platform, legal: legal || 0 }, null, SLOW);
+  /* después de entrar. Lo que hay en este dispositivo es de esta misma cuenta: se sincroniza como siempre.
+     Si no, el lado que tiene progreso queda; si los dos tienen, la persona elige con cuál se queda (choose) */
+  let held = null;
+  const studied = p => !!p && (Number(p.xp) > 0 || Object.keys(p.days || {}).length > 0);
+  async function enter(r) {
+    held = null;
+    if (meta.owner && meta.owner === r.user.email) {
+      ACCT.token = r.token; ACCT.email = r.user.email; meta.rev = 0;
+      await saveAcct(); await saveMeta();
+      try { await flush(); } catch {}
+      return { created: !!r.created, email: ACCT.email, kept: 'same' };
+    }
     const pull = await call('POST', '/api/sync', { since: 0, changes: [] }, r.token, SLOW);
     const rows = (pull.changes || []).filter(x => x && typeof x.k === 'string' && x.k[0] !== '_');
     const alive = rows.filter(x => !x.d);
-    const hasProgress = alive.some(x => x.k === 'profile');
-    const mine = (await data.keys()).filter(k => k[0] !== '_');
-    meta = { rev: 0, at: {}, dirty: {} };
-    if (!hasProgress) {
-      for (const k of mine) mark(k);
-    } else {
-      const theirs = new Set(rows.map(x => x.k));
-      const cats = new Set(alive.filter(x => x.v && x.v.kind === 'course' && x.v.cat).map(x => x.v.cat));
-      const keepCourse = new Set();
-      for (const k of mine) {
-        const v = await data.get(k);
-        if (v && v.kind === 'course' && !theirs.has(k) && !(v.cat && cats.has(v.cat))) keepCourse.add(v.id);
-      }
-      for (const k of mine) {
-        if (theirs.has(k)) continue;
-        const v = await data.get(k);
-        const keep = v && ((v.kind === 'course' && keepCourse.has(v.id)) || ((v.kind === 'lesson' || v.kind === 'doc') && keepCourse.has(v.cid)));
-        if (keep) mark(k); else await data.del(k);
-      }
-      for (const row of rows) {
-        if (row.d) await data.del(row.k); else await data.set(row.k, row.v);
-        meta.at[row.k] = row.at;
-      }
-      /* el perfil de la cuenta tiene que saber cuál es el curso activo: si era uno de este dispositivo, sigue siéndolo */
+    const pend = { r, rows, rev: Number(pull.rev) || 0 };
+    const theirs = alive.find(x => x.k === 'profile'), mine = await data.get('profile');
+    const myCourses = await data.list('course'), theirCourses = alive.filter(x => x.v && x.v.kind === 'course').map(x => x.v);
+    /* algo que valga la pena: un curso o algo estudiado */
+    const mineHas = studied(mine) || myCourses.length > 0, theirsHas = studied(theirs && theirs.v) || theirCourses.length > 0;
+    if (mineHas && theirsHas) {
+      held = pend;
+      return { created: !!r.created, email: r.user.email, choose: { mine: { profile: mine, courses: myCourses }, theirs: { profile: theirs ? theirs.v : null, courses: theirCourses } } };
     }
-    meta.rev = Number(pull.rev) || 0;
+    return settle(pend, theirsHas || !mineHas ? 'theirs' : 'mine');
+  }
+  async function settle(pend, which) {
+    held = null;
+    const { r, rows, rev } = pend;
+    const keys = (await data.keys()).filter(k => k[0] !== '_');
+    meta = { rev: 0, at: {}, dirty: {}, owner: r.user.email };
+    for (const row of rows) meta.at[row.k] = row.at;
+    if (which === 'theirs') {
+      for (const k of keys) await data.del(k);
+      for (const row of rows) if (!row.d) await data.set(row.k, row.v);
+    } else {
+      /* lo de este dispositivo pasa a la cuenta, y lo que la cuenta tenía y acá no está se borra */
+      const here = new Set(keys);
+      for (const row of rows) if (!row.d && !here.has(row.k)) mark(row.k);
+      for (const k of keys) mark(k);
+    }
+    meta.rev = which === 'theirs' ? rev : 0;
     ACCT.token = r.token; ACCT.email = r.user.email;
     await saveAcct(); await saveMeta();
     try { await flush(); } catch {}
-    return { created: !!r.created, merged: hasProgress, email: ACCT.email };
+    return { created: !!r.created, email: ACCT.email, kept: which };
+  }
+  async function choose(which) {
+    if (!held) throw new ApiError(0, 'gone', 'Volvé a entrar.');
+    return settle(held, which === 'theirs' ? 'theirs' : 'mine');
+  }
+  /* no eligió: la sesión nueva se cierra y en el dispositivo no cambia nada */
+  function drop() {
+    if (held) call('POST', '/api/auth/logout', {}, held.r.token).catch(() => {});
+    held = null;
   }
 
   /* salir: primero se intenta subir lo pendiente; en el dispositivo no queda nada de la cuenta */
@@ -338,9 +370,9 @@ window.PLAT = (() => {
     if (!own) return { own: false };
     data = native ? await prefData().catch(() => webData()) : webData();
     const m = await data.get('_sync');
-    if (m && typeof m === 'object') meta = { rev: Number(m.rev) || 0, at: m.at || {}, dirty: m.dirty || {} };
+    if (m && typeof m === 'object') meta = { rev: Number(m.rev) || 0, at: m.at || {}, dirty: m.dirty || {}, owner: typeof m.owner === 'string' ? m.owner : '' };
     const a = await data.get('_acct');
-    if (a && a.token) { ACCT.token = a.token; ACCT.email = a.email || ''; }
+    if (a && a.token) { ACCT.token = a.token; ACCT.email = a.email || ''; if (!meta.owner) meta.owner = ACCT.email; }
     if (native) {
       const App = plugin('App');
       if (App) App.addListener('backButton', () => { const handled = hooks.back && hooks.back(); if (!handled) App.minimizeApp().catch(() => {}); });
@@ -370,7 +402,8 @@ window.PLAT = (() => {
     legal: own ? Number(CFG.legal) || 1 : 0,
     init, ready, store: () => store, flush, pending, lastError: () => lastErr,
     account: () => (ACCT.token ? { email: ACCT.email } : null),
-    start, verify, signOut, removeAccount,
+    start, signup, login, reset, choose, drop, changePassword, signOut, removeAccount,
+    contact: own ? String(CFG.contact || '') : '',
     vox: native ? nativeVox() : null,
     buzz, files, reminder, bars,
     soon

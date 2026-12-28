@@ -1,5 +1,5 @@
 window.V2 = (() => {
-  const { esc, num, plural, today, PHOTOS, autoPhoto, photoChoices, lenOf, accOf, sessionsOf, walk, stats, curLevel, nicheIcon, reviewCount, reviewDue, reviewTotal, reviewNext, whenIs, achOf, MILESTONES, certsOf, fullDate, streakOf, md, inline, hl, TF, pileOf, stonesOf, courseDone, WARDROBE, progressOf, CUNA_MAX, nickOf, nameFull, avatarOf, AVATARS, avatarPics, avatarOk } = window.SD;
+  const { esc, num, plural, today, PHOTOS, autoPhoto, photoChoices, lenOf, accOf, sessionsOf, walk, stats, curLevel, nicheIcon, reviewCount, reviewDue, reviewTotal, reviewNext, whenIs, achOf, MILESTONES, Q_PTS, Q_BONUS, certsOf, fullDate, streakOf, md, inline, hl, TF, pileOf, stonesOf, courseDone, WARDROBE, progressOf, CUNA_MAX, nickOf, nameFull, avatarOf, AVATARS, avatarPics, avatarOk } = window.SD;
   const { ic, ring, badge, trail, pic, flame, drawS, legal } = window.IC;
   const H = window.HITO;
   const days = n => plural(n, 'día', 'días');
@@ -9,14 +9,25 @@ window.V2 = (() => {
   const BLANK = /_{3,}/;
 
   /* ---------- lesson player: one step per screen, the answer checked at once ---------- */
-  const KIND = { learn: ['bulb', 'Concepto'], choice: ['target', 'Elegí la respuesta'], fill: ['note', 'Completá'], order: ['sort', 'Ordená'], tf: ['check', 'Verdadero o falso'], match: ['link', 'Uní los pares'] };
+  const KIND = { learn: ['bulb', 'Concepto'], choice: ['target', 'Elegí la respuesta'], fill: ['note', 'Completá'], order: ['sort', 'Ordená'], tf: ['check', 'Verdadero o falso'], match: ['link', 'Uní con flechas'],
+    code: ['code', 'Escribí código'], listen: ['audio', 'Escuchá'], dialog: ['chat', 'Completá el diálogo'], type: ['keyboard', 'Escribí la respuesta'], number: ['sigma', 'Hacé la cuenta'], classify: ['columns', 'Clasificá'] };
   /* Hito's voice: short, with facts, no exclamation marks */
   const PRAISE = ['Bien.', 'Eso es.', 'Correcto.', 'Muy bien.'];
   function lessonPct(L) {
     const total = L.steps.length || 1;
     return Math.min(100, Math.round(Object.keys(L.okd).length / total * 100));
   }
-  const ready = (st, U) => (st.type === 'choice' || st.type === 'tf' ? U.pick != null : st.type === 'fill' ? U.fills.every(x => x != null) : st.type === 'order' ? U.seq.length === st.items.length : false);
+  const ready = (st, U) => {
+    const t = st.type;
+    if (t === 'choice' || t === 'tf' || t === 'listen' || t === 'dialog') return U.pick != null;
+    if (t === 'fill') return U.fills.every(x => x != null);
+    if (t === 'order') return U.seq.length === st.items.length;
+    if (t === 'type' || t === 'number') return !!String(U.val || '').trim();
+    if (t === 'classify') return U.cls.every(x => x != null);
+    if (t === 'code') return !U.running && !!String(U.code || '').trim();
+    return false;
+  };
+  const money = (st, n) => (st.unit === '%' ? num(n, 2) + ' %' : st.unit ? st.unit + ' ' + num(n, 2) : num(n, 2));
   const codeBlock = src => `<pre class="lcode"><code>${hl(src)}</code></pre>`;
   const shortItems = st => !st.mono && st.items.every(x => x.length <= 26);
   function answerHTML(st) {
@@ -28,6 +39,12 @@ window.V2 = (() => {
       return parts.map((p, i) => inline(p) + (i < parts.length - 1 ? `<b class="fillok">${esc(st.blanks[i])}</b>` : '')).join('');
     }
     if (st.type === 'order') return `<ol class="fol${st.mono ? ' mono' : ''}">${st.items.map(x => `<li>${st.mono ? `<code>${esc(x)}</code>` : inline(x)}</li>`).join('')}</ol>`;
+    if (st.type === 'code') return `<pre class="lcode sol"><code>${hl(st.solution)}</code></pre>`;
+    if (st.type === 'listen') return `${inline(st.options[st.answer])}<span class="heard">Dice: <em>${esc(st.say)}</em></span>`;
+    if (st.type === 'dialog') return inline(st.options[st.answer]);
+    if (st.type === 'type') return st.exact ? `<code>${esc(st.accept[0])}</code>` : `<em>${esc(st.accept[0])}</em>`;
+    if (st.type === 'number') return `<b>${esc(money(st, st.answer))}</b>`;
+    if (st.type === 'classify') return `<ul class="clsans">${st.items.map(x => `<li>${esc(x[0])}: <b>${esc(st.cats[x[1]])}</b></li>`).join('')}</ul>`;
     return '';
   }
   /* the right answer in one line, for the lists on the end screens */
@@ -37,6 +54,11 @@ window.V2 = (() => {
     if (st.type === 'fill') return esc(st.blanks.join(', '));
     if (st.type === 'order') return esc(st.items.map(x => x.trim()).join(' → '));
     if (st.type === 'match') return esc(st.pairs.map(p => p[0] + ': ' + p[1]).join('; '));
+    if (st.type === 'code') { const ls = st.solution.split('\n'); return `<code>${esc(ls[0])}</code>${ls.length > 1 ? ' …' : ''}`; }
+    if (st.type === 'listen' || st.type === 'dialog') return inline(st.options[st.answer]);
+    if (st.type === 'type') return esc(st.accept[0]);
+    if (st.type === 'number') return esc(money(st, st.answer));
+    if (st.type === 'classify') return esc(st.items.map(x => x[0] + ': ' + st.cats[x[1]]).join('; '));
     return '';
   }
   function lhead(S, L) {
@@ -56,9 +78,12 @@ ${L.run >= 2 ? `<span class="hot" data-key="hot${L.run}" aria-label="${L.run} re
     const more = L.back < L.hist.length - 1;
     return `<div class="fbr">${more ? `<button class="btn line" data-act="lfwd">Siguiente${ic('right', 18)}</button>` : ''}<button class="btn hue h${L.color}" data-act="llive">${label}</button></div>`;
   }
+  /* the code of a card, to try it in the editor: its example, or the first block of code in its text */
+  const cardCode = st => st.code || ((/```[^\n]*\n([\s\S]*?)\n```/.exec(st.text || '') || [])[1]) || '';
   function learnView(S, L, st, e) {
     const tts = S.voice ? `<button class="chipb" data-act="lspeak" aria-pressed="${!!S.ttsState}">${ic('audio', 16)}<span class="t">${S.ttsState ? 'Detener' : 'Escuchar'}</span></button>` : '';
-    return `<main class="lsn h${L.color}${L.anim ? ' enter' : ''}"><div class="lk"><span class="kick">${ic('bulb', 16)}Concepto</span>${tts}</div>
+    const tryIt = L.py && cardCode(st) ? `<button class="chipb" data-act="ltry">${ic('code', 16)}<span>Probalo</span></button>` : '';
+    return `<main class="lsn h${L.color}${L.anim ? ' enter' : ''}"><div class="lk"><span class="kick">${ic('bulb', 16)}Concepto</span><span class="lkb">${tryIt}${tts}</span></div>
 <article class="lcard">${st.title ? `<h1>${inline(st.title)}</h1>` : ''}<div class="ltext">${md(st.text)}</div>${st.code ? codeBlock(st.code) : ''}</article></main>
 <div class="fb"><div class="in">${e ? navRow(L) : `<button class="btn block hue h${L.color}" data-act="lnext">Continuar</button>`}</div></div>`;
   }
@@ -104,11 +129,75 @@ ${L.run >= 2 ? `<span class="hot" data-key="hot${L.run}" aria-label="${L.run} re
   function matchIA(st, U) {
     const btn = (side, pi, text) => {
       const done = U.matched.includes(pi); const sel = (side === 'l' ? U.selL : U.selR) === pi; const bad = !!U.bad && U.bad[side === 'l' ? 0 : 1] === pi;
-      return `<button class="mi${done ? ' ok' : ''}${bad ? ' bad' : ''}" data-act="lm${side}" data-k="${pi}" aria-pressed="${sel}" ${done ? 'disabled' : ''}>${inline(text)}</button>`;
+      return `<button class="mi${done ? ' ok' : ''}${bad ? ' bad' : ''}" data-act="lm${side}" data-k="${pi}"${done ? ` data-c="${U.matched.indexOf(pi) % 4}"` : ''} aria-pressed="${sel}" ${done ? 'disabled' : ''}>${inline(text)}</button>`;
     };
-    return `<div class="mgrid"><div class="mcol">${U.lv.map(pi => btn('l', pi, st.pairs[pi][0])).join('')}</div><div class="mcol">${U.rv.map(pi => btn('r', pi, st.pairs[pi][1])).join('')}</div></div>`;
+    /* each pair found keeps its own colour, and a line joins the two sides (drawn by app.js once they are on screen) */
+    return `<div class="mgrid" data-key="mg"><svg class="mlines" aria-hidden="true" focusable="false"></svg><div class="mcol">${U.lv.map(pi => btn('l', pi, st.pairs[pi][0])).join('')}</div><div class="mcol">${U.rv.map(pi => btn('r', pi, st.pairs[pi][1])).join('')}</div></div>`;
   }
-  const KEYS = { choice: 'Atajos: teclas 1 a 4 para elegir y Enter para comprobar.', tf: 'Atajos: V o F para elegir y Enter para comprobar.', fill: 'Atajos: números para poner las piezas, Borrar para sacar la última y Enter para comprobar.', order: 'Atajos: números para elegir, Borrar para sacar el último y Enter para comprobar.' };
+  /* ---------- write code: an editor, a row of symbols that are hard to find on a phone, and what the program shows ---------- */
+  const KEYSYM = ['(', ')', ':', '"', "'", '=', '[', ']', ',', '.', '+', '-', '*', '/', '<', '>', '#', '_', '{', '}'];
+  function editor(code, opts) {
+    const o = opts || {}; const n = String(code || '').split('\n').length;
+    return `<div class="ed${o.ro ? ' ro' : ''}"><div class="edw"><pre class="edhl" aria-hidden="true"><code>${hl(code)}\n</code></pre><textarea class="edta" data-f="${o.f || 'code'}" rows="${Math.max(o.min || 5, n + 1)}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="${o.label || 'Tu código'}" placeholder="${o.ro ? '' : 'Escribí tu código acá'}"${o.ro ? ' readonly' : ''}>${esc(code)}</textarea></div>
+${o.ro ? '' : `<div class="edk" role="toolbar" aria-label="Símbolos para escribir"><button class="edkb ind" data-act="ckey" data-v="    " tabindex="-1" aria-label="Sangría de cuatro espacios">${ic('right', 15)}</button>${KEYSYM.map(k => `<button class="edkb" data-act="ckey" data-v="${esc(k)}" tabindex="-1" aria-label="Escribir ${esc(k)}">${esc(k)}</button>`).join('')}</div>`}</div>`;
+  }
+  function console_(res) {
+    if (!res) return '';
+    const P = window.PY; const err = res.err; const line = err && P ? P.errLine(err) : '';
+    const out = res.out || '';
+    return `<div class="con${err ? ' err' : ''}" aria-live="polite"><small>Salida</small><pre>${out ? esc(out.replace(/\n$/, '')) : err ? '' : '<i>El programa no mostró nada.</i>'}${err && line ? `${out ? '\n' : ''}<b>${esc(line)}</b>` : ''}</pre>${err && P ? `<p class="conx">${ic('bulb', 15)}<span>${esc(P.explain(err))}</span></p>` : ''}</div>`;
+  }
+  function codeIA(st, U) {
+    const input = (st.stdin && st.stdin.length ? `<p class="mute edin">${ic('keyboard', 15)}<span>Cuando el programa use <code>input()</code>, se escribe: ${st.stdin.map(x => `<code>${esc(x)}</code>`).join(', ')}</span></p>` : '')
+      + (st.files ? Object.entries(st.files).map(([k, v]) => `<details class="edf"><summary>${ic('note', 15)}<span>El archivo <code>${esc(k)}</code> ya existe</span></summary><pre>${esc(v.replace(/\n$/, ''))}</pre></details>`).join('') : '');
+    const tools = U.checked ? '' : `<div class="edr"><button class="btn line sm" data-act="crun" ${U.running ? 'disabled' : ''}>${ic('play', 16)}${U.running ? 'Ejecutando…' : 'Ejecutar'}</button>${U.code !== st.code ? '<button class="link" data-act="creset">Volver a empezar</button>' : ''}</div>`;
+    const wait = U.running && window.PY && window.PY.state() === 'loading' ? '<p class="mute edwait">Preparando Python: la primera vez tarda unos segundos.</p>' : '';
+    return input + editor(U.code, { ro: U.checked }) + tools + wait + console_(U.out);
+  }
+  /* ---------- listen: the phrase is said in English, as many times as you want and slower too ---------- */
+  function sayBtns(L, slowToo) {
+    const live = window.SDVOX && window.SDVOX.ok;
+    return live ? `<div class="sayb"><button class="btn hue h${L.color} sayp" data-act="lsay">${ic('audio', 22)}Escuchar</button>${slowToo ? `<button class="btn line" data-act="lsayslow">${ic('audio', 18)}Más lento</button>` : ''}</div>` : '';
+  }
+  function listenIA(st, U, L) {
+    const live = window.SDVOX && window.SDVOX.ok;
+    /* without a voice on this device the phrase is shown: the exercise turns into reading */
+    const shown = !live || U.checked ? `<p class="heardt"><em>${esc(st.say)}</em></p>` : '';
+    return sayBtns(L, true) + shown + choiceIA(st, U);
+  }
+  function dialogIA(st, U) {
+    const who = [...new Set(st.chat.map(l => l[0]))];
+    const lines = st.chat.map(l => {
+      /* your lines on the right: the ones said by Vos, or every other speaker when nobody is called that */
+      const me = who.some(x => /^vos$/i.test(x)) ? /^vos$/i.test(l[0]) : who.indexOf(l[0]) % 2 === 1; const gap = BLANK.test(l[1]);
+      const pick = gap && U.pick != null ? st.options[U.pick] : null;
+      const body = gap ? (pick ? inline(pick) : '<span class="gap" aria-label="Falta esta línea">…</span>') : inline(l[1]);
+      return `<div class="dlb${me ? ' me' : ''}${gap ? ' gapl' : ''}${gap && U.checked ? (U.ok ? ' ok' : ' bad') : ''}"><small>${esc(l[0])}</small><p>${body}</p></div>`;
+    }).join('');
+    return `<div class="chat">${lines}</div>${choiceIA(st, U)}`;
+  }
+  function typeIA(st, U, L) {
+    const ctx = st.text ? `<p class="tyt">${inline(st.text)}</p>` : '';
+    const ok = U.checked ? (U.ok ? ' ok' : ' bad') : '';
+    return (st.say ? sayBtns(L, true) : '') + ctx + `<input class="tin${ok}${st.exact ? ' mono' : ''}" data-f="typed" value="${esc(U.val || '')}" ${U.checked ? 'readonly' : ''} autocomplete="off" autocapitalize="${st.exact ? 'off' : 'sentences'}" spellcheck="false" enterkeyhint="done" aria-label="Tu respuesta" placeholder="${st.exact ? 'Lo que muestra el programa' : 'Escribí acá'}">`;
+  }
+  function numberIA(st, U) {
+    const ctx = st.text ? `<p class="tyt">${inline(st.text)}</p>` : '';
+    const ok = U.checked ? (U.ok ? ' ok' : ' bad') : '';
+    const pre = st.unit && st.unit !== '%' ? `<span class="nu">${esc(st.unit)}</span>` : '';
+    const post = st.unit === '%' ? '<span class="nu">%</span>' : '';
+    return ctx + `<label class="nin${ok}">${pre}<input data-f="typed" value="${esc(U.val || '')}" inputmode="decimal" autocomplete="off" enterkeyhint="done" ${U.checked ? 'readonly' : ''} aria-label="Tu resultado${st.unit ? ', en ' + (st.unit === '%' ? 'por ciento' : st.unit) : ''}" placeholder="0">${post}</label>`;
+  }
+  function classifyIA(st, U) {
+    return `<div class="cls">${U.order.map(i => {
+      const it = st.items[i]; const got = U.cls[i];
+      const state = U.checked ? (got === it[1] ? ' ok' : ' bad') : '';
+      return `<div class="clr${state}"><span class="clt">${inline(it[0])}</span><span class="clb" role="group" aria-label="${esc(it[0])}">${st.cats.map((c, ci) => `<button class="clc" data-act="lcls" data-k="${i}" data-v="${ci}" aria-pressed="${got === ci}" ${U.checked ? 'disabled' : ''}>${esc(c)}</button>`).join('')}</span></div>`;
+    }).join('')}</div>`;
+  }
+  const KEYS = { choice: 'Atajos: teclas 1 a 4 para elegir y Enter para comprobar.', tf: 'Atajos: V o F para elegir y Enter para comprobar.', fill: 'Atajos: números para poner las piezas, Borrar para sacar la última y Enter para comprobar.', order: 'Atajos: números para elegir, Borrar para sacar el último y Enter para comprobar.',
+    listen: 'Atajos: teclas 1 a 4 para elegir, E para escuchar y Enter para comprobar.', dialog: 'Atajos: teclas 1 a 4 para elegir y Enter para comprobar.',
+    code: 'En el editor: Tab agrega sangría, Ctrl + Enter ejecuta y Esc sale del editor.', type: 'Atajo: Enter para comprobar.', number: 'Atajo: Enter para comprobar.' };
   function fbar(S, L, st, U, e) {
     if (!U.checked) {
       if (st.type === 'match') return `<div class="fb"><div class="in"><p class="fbt">Tocá un elemento de cada columna para unirlos.</p></div></div>`;
@@ -119,7 +208,9 @@ ${L.run >= 2 ? `<span class="hot" data-key="hot${L.run}" aria-label="${L.run} re
       : clean ? (L.run >= 3 ? `Bien. ${L.run} seguidas.` : PRAISE[L.k % PRAISE.length])
       : ok ? `Listo, con ${plural(U.miss, 'error', 'errores')}.`
       : 'No es así.';
-    const fix = ok ? '' : `<div class="fans"><b>Respuesta correcta</b>${st.type === 'order' ? answerHTML(st) : `<span>${answerHTML(st)}</span>`}</div>`;
+    const block = st.type === 'order' || st.type === 'code' || st.type === 'classify';
+    const what = st.type === 'code' && !ok && U.verdict ? `<p class="cwhy">${esc(U.verdict.msg)}${U.verdict.line ? ` <code>${esc(U.verdict.line)}</code>` : ''}</p>${U.verdict.kind === 'output' && st.expect != null ? `<div class="cmp"><div><small>Tenía que mostrar</small><pre>${esc(st.expect.replace(/\n$/, ''))}</pre></div><div><small>Tu programa mostró</small><pre>${esc(((U.out && U.out.out) || '').replace(/\n$/, '')) || '<i>nada</i>'}</pre></div></div>` : ''}` : '';
+    const fix = ok ? '' : `${what}<div class="fans"><b>${st.type === 'code' ? 'Una solución' : 'Respuesta correcta'}</b>${block ? answerHTML(st) : `<span>${answerHTML(st)}</span>`}</div>`;
     const why = st.why ? `<p class="why">${inline(st.why)}</p>` : '';
     const again = ok || (e && !L.retry.includes(e.k)) ? '' : `<p class="fbn">${ic('review', 15)}Te la volvemos a preguntar antes de terminar.</p>`;
     if (e) return `<div class="fb ${ok ? 'ok' : 'no'}"><div class="in"><h3>${h}</h3>${fix}${why}${again}${navRow(L)}</div></div>`;
@@ -140,8 +231,8 @@ ${L.run >= 2 ? `<span class="hot" data-key="hot${L.run}" aria-label="${L.run} re
     const canRead = L.review ? !!(st.rc && st.rs) : cardBefore(L, k);
     const again = (from === 'retry' ? `<span class="chip bad">${ic('review', 14)}Otra vez</span>` : '')
       + (canRead ? `<button class="chipb" data-act="lread" aria-label="Releer el concepto">${ic('book', 16)}<span>Releer</span></button>` : '');
-    const code = st.code && st.type !== 'fill' ? codeBlock(st.code) : '';
-    const ia = { choice: choiceIA, tf: tfIA, fill: fillIA, order: orderIA, match: matchIA }[st.type](st, U);
+    const code = st.code && st.type !== 'fill' && st.type !== 'code' ? codeBlock(st.code) : '';
+    const ia = { choice: choiceIA, tf: tfIA, fill: fillIA, order: orderIA, match: matchIA, code: codeIA, listen: listenIA, dialog: dialogIA, type: typeIA, number: numberIA, classify: classifyIA }[st.type](st, U, L);
     const hint = st.hint && !U.checked ? (U.hint ? `<p class="hintt">${ic('bulb', 18)}<span>${inline(st.hint)}</span></p>` : `<button class="link hintb" data-act="lhint">${ic('bulb', 16)}Ver una pista</button>`) : '';
     return `<main class="lsn h${L.color}${L.anim ? ' enter' : ''}">${ctx}<div class="lk"><span class="kick">${ic(icn, 16)}${label}</span>${again ? `<span class="lkr">${again}</span>` : ''}</div><h1 class="qq">${inline(st.q)}</h1>${code}<div class="ia is-${st.type}">${ia}</div>${hint}${KEYS[st.type] && !U.checked ? `<p class="keys">${KEYS[st.type]}</p>` : ''}</main>${fbar(S, L, st, U, e)}`;
   }
@@ -159,12 +250,20 @@ ${L.run >= 2 ? `<span class="hot" data-key="hot${L.run}" aria-label="${L.run} re
   /* ---------- achievements: a medal in the colour of its step, and four stones for the steps ---------- */
   const medal = (a, tier) => `<span class="amed t${tier}" aria-hidden="true">${a.icon === 'flame' ? flame(24) : ic(a.icon, 22, 2.4)}</span>`;
   const pips = (tier, label) => `<span class="pips" role="img" aria-label="${label || `Paso ${tier} de 4`}">${[1, 2, 3, 4].map(k => `<i class="${k <= tier ? 'on' : ''}"></i>`).join('')}</span>`;
-  /* after a lesson or a review: the day's challenges it moved, and achievements reached */
+  /* after a lesson or a review: one line for each challenge it completed and each achievement reached, and nothing when there are none */
   function gains(S, R) {
-    const Q = R.quests;
-    const ach = (R.ach || []).map(a => `<div class="card achc">${medal(a, a.tier)}<div><small class="kick2">Logro nuevo</small><b>${esc(a.name)}</b><span class="mute">${esc(a.text)}.</span></div>${pips(a.tier)}</div>`).join('');
-    return (Q ? window.V1.quests(S, Q.done, Q.all) : '') + ach;
+    const Q = R.quests; const rows = [];
+    (Q ? Q.done : []).forEach(t => rows.push(`<li><span class="gk">${ic('target', 18)}</span><div><small>Desafío de hoy</small><b>${esc(t)}</b></div><span class="gp">+${Q_PTS}</span></li>`));
+    if (Q && Q.all) rows.push(`<li><span class="gk">${ic('spark', 18)}</span><div><small>Desafíos de hoy</small><b>Completaste los tres</b></div><span class="gp">+${Q_BONUS}</span></li>`);
+    (R.ach || []).forEach(a => rows.push(`<li class="achc">${medal(a, a.tier)}<div><small>Logro nuevo</small><b>${esc(a.name)}</b><span class="mute">${esc(a.text)}.</span></div>${pips(a.tier)}</li>`));
+    return rows.length ? `<ul class="gl">${rows.join('')}</ul>` : '';
   }
+  /* what Hito says at the end: how it went, in words; the numbers are in the boxes below */
+  const cheer = (right, n) => (!n ? 'Hecho.' : right === n ? 'Sin un solo error.' : right / n >= 0.75 ? 'Muy bien.' : right / n >= 0.5 ? 'Bien. Vas aprendiendo.' : 'Así se aprende.');
+  /* the exercises with their answers, folded until you open them */
+  const resRow = (st, ok) => `<li><span class="mk ${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'close', 15, 3)}</span><div><b>${inline(st.q)}</b><span class="mute">${answerLine(st)}</span></div></li>`;
+  const folded = (R, title, rows) => `<section class="miss"><button class="mrow" data-act="missx" aria-expanded="${!!R.open}"><span class="gk">${ic('review', 18)}</span><span><b>${title}</b><small>${R.open ? 'Ocultar las respuestas' : 'Ver las respuestas'}</small></span>${ic('down', 18)}</button>${R.open ? `<ul class="rlist">${rows}</ul>` : ''}</section>`;
+  const gained = R => R.xp + (R.quests ? R.quests.pts : 0);
 
   /* ---------- end of a lesson or a review ---------- */
   function stat(cls, label, value) { return `<div class="lt ${cls}"><small>${label}</small><b>${value}</b></div>`; }
@@ -172,10 +271,10 @@ ${L.run >= 2 ? `<span class="hot" data-key="hot${L.run}" aria-label="${L.run} re
     const rc = R.cid && S.courses.find(k => k.id === R.cid); const left = rc ? reviewDue(rc) : reviewCount(S.courses); const nextDay = reviewNext(rc ? [rc] : S.courses); const cidA = rc ? ` data-cid="${esc(rc.id)}"` : '';
     const pr = R.practice;
     return `<header class="ftb"><div class="ttl"><b>${pr ? 'Práctica terminada' : 'Repaso terminado'}</b><small>${rc ? esc(rc.topic) : 'Todos tus cursos'}</small></div></header>
-<main class="res lend h${rc ? rc.color : 0}"><div class="hstage"><p class="say soft">${R.right} de ${R.n} bien.</p>${H.play(H.frames('festeja', { stones: stonesOf(rc || S.course) }), 140, 'Hito festeja con las manos arriba', '', S.fresh, 150)}</div>
+<main class="res lend h${rc ? rc.color : 0}"><div class="hstage"><p class="say soft">${cheer(R.right, R.n)}</p>${H.play(H.frames('festeja', { stones: stonesOf(rc || S.course) }), 140, 'Hito festeja con las manos arriba', '', S.fresh, 150)}</div>
 <h1>${pr ? 'Práctica hecha' : R.mastered ? plural(R.mastered, 'ejercicio dominado', 'ejercicios dominados') : 'Repaso hecho'}</h1><p class="lead2">${pr ? `Cuenta como una lección para tu meta de hoy.${R.mastered ? ' ' + (R.mastered === 1 ? 'Un ejercicio quedó aprendido y sale del repaso.' : R.mastered + ' ejercicios quedaron aprendidos y salen del repaso.') : ''}` : `${R.mastered ? (R.mastered === 1 ? 'Lo resolviste bien cinco veces, con días de por medio: sale del repaso. ' : 'Los resolviste bien cinco veces, con días de por medio: salen del repaso. ') : R.right ? 'Los que resolviste bien vuelven más adelante. ' : ''}${left ? (left === 1 ? 'Para hoy te queda 1 ejercicio.' : 'Para hoy te quedan ' + left + ' ejercicios.') : nextDay ? 'Por hoy no queda nada: lo próximo vuelve ' + whenIs(nextDay) + '.' : 'No te queda nada para repasar.'}`}</p>
-<div class="lstats">${stat('xp', 'Puntos', '+' + R.xp)}${stat('ac', 'Bien de entrada', R.right + ' de ' + R.n)}${stat('st', 'Racha', flame(20) + streakOf(S.profile))}</div>
-${gains(S, R)}${wearCard(S, R.wear)}<ul class="rlist">${R.items.map(({ st, ok }) => `<li><span class="mk ${ok ? 'ok' : 'no'}">${ic(ok ? 'check' : 'close', 15, 3)}</span><div><b>${inline(st.q)}</b><span class="mute">${answerLine(st)}</span></div></li>`).join('')}</ul></main>
+<div class="lstats">${stat('xp', 'Puntos', '+' + gained(R))}${stat('ac', 'Bien de entrada', R.right + ' de ' + R.n)}${stat('st', 'Racha', flame(20) + streakOf(S.profile))}</div>
+${gains(S, R)}${wearCard(S, R.wear)}${R.items.length ? folded(R, plural(R.items.length, 'ejercicio repasado', 'ejercicios repasados'), R.items.map(({ st, ok }) => resRow(st, ok)).join('')) : ''}</main>
 <div class="cta"><div class="in">${R.stone ? `<button class="btn pri" data-act="stone">Seguir</button>` : `<button class="btn line" data-act="tab" data-v="${pr ? 'home' : 'review'}">Volver</button>${left && !pr ? `<button class="btn pri" data-act="rvgo"${cidA}>Repasar otra vez</button>` : `<button class="btn pri" data-act="tab" data-v="home">Ir al inicio</button>`}`}</div></div>`;
   }
   function done(S) {
@@ -185,17 +284,16 @@ ${gains(S, R)}${wearCard(S, R.wear)}<ul class="rlist">${R.items.map(({ st, ok })
     const nextLv = c.levels[R.li + 1];
     const head = R.n && R.acc === 1 ? 'Lección perfecta' : 'Lección completa';
     const sub = R.levelUp ? 'Con esta completaste el nivel.' : R.next ? `Sigue: ${esc(R.next.title)}.` : 'Volvé al camino para ver lo que sigue.';
-    const lvNext = !nextLv ? 'Era el último nivel del camino.' : nextLv.units ? 'Ya podés seguir con ' + esc(nextLv.name) + '.' : c.cat ? esc(nextLv.name) + ' llega pronto: lo estamos escribiendo.' : 'Era el último nivel de este curso de prueba.';
-    const lv = R.levelUp ? `<div class="card h${c.color} lvc"><h3>Completaste ${esc(c.levels[R.li].name)}</h3><p class="mute">${lvNext}</p></div>` : '';
     const main = R.stone ? `<button class="btn hue" data-act="stone">Seguir</button>`
       : R.levelUp ? `<button class="btn hue" data-act="flag" data-li="${R.li}">${nextLv && nextLv.units ? 'Subir de nivel' : 'Ver tu logro'}</button>`
       : R.next ? `<button class="btn hue" data-act="open" data-sid="${esc(R.next.id)}">Siguiente lección</button>`
       : `<button class="btn hue" data-act="back">Volver al camino</button>`;
-    const missed = R.missed.length ? `<section class="sec"><h2 style="font-size:19px">Para repasar</h2><ul class="rlist">${R.missed.map(st => `<li><span class="mk no">${ic('close', 15, 3)}</span><div><b>${inline(st.q)}</b><span class="mute">${answerLine(st)}</span></div></li>`).join('')}</ul></section>` : '';
+    /* the next screen tells about the level, so this one only says it */
+    const missed = R.missed.length ? folded(R, `${plural(R.missed.length, 'ejercicio vuelve', 'ejercicios vuelven')} en tu repaso`, R.missed.map(st => resRow(st, false)).join('')) : '';
     return `<header class="ftb h${c.color}"><button class="ib" data-act="back" aria-label="Volver al camino">${ic('close')}</button><div class="ttl"><b class="one">${esc(R.title)}</b><small>${esc(c.topic)}</small></div></header>
-<main class="res lend h${c.color}"><div class="hstage"><p class="say soft">${R.n ? `${R.right} de ${R.n} bien.` : 'Lección hecha.'}</p>${H.play(H.frames('festeja', { stones: stonesOf(c, R.li) }), 150, 'Hito festeja con las manos arriba', '', S.fresh, 150)}</div><h1>${head}</h1><p class="lead2">${sub}</p>
-<div class="lstats">${stat('xp', 'Puntos', '+' + R.xp)}${stat('ac', 'Aciertos', pctOf(R.acc) + '%')}${stat('st', 'Racha', flame(20) + streakOf(S.profile))}</div>
-${R.added ? `<p class="chip brand" style="width:fit-content">${ic('review', 14)}${plural(R.added, 'ejercicio se sumó', 'ejercicios se sumaron')} a tu repaso</p>` : ''}<button class="link rdl" data-act="read" data-sid="${esc(R.sid)}" data-cid="${esc(c.id)}">${ic('book', 17)}Releer las tarjetas de esta lección</button>${gains(S, R)}${wearCard(S, R.wear)}${lv}${missed}</main>
+<main class="res lend h${c.color}"><div class="hstage"><p class="say soft">${cheer(R.right, R.n)}</p>${H.play(H.frames('festeja', { stones: stonesOf(c, R.li) }), 150, 'Hito festeja con las manos arriba', '', S.fresh, 150)}</div><h1>${head}</h1><p class="lead2">${sub}</p>
+<div class="lstats">${stat('xp', 'Puntos', '+' + gained(R))}${stat('ac', 'Aciertos', pctOf(R.acc) + '%')}${stat('st', 'Racha', flame(20) + streakOf(S.profile))}</div>
+${gains(S, R)}${wearCard(S, R.wear)}${missed}<button class="link rdl" data-act="read" data-sid="${esc(R.sid)}" data-cid="${esc(c.id)}">${ic('book', 17)}Releer las tarjetas de esta lección</button></main>
 <div class="cta"><div class="in"><button class="btn line" data-act="lagain">${c.cat ? 'Practicar otra vez' : 'Repetir'}</button>${main}</div></div>`;
   }
   /* something new for Hito's wardrobe */
@@ -239,7 +337,7 @@ ${MILESTONES[X.streak] ? `<div class="card msc">${flame(34)}<div><small class="k
 <main class="res lend lvl h${c.color}"><div class="hstage"><p class="say soft">${open ? `Una piedra más. Ahora, ${esc(next.name)}.` : next ? 'Una piedra más.' : 'Llegamos a la cumbre.'}</p>${H.play(pics, 150, next ? 'Una piedra nueva cae sobre la cabeza de Hito y queda en su lugar' : H.LABEL.cumbre, '', S.fresh, 300)}</div>
 <p class="kick3">${next ? 'Nivel completo' : 'Curso completo'}</p><h1>${next ? 'Completaste ' + esc(lv.name) : 'Terminaste ' + esc(c.topic)}</h1>
 <div class="tiles"><div><b>${ss.length}</b><span>lecciones</span></div><div><b>${pctOf(acc)}%</b><span>aciertos</span></div><div><b>${days(strk)}</b><span>de racha</span></div></div>
-<button class="btn line certb" data-act="cert" data-cid="${esc(c.id)}" data-li="${li}">${ic('medal', 20)}Ver tu certificado</button>
+${!next && certsOf([c]).some(x => x.course) ? `<button class="btn hue certb" data-act="cert" data-cid="${esc(c.id)}" data-li="-1">${ic('medal', 20)}Ver tu certificado del curso</button>` : ''}<button class="btn line certb" data-act="cert" data-cid="${esc(c.id)}" data-li="${li}">${ic('medal', 20)}${next ? 'Ver tu certificado' : 'Ver tu certificado del nivel'}</button>
 ${weak.length ? `<div class="sec"><h3 style="font-size:18px">Para reforzar</h3><p class="mute">Estos temas te costaron más. Los ejercicios que fallaste vuelven en el repaso.</p><div class="chips">${weak.map(w => `<span class="chip">${esc(w)}</span>`).join('')}</div></div>` : ''}
 <p class="lead2">${open ? `${esc(next.name)} ya está en tu camino.` : next ? (c.cat ? `${esc(next.name)} está en preparación. Cuando esté listo, aparece en tu camino; mientras, podés practicar lo que ya hiciste.` : 'Este curso de prueba no suma niveles nuevos. Para seguir, elegí un curso del catálogo.') : `Recorriste el camino completo, de ${esc(c.levels[0].name)} a ${esc(lv.name)}. Hito plantó la bandera.`}</p></main>
 <div class="cta"><div class="in"><button class="btn line" data-act="back">Camino</button>${open ? `<button class="btn hue" data-act="levelnext">Seguir con ${esc(next.name)}</button>` : next && c.cat ? `<button class="btn hue" data-act="practice">Práctica corta</button>` : `<button class="btn pri" data-act="new">Nuevo curso</button>`}</div></div>`;
@@ -292,10 +390,10 @@ ${weak.length ? `<div class="sec"><h3 style="font-size:18px">Para reforzar</h3><
     const pend = window.PLAT && window.PLAT.pending ? window.PLAT.pending() : 0;
     const box = S.acct
       ? `<div class="card set"><div class="setr"><div><b class="one">${esc(S.acct.email)}</b><small>${pend ? 'Hay cambios que todavía no se guardaron en tu cuenta. Se guardan solos cuando haya conexión.' : 'Tu progreso se guarda en tu cuenta y lo seguís en cualquier dispositivo.'}</small></div>${pend ? '<button class="btn sm line" data-act="syncnow">Guardar ahora</button>' : ''}</div>
+<div class="setr"><div><b>Contraseña</b><small>Para entrar desde otros dispositivos.</small></div><button class="btn sm line" data-act="pwedit">Cambiar</button></div>
 <div class="setr"><div><b>Cerrar sesión</b><small>Tu progreso queda en tu cuenta. En este ${S.native ? 'dispositivo' : 'navegador'} se borra.</small></div><button class="btn sm line" data-act="logout">Cerrar sesión</button></div>
 <div class="setr"><div><b>Borrar mi cuenta</b><small>Se borran tu cuenta y todo tu progreso, en todos tus dispositivos.</small></div><button class="btn sm line dangerline" data-act="delacct">Borrar</button></div></div>`
-      : `<div class="card acctc"><div><b>Guardá tu progreso</b><p class="mute">Creá una cuenta con tu correo: así no lo perdés si cambiás de ${where} y lo seguís en otros dispositivos. No hay contraseñas, te mandamos un código.</p></div><button class="btn pri" data-act="login">Crear cuenta o entrar</button></div>
-<p class="mute" style="font-size:14px">Sin cuenta, tu progreso vive solo en este ${S.native ? 'dispositivo: si desinstalás la app, se pierde' : 'navegador: si borrás sus datos, se pierde'}.</p>`;
+      : `<div class="card acctc"><div><b>Tu sesión terminó</b><p class="mute">Entrá de nuevo para guardar en tu cuenta lo que hiciste en este ${where}.</p></div><button class="btn pri" data-act="login">Entrar</button></div>`;
     return `<section class="sec" id="cuenta"><div class="sech"><h2>Cuenta</h2></div>${box}</section>
 <p class="mute foot">${legal(S, 'terminos', 'Términos y condiciones')} · ${legal(S, 'privacidad', 'Privacidad')} · ${legal(S, 'licencias', 'Licencias y créditos')}${S.version ? ` · Versión ${esc(S.version)}` : ''}<br>Las fotos de las portadas son de Unsplash.</p>`;
   }
@@ -315,7 +413,7 @@ ${weak.length ? `<div class="sec"><h3 style="font-size:18px">Para reforzar</h3><
     const ach = achs.map(a => `<div class="ach${a.tier ? '' : ' lock'}">${medal(a, a.tier)}<b>${esc(a.name)}</b><small>${a.tier ? esc(a.of(a.tiers[a.tier - 1])) : 'Todavía no'}</small>${pips(a.tier, a.tier ? `Paso ${a.tier} de 4` : 'Ningún paso todavía')}${a.next ? `<div class="aip"><div class="pbar brandbar" aria-hidden="true"><i style="width:${Math.round(Math.min(1, a.v / a.next) * 100)}%"></i></div><small>${a.next - Math.min(a.v, a.next) === 0 ? 'Listo' : `${num(Math.min(a.v, a.next), 0)} de ${num(a.next, 0)}`}</small></div>` : `<span class="chip ok">${ic('check', 14, 3)}Completo</span>`}</div>`).join('');
     const certs = certsOf(S.courses);
     const certList = certs.length ? `<div style="display:grid;gap:10px">${certs.map(ce => `<div class="rr h${ce.color}"><span class="tile">${ic('medal', 18)}</span><div><b class="one">${esc(ce.level)}, ${esc(ce.topic)}</b><small>${esc(fullDate(ce.at))}, ${plural(ce.n, 'lección', 'lecciones')}</small></div><button class="btn sm line" data-act="cert" data-cid="${esc(ce.cid)}" data-li="${ce.li}" aria-label="Ver el certificado de ${esc(ce.level)}, ${esc(ce.topic)}">Ver</button></div>`).join('')}</div>`
-      : `<div class="empty"><span class="tile h0">${ic('medal', 22)}</span><p class="mute">Cada nivel que completás te da un certificado con tu nombre, para guardar o compartir.</p></div>`;
+      : `<div class="empty"><span class="tile h0">${ic('medal', 22)}</span><p class="mute">Cada nivel que completás te da un certificado con tu nombre, para guardar o compartir. Al terminar todo el curso, otro más: el del curso completo.</p></div>`;
     const remindRow = S.native ? `<div class="setr"><div><b>Recordatorio diario</b><small>${p.remindOn ? `Te avisamos todos los días a las ${esc(p.remind || '19:00')}.` : 'Un aviso en el teléfono todos los días, a la hora que elijas.'}</small></div><div class="rmd"><input class="inp" type="time" data-f="remind" value="${esc(p.remind || '19:00')}" aria-label="Hora del recordatorio"><button class="btn sm line" data-act="remind">${ic('bell', 18)}${p.remindOn ? 'Cambiar la hora' : 'Activar'}</button>${p.remindOn ? '<button class="btn sm line" data-act="remindoff">Desactivar</button>' : ''}</div></div>` : S.dl ? `<div class="setr"><div><b>Recordatorio diario</b><small>Un evento en tu calendario que se repite todos los días, con aviso a la hora que elijas.</small></div><div class="rmd"><input class="inp" type="time" data-f="remind" value="${esc(p.remind || '19:00')}" aria-label="Hora del recordatorio"><button class="btn sm line" data-act="remind">${ic('bell', 18)}Agregar al calendario</button></div></div>` : '';
     return `<section class="me"><img alt="" src="${esc(avatarOf(p))}"><div><h1>${esc(nameFull(p, S.me) || 'Tu cuenta')}</h1><p class="mute">${S.own ? (S.acct ? 'Sesión iniciada como ' + esc(S.acct.email) : `Sin cuenta: tu progreso se guarda en este ${S.native ? 'dispositivo' : 'navegador'}`) : S.mode === 'cuenta' ? 'Sesión iniciada con tu cuenta de Claude' : 'Sin cuenta: tu progreso se guarda en este navegador'}</p><div class="melinks"><button class="link" data-act="nickedit">${nameFull(p, S.me) ? 'Cambiar el nombre' : 'Elegir un nombre'}</button><button class="link" data-act="avedit">Cambiar la foto</button></div></div></section>
 <section class="card"><div class="kv" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><div><b>${streakOf(p)}</b><span>${streakOf(p) === 1 ? 'día de racha' : 'días de racha'}</span></div><div><b>${p.best || streakOf(p)}</b><span>mejor racha</span></div><div><b>${done}</b><span>${done === 1 ? 'lección completada' : 'lecciones completadas'}</span></div><div><b>${p.xp || 0}</b><span>puntos</span></div></div></section>
@@ -394,6 +492,14 @@ ${E.examOn ? `<div class="exam"><div><label for="e-date">Fecha</label><input cla
       const main = n ? cardHTML(H.cards[at], '') : H.doc ? `<article class="lcard rdoc"><div class="ltext">${md(H.doc)}</div></article>` : '';
       body = `${head('Releer', H.title ? esc(H.title) : '')}${nav}${main}<div class="row"><button class="btn hue" data-act="close">Volver al ejercicio</button></div>`;
     }
+    if (H.type === 'play') {
+      const P = H.pg; const PYs = window.PY ? window.PY.state() : 'fail';
+      body = `${head('Probá Python', 'Escribí, ejecutá y mirá qué pasa. Lo que hagas acá no suma ni resta.')}
+${editor(P.code, { f: 'pcode', min: 8, label: 'Código para probar' })}
+<label class="pinl"><span>Datos para <code>input()</code>, uno por línea</span><textarea class="inp pin" data-f="pin" rows="2" spellcheck="false" autocapitalize="off" placeholder="Por ejemplo: Ana">${esc(P.stdin || '')}</textarea></label>
+<div class="edr"><button class="btn hue" data-act="prun" ${P.running ? 'disabled' : ''}>${ic('play', 18)}${P.running ? 'Ejecutando…' : 'Ejecutar'}</button>${P.code ? '<button class="link" data-act="pclear">Borrar todo</button>' : ''}</div>
+${P.running && PYs === 'loading' ? '<p class="mute edwait">Preparando Python: la primera vez tarda unos segundos.</p>' : ''}${console_(P.out)}`;
+    }
     if (H.type === 'nick') {
       const cur = nickOf(S.profile); const acct = S.mode === 'cuenta' && S.me && S.me.name;
       body = `${head('Tu nombre en Sendero', 'Opcional. Es el que ves en el saludo y en tu perfil.')}<form data-act="nick" class="askf"><input class="inp" id="nickq" maxlength="24" value="${esc(cur)}" placeholder="Tu nombre o apodo" aria-label="Tu nombre en Sendero" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" data-autofocus><button class="btn pri" type="submit">Guardar</button></form>
@@ -407,7 +513,8 @@ ${cur ? `<button class="link" data-act="nickclear" style="justify-self:start">${
     if (H.type === 'cert') {
       const ce = certsOf(S.courses).find(x => x.cid === H.cid && x.li === H.li); if (!ce) return '';
       const who = nameFull(S.profile, S.me);
-      const alt = `Certificado de nivel de Sendero, otorgado a ${who} por completar el nivel ${ce.level} de ${ce.topic}: ${plural(ce.n, 'lección', 'lecciones')}, ${pctOf(ce.acc)}% de aciertos, ${fullDate(ce.at)}.`;
+      const alt = ce.course ? `Certificado de curso de Sendero, otorgado a ${who} por completar el curso ${ce.topic}, niveles ${ce.from} a ${ce.to}: ${plural(ce.n, 'lección', 'lecciones')}, ${pctOf(ce.acc)}% de aciertos, ${fullDate(ce.at)}.`
+        : `Certificado de nivel de Sendero, otorgado a ${who} por completar el nivel ${ce.level} de ${ce.topic}: ${plural(ce.n, 'lección', 'lecciones')}, ${pctOf(ce.acc)}% de aciertos, ${fullDate(ce.at)}.`;
       const pic = !who ? `<div class="card soft"><b>¿Qué nombre va en el certificado?</b><p class="mute">Elegí el nombre o apodo que querés que figure. Lo podés cambiar cuando quieras.</p><div class="row"><button class="btn pri" data-act="nickedit" data-from="cert">Elegir un nombre</button></div></div>`
         : H.src ? `<img class="certimg" src="${esc(H.src)}" alt="${esc(alt)}">`
         : H.err ? `<div class="card soft"><p>No se pudo armar la imagen del certificado. Cerrá y probá de nuevo.</p></div>`
@@ -420,24 +527,22 @@ ${who ? `<div class="row">${S.dl ? `<button class="btn pri" data-act="certdl"${H
       const rv = S.ls && S.ls.review;
       body = `${head(rv ? '¿Salir del repaso?' : '¿Salir de la lección?')}<p>${rv ? 'Lo que respondiste en este repaso no se guarda.' : 'Si salís ahora, lo que hiciste en esta lección no se guarda.'}</p><div class="row"><button class="btn hue" data-act="close">${rv ? 'Seguir repasando' : 'Seguir con la lección'}</button><button class="btn line" data-act="lquityes">Salir</button></div>`;
     }
-    if (H.type === 'login') {
-      const err = H.err ? `<p class="ferr" role="alert">${esc(H.err)}</p>` : '';
-      const note = H.note ? `<p class="fnote" role="status">${esc(H.note)}</p>` : '';
+    if (H.type === 'keep') {
       const off = H.busy ? ' disabled' : '';
-      body = H.step === 'code'
-        ? `${head('Revisá tu correo', `Te mandamos un código de 6 números a <b>${esc(H.email)}</b>. Vence en 10 minutos.`)}
-<form data-act="lcode" class="askf"><input class="inp code" id="lcodeq" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" aria-label="Código de 6 números" data-autofocus${off}><button class="btn pri" type="submit"${off}>${H.busy ? 'Entrando…' : 'Entrar'}</button></form>${err}${note}
-<div class="row"><button class="link" data-act="lresend"${off}>Mandarme otro código</button><button class="link" data-act="lchange"${off}>Usar otro correo</button></div>
-<p class="mute" style="font-size:14px">Si no lo ves, buscá en la carpeta de correo no deseado.</p>`
-        : `${head('Guardá tu progreso', 'Entrá o creá tu cuenta con tu correo. No hay contraseñas: te mandamos un código.')}
-<form data-act="lemail" class="lform" novalidate><input class="inp" id="lmailq" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" value="${esc(H.email || '')}" placeholder="tu@correo.com" aria-label="Tu correo" data-autofocus${off}>
-<label class="chk"><input type="checkbox" id="llegal" data-f="legal"${H.legal ? ' checked' : ''}${off}><span>Acepto los ${legal(S, 'terminos', 'Términos y condiciones')} y la ${legal(S, 'privacidad', 'Política de privacidad')}, y doy mi consentimiento para que mis datos se guarden en servidores de los Estados Unidos.</span></label>
-<button class="btn pri" type="submit"${off}>${H.busy ? 'Enviando…' : 'Mandarme el código'}</button></form>${err}
-<p class="mute" style="font-size:14px">Usamos tu correo solo para que entres a tu cuenta. Cuando quieras, podés pedirnos ver, corregir o borrar tus datos, o borrar tu cuenta desde Perfil.</p>`;
+      const side = (x, act, t, b) => `<button class="kp" data-act="${act}"${off}><b>${t}</b><span class="mute">${plural(x.done, 'lección', 'lecciones')} · ${plural(x.xp, 'punto', 'puntos')} · ${plural(x.days, 'día', 'días')} de estudio</span>${x.topics.length ? `<small>${esc(x.topics.slice(0, 3).join(', '))}${x.topics.length > 3 ? ` y ${x.topics.length - 3} más` : ''}</small>` : ''}<span class="kpb">${b}</span></button>`;
+      body = `${head('¿Con qué progreso te quedás?', `Tu cuenta ${esc(H.email)} ya tiene progreso, y este ${S.native ? 'dispositivo' : 'navegador'} tiene otro. Elegí uno: el otro se borra.`)}
+<div class="kps">${side(H.theirs, 'keeptheirs', 'El de tu cuenta', 'Usar el de mi cuenta')}${side(H.mine, 'keepmine', `El de este ${S.native ? 'dispositivo' : 'navegador'}`, `Usar el de este ${S.native ? 'dispositivo' : 'navegador'}`)}</div>${H.err ? `<p class="ferr" role="alert">${esc(H.err)}</p>` : ''}
+<p class="mute" style="font-size:14px">Si no elegís ahora, no entrás y acá no cambia nada.</p>`;
+    }
+    if (H.type === 'pw') {
+      const off = H.busy ? ' disabled' : '';
+      const fld = (id, label, auto) => `<label class="fld"><span>${label}</span><input class="inp" id="${id}" type="password" autocomplete="${auto}" autocapitalize="off" spellcheck="false" maxlength="128"${off}></label>`;
+      body = `${head('Cambiar la contraseña', 'Se cierran las sesiones abiertas en tus otros dispositivos.')}<form data-act="pwform" class="lform" novalidate>${fld('pwcur', 'Contraseña actual', 'current-password')}${fld('pwnew', 'Contraseña nueva', 'new-password')}<p class="mute fh">Al menos 8 caracteres.</p>
+<button class="btn pri" type="submit"${off}>${H.busy ? 'Guardando…' : 'Guardar'}</button></form>${H.err ? `<p class="ferr" role="alert">${esc(H.err)}</p>` : ''}`;
     }
     if (H.type === 'logout') {
       const off = H.busy ? ' disabled' : '';
-      body = `${head('¿Cerrar sesión?')}<p>Tu progreso queda guardado en tu cuenta. En este ${S.native ? 'dispositivo' : 'navegador'} se borra, y para seguir tenés que volver a entrar con tu correo.</p>${H.pending ? '<p class="ferr" role="alert">Hay progreso que todavía no se guardó en tu cuenta porque no hay conexión. Si cerrás sesión ahora, se pierde.</p>' : ''}
+      body = `${head('¿Cerrar sesión?')}<p>Tu progreso queda guardado en tu cuenta. En este ${S.native ? 'dispositivo' : 'navegador'} se borra, y para seguir tenés que volver a entrar con tu correo y tu contraseña.</p>${H.pending ? '<p class="ferr" role="alert">Hay progreso que todavía no se guardó en tu cuenta porque no hay conexión. Si cerrás sesión ahora, se pierde.</p>' : ''}
 <div class="row">${H.pending ? '<button class="btn pri" style="background:var(--bad)" data-act="logoutforce">Cerrar sesión igual</button>' : `<button class="btn pri" data-act="logoutyes"${off}>${H.busy ? 'Cerrando…' : 'Cerrar sesión'}</button>`}<button class="btn line" data-act="close"${off}>Cancelar</button></div>`;
     }
     if (H.type === 'delacct') {
@@ -449,5 +554,5 @@ ${who ? `<div class="row">${S.dl ? `<button class="btn pri" data-act="certdl"${H
     return `<div class="scrim" data-act="scrim"><div class="sheet ${hue != null ? 'h' + hue : ''}" role="dialog" aria-modal="true">${body}</div></div>`;
   }
 
-  return { lesson, done, read, lessonPct, ready, levelup, review, profile, sheet, stone, trail: senderoView };
+  return { lesson, done, read, lessonPct, ready, levelup, review, profile, sheet, stone, trail: senderoView, cardCode };
 })();

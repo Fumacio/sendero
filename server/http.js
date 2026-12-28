@@ -9,10 +9,11 @@ class HttpError extends Error {
 }
 
 /* La política de contenido del sitio: solo archivos propios. Los estilos en línea hacen falta
-   porque las pantallas se arman con atributos style; no hay scripts en línea. */
+   porque las pantallas se arman con atributos style; no hay scripts en línea. 'wasm-unsafe-eval' deja compilar
+   WebAssembly, que es como corre Python en los ejercicios de código (siempre desde archivos propios). */
 const CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",

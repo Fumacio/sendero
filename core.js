@@ -167,7 +167,11 @@ window.SD = (() => {
     return c;
   }
   const nicheIcon = c => (NICHES.find(n => n.id === c.niche) || { icon: 'spark' }).icon;
-  const exKey = ex => ex.type + '|' + (ex.q || '') + '|' + (ex.text || ex.code || '');
+  /* what tells two exercises apart: the question and what goes with it (a text, code, a phrase to hear, a dialog,
+     the things to sort or to order, the pairs to join, or else the solution of a program) */
+  const exKey = ex => ex.type + '|' + (ex.q || '') + '|' + (ex.text || ex.code || ex.say || (Array.isArray(ex.chat) ? ex.chat.map(l => l[1]).join('/') : '')
+    || (Array.isArray(ex.items) ? ex.items.map(x => (Array.isArray(x) ? x[0] : x)).join('/') : '')
+    || (Array.isArray(ex.pairs) ? ex.pairs.map(p => (Array.isArray(p) ? p[0] : '')).join('/') : '') || ex.solution || '');
   /* ---------- the review bank, spaced ----------
      Exercises missed at the first try go to the bank, due today. Each time you get one right on its day it comes back later:
      the next day, in 3 days, in a week and in two weeks; right on that last day, it leaves the bank. A miss sends it back to today. */
@@ -182,8 +186,15 @@ window.SD = (() => {
       c.review.push({ k: uid(), ex, sid: s.id, title: s.title, box: 0, due: t }); n++;
     });
     if (c.review.length > 120) c.review = c.review.slice(-120);
+    /* the bank travels inside the course, and the server keeps up to 400 KB per value: code exercises are big, so past 200 KB the oldest leave first */
+    let size = 0, from = c.review.length;
+    while (from > 0) { const add = utf8Len(JSON.stringify(c.review[from - 1])); if (size + add > REVIEW_BYTES) break; size += add; from--; }
+    if (from > 0) c.review = c.review.slice(from);
     return n;
   }
+  const REVIEW_BYTES = 200 * 1024;
+  /* the bytes a text takes in UTF-8, as the server counts them */
+  const utf8Len = s => { let n = 0; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); n += c < 0x80 ? 1 : c < 0x800 ? 2 : c >= 0xd800 && c < 0xdc00 ? (i++, 4) : 3; } return n; };
   /* one first try in a review or a practice: returns true when the exercise leaves the bank. Answering one before its day moves nothing */
   function reviewGrade(c, r, ok) {
     const t = today();
@@ -211,6 +222,13 @@ window.SD = (() => {
     if (n < 7) return 'el ' + pdate(d).toLocaleDateString('es-AR', { weekday: 'long' });
     return 'en ' + n + ' días';
   }
+
+  /* ---------- points ----------
+     a lesson: 10 for finishing it, 5 for each exercise right at the first try, 10 more with no errors and 10 more the first time you pass it.
+     a review or a practice: 5 for each exercise right at the first try */
+  const PTS = { lesson: 10, ok: 5, perfect: 10, first: 10 };
+  const lessonPts = (right, n, firstTime) => PTS.lesson + right * PTS.ok + (n > 0 && right >= n ? PTS.perfect : 0) + (firstTime ? PTS.first : 0);
+  const reviewPts = right => right * PTS.ok;
 
   /* ---------- days, stones, cuñas, streak, goal ----------
      A day gets its stone in the week's pile when you meet your goal. A cuña holds the pile up for a day
@@ -442,14 +460,23 @@ window.SD = (() => {
 
   /* ---------- certificates: one for each level completed ---------- */
   const levelDate = (c, li) => { const lv = c.levels[li]; return lv.doneAt || sessionsOf(lv).map(s => c.progress[s.id] && c.progress[s.id].at).filter(Boolean).sort().pop() || today(); };
+  /* one certificate per level done, and one for the whole course of the catalog (li -1) once its last level is done */
   function certsOf(courses) {
     const out = [];
-    courses.forEach(c => c.levels.forEach((lv, li) => {
-      if (!levelDone(c, li)) return;
-      const ss = sessionsOf(lv); const ps = ss.map(s => c.progress[s.id]).filter(Boolean);
-      out.push({ cid: c.id, li, topic: c.topic, level: lv.name, color: c.color, n: ss.length, acc: ps.length ? ps.reduce((a, x) => a + accOf(x), 0) / ps.length : 0, at: levelDate(c, li), last: li === c.levels.length - 1 });
-    }));
-    return out.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : b.li - a.li));
+    courses.forEach(c => {
+      const all = [];
+      c.levels.forEach((lv, li) => {
+        if (!levelDone(c, li)) return;
+        const ss = sessionsOf(lv); const ps = ss.map(s => c.progress[s.id]).filter(Boolean); all.push(...ps);
+        out.push({ cid: c.id, li, topic: c.topic, level: lv.name, color: c.color, n: ss.length, acc: ps.length ? ps.reduce((a, x) => a + accOf(x), 0) / ps.length : 0, at: levelDate(c, li), last: li === c.levels.length - 1 });
+      });
+      if (c.cat && courseDone(c) && c.levels.every((lv, li) => levelDone(c, li))) {
+        const n = c.levels.reduce((a, lv) => a + sessionsOf(lv).length, 0); const last = c.levels.length - 1;
+        out.push({ cid: c.id, li: -1, course: true, topic: c.topic, level: 'Curso completo', from: c.levels[0].name, to: c.levels[last].name, color: c.color, n, acc: all.length ? all.reduce((a, x) => a + accOf(x), 0) / all.length : 0, at: levelDate(c, last), last: true });
+      }
+    });
+    /* newest first; on the same day the course one goes first, then the higher levels */
+    return out.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : (b.course ? 1 : 0) - (a.course ? 1 : 0) || b.li - a.li));
   }
   const fullDate = d => pdate(d).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
   const longDate = () => new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -570,9 +597,10 @@ window.SD = (() => {
         const units = okFile(l.file) ? outline(l.units) : null;
         return { name: l.name, goal: clip(l.goal, 200), file: units ? l.file : null, units };
       });
-      /* the language a course teaches, when it is not Spanish: its phrases in italics are in it */
+      /* the language a course teaches, when it is not Spanish: its phrases in italics are in it.
+         py: a course of Python, with an editor to try code */
       const lang = /^[a-z]{2}$/.test(String((k && k.lang) || '')) ? k.lang : null;
-      return { id: clip(k && k.id, 40), area: clip(k && k.area, 40), title: clip(k && k.title, 80), desc: clip(k && k.desc, 300), photo: clip(k && k.photo, 40), levels, soon: !!(k && k.soon), ...(lang ? { lang } : {}) };
+      return { id: clip(k && k.id, 40), area: clip(k && k.area, 40), title: clip(k && k.title, 80), desc: clip(k && k.desc, 300), photo: clip(k && k.photo, 40), levels, soon: !!(k && k.soon), ...(lang ? { lang } : {}), ...(k && k.py ? { py: true } : {}) };
     }).filter(k => okId(k.id) && k.title && k.levels.length && areas.some(a => a.id === k.area));
     /* a course with no level ready yet is shown as coming soon */
     courses.forEach(k => { if (!k.levels.some(l => l.units)) k.soon = true; });
@@ -605,6 +633,12 @@ window.SD = (() => {
       if (l.goal) lv.goal = l.goal;
       if (l.units) lv.units = copy(l.units);
     });
+    /* levels the catalog added after the course was started join it, in order, from the level it started at on */
+    const from = LEVELS.indexOf(c.levels.length ? c.levels[0].name : c.start);
+    k.levels.forEach(l => {
+      if (LEVELS.indexOf(l.name) > from && !c.levels.some(lv => lv.name === l.name)) c.levels.push({ name: l.name, goal: l.goal, units: l.units ? copy(l.units) : null });
+    });
+    c.levels.sort((a, b) => LEVELS.indexOf(a.name) - LEVELS.indexOf(b.name));
     return JSON.stringify([c.topic, c.levels, c.photo]) !== before;
   }
   /* a lesson in one of its two sets of exercises: the same cards, with the exercises of "alt" in place of the first ones.
@@ -658,6 +692,62 @@ window.SD = (() => {
       const mono = r.code === true || (code && items.some(x => /^\s|[(){};=]/.test(x)));
       return { type, q, items, ...(mono ? { mono: true } : {}), ...base };
     }
+    const choices = () => {
+      const options = (Array.isArray(r.options) ? r.options : []).map(o => str(o, 200)).filter(Boolean).slice(0, 4);
+      const a = +r.answer;
+      return options.length < 2 || new Set(options).size !== options.length || !Number.isInteger(a) || a < 0 || a >= options.length ? null : { options, answer: a };
+    };
+    /* write code that runs: it is right when it shows what is expected and passes the checks of the exercise */
+    if (type === 'code') {
+      const solution = typeof r.solution === 'string' ? r.solution.replace(/\r/g, '').replace(/^\n+|\s+$/g, '').slice(0, 1400) : '';
+      const expect = typeof r.expect === 'string' ? r.expect.replace(/\r/g, '').slice(0, 4000) : null;
+      const tests = typeof r.tests === 'string' ? r.tests.replace(/\r/g, '').trim().slice(0, 4000) : '';
+      if (!solution || (expect == null && !tests)) return null;
+      const stdin = (Array.isArray(r.stdin) ? r.stdin : []).map(x => String(x == null ? '' : x).slice(0, 200)).slice(0, 20);
+      const must = (Array.isArray(r.must) ? r.must : []).filter(m => m && typeof m.re === 'string' && m.re.length <= 120 && reOk(m.re))
+        .map(m => ({ re: m.re, msg: str(m.msg, 160) || 'Seguí lo que pide la consigna.' })).slice(0, 4);
+      /* files the program finds when it starts: a few short texts with plain names */
+      const files = {}; let nf = 0;
+      if (r.files && typeof r.files === 'object' && !Array.isArray(r.files)) for (const [k, v] of Object.entries(r.files)) {
+        if (nf < 3 && /^[\w-]{1,30}\.(txt|csv)$/.test(k) && typeof v === 'string' && v.length <= 3000) { files[k] = v.replace(/\r/g, ''); nf++; }
+      }
+      return { type, q, code: snippet, solution, ...(expect != null ? { expect } : {}), ...(tests ? { tests } : {}), ...(stdin.length ? { stdin } : {}), ...(nf ? { files } : {}), ...(must.length ? { must } : {}), ...base };
+    }
+    /* hear a phrase and pick what it says or means */
+    if (type === 'listen') {
+      const say = str(r.say, 200); const c = choices(); if (!say || !c) return null;
+      return { type, q, say, ...c, ...base };
+    }
+    /* a short dialog with one line missing */
+    if (type === 'dialog') {
+      const chat = (Array.isArray(r.chat) ? r.chat : []).map(l => (Array.isArray(l) ? [str(l[0], 30), str(l[1], 200)] : null)).filter(l => l && l[1]).slice(0, 8);
+      const c = choices();
+      if (chat.length < 2 || chat.filter(l => BLANK.test(l[1])).length !== 1 || !c) return null;
+      return { type, q, chat, ...c, ...base };
+    }
+    /* write the answer: a phrase, a word or what a program shows */
+    if (type === 'type') {
+      const accept = [...new Set((Array.isArray(r.accept) ? r.accept : []).map(a => str(a, 200)).filter(Boolean))].slice(0, 12);
+      if (!accept.length) return null;
+      const say = str(r.say, 200), text = str(r.text, 300);
+      return { type, q, ...(snippet ? { code: snippet } : {}), ...(say ? { say } : {}), ...(text ? { text } : {}), accept, ...(r.exact ? { exact: true } : {}), ...base };
+    }
+    /* do the sum and write the number */
+    if (type === 'number') {
+      const answer = Number(r.answer); if (!Number.isFinite(answer)) return null;
+      const tol = Number.isFinite(+r.tol) && +r.tol >= 0 && r.tol !== null && r.tol !== '' ? +r.tol : Math.max(0.005, Math.abs(answer) * 0.001);
+      const unit = str(r.unit, 12); const text = str(r.text, 300);
+      return { type, q, ...(snippet ? { code: snippet } : {}), ...(text ? { text } : {}), answer, tol, ...(unit ? { unit } : {}), ...base };
+    }
+    /* put each thing in its group */
+    if (type === 'classify') {
+      const cats = (Array.isArray(r.cats) ? r.cats : []).map(c => str(c, 30)).filter(Boolean).slice(0, 3);
+      if (cats.length < 2 || new Set(cats).size !== cats.length) return null;
+      const items = (Array.isArray(r.items) ? r.items : []).map(x => (Array.isArray(x) ? [str(x[0], 80), +x[1]] : null))
+        .filter(x => x && x[0] && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < cats.length).slice(0, 6);
+      if (items.length < 3 || new Set(items.map(x => x[0])).size !== items.length) return null;
+      return { type, q, cats, items, ...base };
+    }
     if (type === 'match') {
       const L = new Set(), R = new Set();
       const pairs = (Array.isArray(r.pairs) ? r.pairs : [])
@@ -668,6 +758,40 @@ window.SD = (() => {
     }
     return null;
   }
+  const reOk = s => { try { new RegExp(s); return true; } catch { return false; } };
+  /* ---------- checking what was written ----------
+     a phrase: without caring about capitals, accents, punctuation or contractions (I'm and I am are the same).
+     exact: what a program shows, as it is, only without spaces at the ends */
+  const CONTR = { "i'm": 'i am', "you're": 'you are', "we're": 'we are', "they're": 'they are', "it's": 'it is', "he's": 'he is', "she's": 'she is', "that's": 'that is',
+    "what's": 'what is', "where's": 'where is', "there's": 'there is', "here's": 'here is', "how's": 'how is', "who's": 'who is', "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not',
+    "weren't": 'were not', "don't": 'do not', "doesn't": 'does not', "didn't": 'did not', "can't": 'cannot', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not',
+    "shouldn't": 'should not', "haven't": 'have not', "hasn't": 'has not', "i'd": 'i would', "you'd": 'you would', "i'll": 'i will', "you'll": 'you will', "we'll": 'we will',
+    "it'll": 'it will', "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have', "let's": 'let us', 'can not': 'cannot' };
+  const NOAP = { im: 'i am', youre: 'you are', theyre: 'they are', whats: 'what is', wheres: 'where is', thats: 'that is', theres: 'there is', isnt: 'is not', arent: 'are not',
+    wasnt: 'was not', dont: 'do not', doesnt: 'does not', didnt: 'did not', cant: 'cannot', couldnt: 'could not', wouldnt: 'would not', shouldnt: 'should not', havent: 'have not',
+    hasnt: 'has not', ive: 'i have', youve: 'you have' };
+  function said(s) {
+    let t = fold(String(s == null ? '' : s)).toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”"«»]/g, ' ').replace(/[.,!?¿¡;:()]/g, ' ').replace(/\s+/g, ' ').trim();
+    t = t.replace(/[a-z]+'[a-z]+|can not/g, w => CONTR[w] || w);
+    /* on a phone the apostrophe is often left out: im, dont, whats */
+    t = t.replace(/\b[a-z]+\b/g, w => NOAP[w] || w);
+    return t.replace(/\s+/g, ' ').trim();
+  }
+  const typedOk = (st, v) => {
+    const got = String(v == null ? '' : v).trim(); if (!got) return false;
+    return st.exact ? st.accept.some(a => a.trim() === got) : st.accept.some(a => said(a) === said(got));
+  };
+  /* a number as people write it here (12.500,50), or with a point for decimals (12500.5): any reading that fits counts */
+  function numReads(v) {
+    const s = String(v == null ? '' : v).replace(/\s/g, '').replace(/^(us\$|u\$s|\$)/i, '').replace(/%$/, '').replace(/^\+/, '');
+    if (!/^-?[\d.,]+$/.test(s) || !/\d/.test(s)) return [];
+    const out = new Set();
+    const es = s.replace(/\./g, '').replace(',', '.'), en = s.replace(/,/g, '');
+    for (const x of [es, en]) if (/^-?\d+(\.\d+)?$/.test(x)) out.add(Number(x));
+    if (/^-?\d+(\.\d+)?$/.test(s)) out.add(Number(s));
+    return [...out].filter(Number.isFinite);
+  }
+  const numOk = (st, v) => numReads(v).some(n => Math.abs(n - st.answer) <= st.tol + 1e-9);
   const lessonOk = steps => Array.isArray(steps) && steps.some(s => s && s.type === 'learn') && steps.filter(s => s && s.type !== 'learn').length >= 3;
   const TF = b => (b ? 'Verdadero' : 'Falso');
   /* ---------- code: a light highlighter for the editor blocks (keywords, strings, numbers, comments, calls) ---------- */
@@ -688,5 +812,5 @@ window.SD = (() => {
     return out + esc(s.slice(last));
   }
 
-  return { PHOTOS, photoOf, photoById, autoPhoto, photoChoices, HUES, hueFor, norm, nicheIcon, exKey, reviewAdd, reviewCount, reviewGrade, reviewDue, reviewTotal, reviewNext, whenIs, BOX_DAYS, QUESTS, questsOf, questTrack, questMonth, Q_PTS, Q_BONUS, ACH, achOf, newAch, MILESTONES, certsOf, levelDate, fullDate, streakOf, addDay, weekOf, todayCount, longDate, stonesOf, courseDone, upgrade, covered, pileOf, todayDone, hoursLeft, wobbly, useCuna, autoCunas, plantWeeks, monday, shift, CUNA_MAX, WARDROBE, NICK_MAX, nickClean, nickOf, nameFull, nameFirst, avatarOf, AVATARS, avatarPics, avatarOk, progressOf, owned, newItems, wearItem, esc, fold, today, pdate, daysUntil, num, uid, plural, LEVELS, NICHES, LENGTHS, lenOf, GRADE_WORDS, need, accOf, sessionsOf, walk, markGone, levelDone, stats, curLevel, md, inline, hl, dbStore, localStore, cleanCatalog, fromCatalog, syncCourse, lessonSet, levelSize, cleanStep, lessonOk, TF };
+  return { PHOTOS, photoOf, photoById, autoPhoto, photoChoices, HUES, hueFor, norm, nicheIcon, exKey, reviewAdd, reviewCount, reviewGrade, reviewDue, reviewTotal, reviewNext, whenIs, BOX_DAYS, QUESTS, questsOf, questTrack, questMonth, Q_PTS, Q_BONUS, ACH, achOf, newAch, MILESTONES, certsOf, levelDate, fullDate, streakOf, addDay, weekOf, todayCount, longDate, stonesOf, courseDone, upgrade, covered, pileOf, todayDone, hoursLeft, wobbly, useCuna, autoCunas, plantWeeks, monday, shift, CUNA_MAX, WARDROBE, NICK_MAX, nickClean, nickOf, nameFull, nameFirst, avatarOf, AVATARS, avatarPics, avatarOk, progressOf, owned, newItems, wearItem, esc, fold, today, pdate, daysUntil, num, uid, plural, LEVELS, NICHES, LENGTHS, lenOf, GRADE_WORDS, need, accOf, sessionsOf, walk, markGone, levelDone, stats, curLevel, md, inline, hl, dbStore, localStore, cleanCatalog, fromCatalog, syncCourse, lessonSet, levelSize, cleanStep, lessonOk, TF, typedOk, numOk, numReads, said, PTS, lessonPts, reviewPts, REVIEW_BYTES, utf8Len };
 })();

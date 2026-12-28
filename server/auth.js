@@ -1,5 +1,6 @@
 'use strict';
-/* Entrar con un código por correo: no hay contraseñas. La cuenta se crea la primera vez que alguien entra. */
+/* Cuentas con correo y contraseña. La contraseña se guarda con scrypt y una sal propia, nunca en texto.
+   El código por correo sigue para recuperar la contraseña (y para las cuentas viejas, que entraban solo con código). */
 const crypto = require('node:crypto');
 const { HttpError } = require('./http');
 const { codeMail } = require('./mail');
@@ -11,6 +12,9 @@ const SENDS_PER_HOUR = 5;
 const START_PER_15MIN = 20;
 const START_PER_DAY = 120;
 const MAX_ATTEMPTS = 5;
+const LOGIN_PER_15MIN_IP = 40;
+const LOGIN_PER_15MIN_MAIL = 10;
+const SIGNUP_PER_HOUR_IP = 30;
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 function normEmail(v) {
@@ -22,6 +26,34 @@ const hmac = (secret, s) => crypto.createHmac('sha256', secret).update(s).digest
 const sha = s => crypto.createHash('sha256').update(s).digest();
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
+/* ---------- contraseñas ----------
+   Al menos 8 caracteres y que no sea de las más usadas; sin otras reglas, como recomiendan las guías actuales. */
+const COMMON = new Set(['12345678', '123456789', '1234567890', '87654321', '11111111', '00000000', '12341234', 'password', 'password1', 'passw0rd',
+  'contraseña', 'contrasena', 'qwerty123', 'qwertyui', 'asdfghjk', 'abcd1234', 'abc12345', 'iloveyou', 'argentina', 'sendero1', 'sendero123', 'teamo123']);
+function checkPw(v, email) {
+  const p = typeof v === 'string' ? v : '';
+  if (p.length < 8) throw new HttpError(400, 'password', 'La contraseña tiene que tener al menos 8 caracteres.');
+  if (p.length > 128) throw new HttpError(400, 'password', 'La contraseña puede tener hasta 128 caracteres.');
+  const low = p.toLowerCase();
+  if (COMMON.has(low) || /^(.)\1+$/.test(p) || low === email || low === email.split('@')[0]) throw new HttpError(400, 'weak', 'Esa contraseña es muy fácil de adivinar. Probá con otra.');
+  return p;
+}
+const SCRYPT = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
+const scrypt = (pw, salt) => new Promise((res, rej) => crypto.scrypt(pw.normalize('NFKC'), salt, 32, SCRYPT, (e, k) => (e ? rej(e) : res(k))));
+async function hashPw(pw) {
+  const salt = crypto.randomBytes(16);
+  return `s1$${salt.toString('base64url')}$${(await scrypt(pw, salt)).toString('base64url')}`;
+}
+/* sin contraseña guardada se hace la misma cuenta igual: así la respuesta tarda lo mismo exista o no la cuenta */
+const NO_SALT = crypto.randomBytes(16);
+async function samePw(pw, stored) {
+  const m = /^s1\$([\w-]+)\$([\w-]+)$/.exec(stored || '');
+  const k = await scrypt(String(pw || ''), m ? Buffer.from(m[1], 'base64url') : NO_SALT);
+  if (!m) return false;
+  const want = Buffer.from(m[2], 'base64url');
+  return k.length === want.length && crypto.timingSafeEqual(k, want);
+}
+
 function auth(ctx) {
   const { pool, cfg, mail, limits } = ctx;
 
@@ -29,7 +61,7 @@ function auth(ctx) {
     const email = normEmail(body.email);
     /* la cuenta de revisión de las tiendas: el código es fijo y no se manda ningún correo */
     const review = !!cfg.review && email === cfg.review.email;
-    if (!review && !mail.ready) throw new HttpError(503, 'mail_off', 'Todavía no se pueden crear cuentas. Mientras tanto, tu progreso se guarda en este dispositivo.');
+    if (!review && !mail.ready) throw new HttpError(503, 'mail_off', 'Todavía no podemos mandar correos desde Sendero.');
     /* por dirección IP: holgado, porque las compañías de celular comparten una misma IP entre muchas personas;
        a cada casilla la protege el límite por correo */
     for (const [key, max, ms] of [[`start15:${ip}`, START_PER_15MIN, 15 * 60000], [`startday:${ip}`, START_PER_DAY, 86400000]]) {
@@ -76,15 +108,99 @@ function auth(ctx) {
     return { ok: true, wait: COOLDOWN_S, minutes: CODE_MINUTES };
   }
 
+  const deviceOf = body => (/^(android|ios|web)$/.test(body.device) ? body.device : 'web');
+  const legalOf = body => (Number.isInteger(body.legal) && body.legal > 0 && body.legal <= 1000 ? body.legal : 0);
+  async function newSession(c, userId, device) {
+    const token = crypto.randomBytes(32).toString('base64url');
+    await c.query(
+      `insert into sessions (token_hash, user_id, expires_at, device) values ($1, $2, now() + make_interval(days => $3), $4)`,
+      [sha(token), userId, cfg.sessionDays, device]);
+    return token;
+  }
+  const userOut = u => ({ email: u.email, createdAt: u.created_at, legal: u.legal_version || 0 });
+
+  /* crear una cuenta: correo, contraseña y la aceptación de los términos vigentes */
+  async function signup(body, ip) {
+    const email = normEmail(body.email);
+    const pw = checkPw(body.password, email);
+    const legal = legalOf(body);
+    if (legal < cfg.legalVersion) throw new HttpError(400, 'legal', 'Para crear tu cuenta, aceptá los términos y condiciones y la política de privacidad.');
+    const t = limits.take(`signup:${ip}`, SIGNUP_PER_HOUR_IP, 3600000);
+    if (!t.ok) throw new HttpError(429, 'busy', 'Se crearon muchas cuentas desde esta conexión. Probá de nuevo en un rato.', { retryAfter: t.retryAfter });
+    if (cfg.review && email === cfg.review.email) throw new HttpError(409, 'exists', 'Ya hay una cuenta con ese correo. Entrá con tu contraseña.');
+    const hash = await hashPw(pw);
+    return tx(pool, async c => {
+      const u = await c.query(
+        `insert into users (email, last_login, legal_version, legal_at, pw) values ($1, now(), $2, now(), $3)
+         on conflict (email) do nothing returning id, email, created_at, legal_version`, [email, legal, hash]);
+      if (!u.rowCount) throw new HttpError(409, 'exists', 'Ya hay una cuenta con ese correo. Entrá con tu contraseña.');
+      await c.query('delete from login_codes where email = $1', [email]);
+      const token = await newSession(c, u.rows[0].id, deviceOf(body));
+      return { token, created: true, user: userOut(u.rows[0]) };
+    });
+  }
+
+  /* entrar con la contraseña. El mismo mensaje si el correo no existe o la contraseña no coincide */
+  async function login(body, ip) {
+    const email = normEmail(body.email);
+    const pw = typeof body.password === 'string' ? body.password : '';
+    if (!pw) throw new HttpError(400, 'password', 'Escribí tu contraseña.');
+    for (const [key, max] of [[`login:${ip}`, LOGIN_PER_15MIN_IP], [`loginmail:${email}`, LOGIN_PER_15MIN_MAIL]]) {
+      const t = limits.take(key, max, 15 * 60000);
+      if (!t.ok) throw new HttpError(429, 'busy', 'Probaste muchas veces. Esperá 15 minutos o recuperá tu contraseña.', { retryAfter: t.retryAfter });
+    }
+    const wrong = () => new HttpError(400, 'wrong', 'El correo o la contraseña no son correctos.');
+    if (pw.length > 128) throw wrong();
+    /* la cuenta de revisión de las tiendas: entra con la contraseña de la configuración */
+    if (cfg.review && email === cfg.review.email) {
+      const a = Buffer.from(sha(pw)), b = Buffer.from(sha(cfg.review.code));
+      if (!crypto.timingSafeEqual(a, b)) throw wrong();
+      return tx(pool, async c => {
+        const u = await c.query(
+          `insert into users (email, last_login, legal_version, legal_at) values ($1, now(), $2, now())
+           on conflict (email) do update set last_login = now() returning id, email, created_at, legal_version`, [email, cfg.legalVersion]);
+        return { token: await newSession(c, u.rows[0].id, deviceOf(body)), created: false, user: userOut(u.rows[0]) };
+      });
+    }
+    const q = await pool.query('select id, email, created_at, legal_version, pw from users where email = $1', [email]);
+    const row = q.rows[0];
+    const ok = await samePw(pw, row && row.pw);
+    if (!row || !ok) throw wrong();
+    return tx(pool, async c => {
+      await c.query('update users set last_login = now() where id = $1', [row.id]);
+      return { token: await newSession(c, row.id, deviceOf(body)), created: false, user: userOut(row) };
+    });
+  }
+
+  /* cambiar la contraseña desde la app: hace falta la actual (salvo una cuenta vieja que todavía no tiene).
+     Las demás sesiones se cierran */
+  async function changePassword(user, body) {
+    const t = limits.take(`pwchange:${user.id}`, 10, 15 * 60000);
+    if (!t.ok) throw new HttpError(429, 'busy', 'Probaste muchas veces. Esperá un rato.', { retryAfter: t.retryAfter });
+    const pw = checkPw(body.password, user.email);
+    const q = await pool.query('select pw from users where id = $1', [user.id]);
+    const stored = q.rows[0] && q.rows[0].pw;
+    if (stored && !(await samePw(typeof body.current === 'string' ? body.current : '', stored))) throw new HttpError(400, 'current', 'La contraseña actual no es correcta.');
+    const hash = await hashPw(pw);
+    await tx(pool, async c => {
+      await c.query('update users set pw = $2 where id = $1', [user.id, hash]);
+      await c.query('delete from sessions where user_id = $1 and token_hash <> $2', [user.id, user.tokenHash]);
+    });
+    return { ok: true };
+  }
+
+  /* con el código por correo: entrar, o elegir una contraseña nueva si se manda password */
   async function verify(body, ip) {
     const email = normEmail(body.email);
     const code = String(body.code == null ? '' : body.code).replace(/\D/g, '');
     const t = limits.take(`verify:${ip}`, 30, 15 * 60000);
     if (!t.ok) throw new HttpError(429, 'busy', 'Probaste muchas veces. Esperá un rato y volvé a intentar.', { retryAfter: t.retryAfter });
     if (code.length !== 6) throw new HttpError(400, 'code', 'El código tiene 6 números.');
-    const device = /^(android|ios|web)$/.test(body.device) ? body.device : 'web';
+    const device = deviceOf(body);
     /* la versión de los términos que la persona aceptó al marcar la casilla; sin aceptar la vigente no se crea una cuenta */
-    const legal = Number.isInteger(body.legal) && body.legal > 0 && body.legal <= 1000 ? body.legal : 0;
+    const legal = legalOf(body);
+    /* la contraseña nueva se revisa antes de usar el código, así una contraseña floja no lo gasta */
+    const hash = body.password != null ? await hashPw(checkPw(body.password, email)) : null;
     return tx(pool, async c => {
       const q = await c.query('select code_hash, expires_at < now() as old, attempts from login_codes where email = $1 for update', [email]);
       const row = q.rows[0];
@@ -112,11 +228,13 @@ function auth(ctx) {
            legal_at = case when excluded.legal_version > coalesce(users.legal_version, 0) then now() else users.legal_at end
          returning id, email, created_at, (xmax = 0) as created, legal_version`, [email, legal || null]);
       const user = u.rows[0];
-      const token = crypto.randomBytes(32).toString('base64url');
-      await c.query(
-        `insert into sessions (token_hash, user_id, expires_at, device) values ($1, $2, now() + make_interval(days => $3), $4)`,
-        [sha(token), user.id, cfg.sessionDays, device]);
-      return { token, created: user.created, user: { email: user.email, createdAt: user.created_at, legal: user.legal_version || 0 } };
+      /* contraseña nueva: las sesiones de antes se cierran */
+      if (hash) {
+        await c.query('update users set pw = $2 where id = $1', [user.id, hash]);
+        await c.query('delete from sessions where user_id = $1', [user.id]);
+      }
+      const token = await newSession(c, user.id, device);
+      return { token, created: user.created, user: userOut(user) };
     });
   }
 
@@ -129,14 +247,14 @@ function auth(ctx) {
   /* quién pide: la sesión del token. Cada tanto se renueva, así una sesión en uso no vence */
   async function who(req) {
     const token = tokenOf(req);
-    if (!token) throw new HttpError(401, 'auth', 'Tu sesión terminó. Volvé a entrar con tu correo.');
+    if (!token) throw new HttpError(401, 'auth', 'Tu sesión terminó. Volvé a entrar con tu correo y tu contraseña.');
     const h = sha(token);
     const q = await pool.query(
       `select s.user_id, u.email, u.created_at, s.last_seen < now() - interval '1 hour' as stale
          from sessions s join users u on u.id = s.user_id
         where s.token_hash = $1 and s.expires_at > now()`, [h]);
     const row = q.rows[0];
-    if (!row) throw new HttpError(401, 'auth', 'Tu sesión terminó. Volvé a entrar con tu correo.');
+    if (!row) throw new HttpError(401, 'auth', 'Tu sesión terminó. Volvé a entrar con tu correo y tu contraseña.');
     if (row.stale) {
       pool.query(`update sessions set last_seen = now(), expires_at = now() + make_interval(days => $2) where token_hash = $1`, [h, cfg.sessionDays])
         .catch(e => console.error('[sesión] no se pudo renovar:', e.message));
@@ -164,7 +282,7 @@ function auth(ctx) {
     await pool.query('delete from sessions where expires_at < now()');
   }
 
-  return { start, verify, who, logout, removeAccount, cleanup };
+  return { start, verify, signup, login, changePassword, who, logout, removeAccount, cleanup };
 }
 
-module.exports = { auth, normEmail, CODE_MINUTES, COOLDOWN_S, MAX_ATTEMPTS };
+module.exports = { auth, normEmail, checkPw, hashPw, samePw, CODE_MINUTES, COOLDOWN_S, MAX_ATTEMPTS };

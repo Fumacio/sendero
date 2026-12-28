@@ -77,19 +77,27 @@ Explicación: Las comillas tienen que abrir y cerrar con el mismo tipo: `'Hola'`
 
 Pista: Fijate que la comilla de apertura y la de cierre sean iguales.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**4. Este código muestra `Chau` en pantalla.**
+**4. Escribí una línea que muestre el texto `Buen viaje`.**
+
+Una solución:
 
 ```python
-print(Chau)
+print("Buen viaje")
 ```
 
-Respuesta: **Falso**
+Tiene que mostrar:
 
-Explicación: Sin comillas, Python busca algo llamado `Chau` y, como no existe, da un error (`NameError`). Para mostrar el texto hay que escribir `print("Chau")`.
+```
+Buen viaje
+```
 
-Pista: ¿Qué le falta al texto?
+Tiene que cumplir `print\s*\(`: Usá print() para mostrar el texto.
+
+Explicación: El texto va entre comillas dentro de `print()`. Sin comillas, Python buscaría algo llamado `Buen` y daría error.
+
+Pista: Empezá con print y abrí paréntesis.
 
 #### Tarjeta: Varias cosas en un print
 
@@ -120,19 +128,27 @@ Explicación: Las comas separan lo que querés mostrar, pero no aparecen en pant
 
 Pista: ¿Qué pone print entre las partes separadas por comas?
 
-*Ejercicio, completar*
+*Ejercicio, escribir código*
 
-**6. Completá para que el programa muestre `Me gusta el mate`.**
+**6. Mostrá `Mi edad es 30` con un solo `print`, poniendo el número 30 fuera de las comillas, después de una coma.**
+
+Una solución:
 
 ```python
-print("Me gusta"___ "el mate")
+print("Mi edad es", 30)
 ```
 
-Piezas correctas, en orden: `,`. De más: `;`, `+`.
+Tiene que mostrar:
 
-Explicación: Con la coma, `print()` muestra las dos partes separadas por un espacio. Con `+` quedarían pegadas: `Me gustael mate`.
+```
+Mi edad es 30
+```
 
-Pista: Buscá lo que separa las partes y agrega un espacio.
+Tiene que cumplir `,\s*30\s*\)`: Poné el 30 fuera de las comillas, después de una coma.
+
+Explicación: Con comas, `print` muestra cada parte separada por un espacio: el texto, un espacio y el número.
+
+Pista: El texto va entre comillas, después una coma y el 30 sin comillas.
 
 #### Tarjeta: Comentarios: notas para personas
 
@@ -195,17 +211,29 @@ Explicación: La instrucción se llama `print`, en minúscula. Python distingue 
 
 Pista: Es la palabra que usaste en el ejemplo, en minúscula.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**2. Python ejecuta las instrucciones en orden, de arriba hacia abajo.**
+**2. Escribí un programa de dos líneas que muestre `Uno` y, abajo, `Dos`.**
 
-Respuesta: **Verdadero**
+Una solución:
 
-Explicación: Un programa se lee como una receta: primero la primera línea, después la segunda, y así hasta el final.
+```python
+print("Uno")
+print("Dos")
+```
 
-Pista: Pensá en cómo seguís una receta.
+Tiene que mostrar:
 
-*Alternativo, unir pares*
+```
+Uno
+Dos
+```
+
+Explicación: Python ejecuta las líneas en orden, de arriba hacia abajo, y cada `print` muestra su texto en un renglón nuevo.
+
+Pista: Hacen falta dos print, uno en cada línea.
+
+*Alternativo, unir con flechas*
 
 **3. Uní cada línea con lo que pasa al ejecutarla.**
 
@@ -265,15 +293,33 @@ Explicación: Se ven tres líneas: `A`, una línea en blanco por el `print()` va
 
 Pista: Un print vacío también ocupa una línea.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**7. Si una línea empieza con `#`, Python no la ejecuta.**
+**7. Convertí en comentario la segunda línea, para que el programa muestre solo `Hola`.**
 
-Respuesta: **Verdadero**
+Ya escrito al empezar:
 
-Explicación: Lo que sigue a `#` es un comentario: Python lo salta. Por eso también se usa para "apagar" una línea sin borrarla.
+```python
+print("Hola")
+print("Chau")
+```
 
-Pista: Pensá para qué sirven los comentarios.
+Una solución:
+
+```python
+print("Hola")
+# print("Chau")
+```
+
+Tiene que mostrar:
+
+```
+Hola
+```
+
+Explicación: Con `#` al principio, Python saltea la línea: queda en el programa como nota, pero no se ejecuta.
+
+Pista: ¿Qué signo convierte una línea en comentario?
 
 *Alternativo, elegir*
 
@@ -326,7 +372,7 @@ Explicación: El asterisco `*` es la multiplicación en Python: 4 por 5 da 20. C
 
 Pista: En Python, `*` significa "por".
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **2. Uní cada cuenta con su resultado.**
 
@@ -368,19 +414,27 @@ Explicación: La división con `/` siempre da un `float`, aunque sea exacta: por
 
 Pista: Mirá qué devuelve siempre la división con /.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**4. Este código muestra `2`.**
+**4. Escribí un programa que muestre el resultado de dividir 7 por 2.**
+
+Una solución:
 
 ```python
-print(10 / 4)
+print(7 / 2)
 ```
 
-Respuesta: **Falso**
+Tiene que mostrar:
 
-Explicación: `/` hace la división completa, con decimales: 10 dividido 4 da `2.5`.
+```
+3.5
+```
 
-Pista: ¿La división con / se queda con los decimales?
+Tiene que cumplir `7\s*/\s*2`: Escribí la cuenta: 7 / 2.
+
+Explicación: La división con `/` siempre da un número con decimales: 7 dividido 2 da `3.5`.
+
+Pista: La división se escribe con /.
 
 #### Tarjeta: División entera, resto y potencia
 
@@ -412,22 +466,27 @@ Explicación: `%` da el resto: 10 entre 3 da 3 y sobra 1, porque 3 × 3 = 9.
 
 Pista: Buscá la operación que da lo que sobra.
 
-*Ejercicio, elegir*
+*Ejercicio, escribir código*
 
-**6. ¿Qué muestra este código?**
+**6. Escribí un programa que muestre el resto de dividir 17 por 5.**
+
+Una solución:
 
 ```python
-print(20 % 6)
+print(17 % 5)
 ```
 
-- **[correcta]** `2`
-- `3`
-- `3.33`
-- `0`
+Tiene que mostrar:
 
-Explicación: `%` da el resto: 20 entre 6 da 3 y sobran 2, porque 6 × 3 = 18.
+```
+2
+```
 
-Pista: Pensá cuánto sobra al repartir 20 en grupos de 6.
+Tiene que cumplir `17\s*%\s*5`: Escribí la cuenta con %: 17 % 5.
+
+Explicación: 17 dividido 5 da 3 y sobran 2. El operador `%` devuelve justamente lo que sobra: `2`.
+
+Pista: El resto se calcula con %.
 
 #### Tarjeta: El orden de las operaciones
 
@@ -484,15 +543,27 @@ Explicación: Para multiplicar se usa `*`. La `x` no sirve: Python la tomaría c
 
 Pista: ¿Qué operación da 12 con 3 y 4?
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**2. En Python, `2,5` es el número dos y medio.**
+**2. Escribí un programa que muestre cuánto es 2,5 por 4. En Python el decimal se escribe con punto.**
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: Los decimales se escriben con punto: `2.5`. Con coma, Python entiende dos números separados, el 2 y el 5.
+```python
+print(2.5 * 4)
+```
 
-Pista: ¿Punto o coma?
+Tiene que mostrar:
+
+```
+10.0
+```
+
+Tiene que cumplir `2\.5`: Escribí dos y medio con punto: 2.5.
+
+Explicación: En Python, dos y medio se escribe `2.5`. Con coma, `2,5` serían dos números separados. Como uno de los números tiene decimales, el resultado es `10.0`.
+
+Pista: Escribí 2.5, el signo de multiplicar y el 4.
 
 *Alternativo, elegir*
 
@@ -507,7 +578,7 @@ Explicación: Solo la división con `/` da un `float`: `10 / 2` es `5.0`. Las ot
 
 Pista: ¿Qué operación siempre devuelve decimales?
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada cuenta con lo que muestra Python.**
 
@@ -520,7 +591,7 @@ Explicación: La división con `/` siempre da decimales, y una cuenta con un nú
 
 Pista: Fijate cuáles dan un resultado con punto.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **5. Uní cada operación con su resultado.**
 
@@ -533,19 +604,27 @@ Explicación: `//` se queda con la parte entera (4), `%` con el resto (1), `/` h
 
 Pista: Repasá qué hace cada operador.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**6. Este código muestra `6`.**
+**6. Escribí un programa que muestre 3 elevado a la 4, con el operador de potencia.**
+
+Una solución:
 
 ```python
-print(2 ** 3)
+print(3 ** 4)
 ```
 
-Respuesta: **Falso**
+Tiene que mostrar:
 
-Explicación: `**` es la potencia, no la multiplicación: `2 ** 3` es 2 × 2 × 2 = 8. La cuenta que da 6 es `2 * 3`.
+```
+81
+```
 
-Pista: Contá cuántas veces se multiplica el 2.
+Tiene que cumplir `3\s*\*\*\s*4`: Usá **: 3 ** 4.
+
+Explicación: `3 ** 4` es 3 multiplicado por sí mismo cuatro veces: 3 × 3 × 3 × 3, que da `81`.
+
+Pista: La potencia se escribe con dos asteriscos.
 
 *Alternativo, elegir*
 
@@ -611,15 +690,34 @@ Explicación: Sin comillas, `precio` es el nombre de la variable, así que `prin
 
 Pista: ¿Se muestra el nombre o lo que guarda?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**2. En `puntos = 10`, el `=` pregunta si `puntos` es igual a 10.**
+**2. Guardá `"Mendoza"` en una variable llamada `ciudad` y después mostrala con `print`.**
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: En Python, `=` asigna: guarda 10 en la variable `puntos`. Para comparar se usa `==`, que vas a ver más adelante.
+```python
+ciudad = "Mendoza"
+print(ciudad)
+```
 
-Pista: ¿El = guarda o compara?
+Tiene que mostrar:
+
+```
+Mendoza
+```
+
+Pruebas:
+
+```python
+assert ciudad == "Mendoza", "La variable ciudad tiene que guardar Mendoza"
+```
+
+Tiene que cumplir `print\s*\(\s*ciudad\s*\)`: Mostrá la variable sin comillas: print(ciudad).
+
+Explicación: Con `=` la variable guarda el texto. Para mostrarla, va su nombre sin comillas: `print(ciudad)`.
+
+Pista: Primero ciudad = "Mendoza" y en otra línea el print.
 
 #### Tarjeta: Cómo nombrar variables
 
@@ -696,22 +794,38 @@ Explicación: La segunda asignación reemplaza a la primera: `x` deja de valer 5
 
 Pista: ¿Cuál fue la última asignación?
 
-*Ejercicio, ordenar*
+*Ejercicio, escribir código*
 
-**6. Ordená las líneas para que el programa muestre `7`.**
+**6. El jugador perdió una vida. Agregá una línea entre las dos que le reste 1 a `vidas`, para que se muestre `2`.**
 
-Orden correcto:
+Ya escrito al empezar:
 
 ```python
-n = 3
-n = n * 2
-n = n + 1
-print(n)
+vidas = 3
+print(vidas)
 ```
 
-Explicación: Empieza en 3, el doble da 6 y sumando 1 llega a 7. Si sumaras antes de duplicar, darías 8.
+Una solución:
 
-Pista: Probá las cuentas en orden: ¿qué tiene que pasar primero para llegar a 7?
+```python
+vidas = 3
+vidas = vidas - 1
+print(vidas)
+```
+
+Tiene que mostrar:
+
+```
+2
+```
+
+Tiene que cumplir `vidas\s*=\s*3`: Dejá la primera línea como está.
+
+Tiene que cumplir `vidas\s*(=\s*vidas\s*-\s*1|-=\s*1)`: Restale 1 a vidas: vidas = vidas - 1.
+
+Explicación: `vidas = vidas - 1` toma el valor que tenía la variable, le resta 1 y guarda el resultado en la misma variable.
+
+Pista: Usá la misma variable a los dos lados del =.
 
 #### Tarjeta: Atajos para actualizar
 
@@ -726,7 +840,7 @@ saldo += 50
 print(saldo)
 ```
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **7. Uní cada atajo con su forma larga.**
 
@@ -816,9 +930,18 @@ Explicación: Mayúsculas y minúsculas cuentan: la variable se creó como `Gole
 
 Pista: Copiá el nombre exactamente como está arriba.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**5. Este código muestra `rojo`.**
+**5. Hacé que `color` pase a valer `"azul"` antes de mostrarse, sin borrar la primera línea.**
+
+Ya escrito al empezar:
+
+```python
+color = "rojo"
+print(color)
+```
+
+Una solución:
 
 ```python
 color = "rojo"
@@ -826,11 +949,19 @@ color = "azul"
 print(color)
 ```
 
-Respuesta: **Falso**
+Tiene que mostrar:
 
-Explicación: Al asignar de nuevo, el valor anterior se reemplaza: `color` termina guardando `"azul"`.
+```
+azul
+```
 
-Pista: ¿Cuál fue la última asignación?
+Tiene que cumplir `color\s*=\s*"rojo"`: Dejá la primera línea como está.
+
+Tiene que cumplir `color\s*=\s*"azul"`: Guardá "azul" en color.
+
+Explicación: Una variable puede cambiar: con una segunda asignación, `color` deja de guardar `rojo` y pasa a guardar `azul`.
+
+Pista: Agregá una línea entre las dos.
 
 *Alternativo, elegir*
 
@@ -871,15 +1002,36 @@ Explicación: `km *= 3` es lo mismo que `km = km * 3`: 12 por 3 da 36.
 
 Pista: Leelo como: a km, multiplicalo por 3.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**8. `x -= 4` es lo mismo que `x = x - 4`.**
+**8. Agregá una línea con el atajo `+=` para sumarle 250 a `ahorro` antes de mostrarlo.**
 
-Respuesta: **Verdadero**
+Ya escrito al empezar:
 
-Explicación: `-=` resta al valor actual y guarda el resultado en la misma variable.
+```python
+ahorro = 500
+print(ahorro)
+```
 
-Pista: Leelo como: a x, restale 4.
+Una solución:
+
+```python
+ahorro = 500
+ahorro += 250
+print(ahorro)
+```
+
+Tiene que mostrar:
+
+```
+750
+```
+
+Tiene que cumplir `ahorro\s*\+=\s*250`: Usá el atajo: ahorro += 250.
+
+Explicación: `ahorro += 250` es lo mismo que `ahorro = ahorro + 250`: la variable pasa de 500 a 750.
+
+Pista: El atajo va entre las dos líneas.
 
 ## Unidad: Texto y datos
 
@@ -960,7 +1112,7 @@ Explicación: `Buen día` tiene 7 letras y un espacio: `len()` cuenta los dos ti
 
 Pista: Contá también el espacio.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **4. Uní cada expresión con su resultado.**
 
@@ -1002,20 +1154,33 @@ Explicación: `cantidad` es un número y lo demás es texto: `+` no puede mezcla
 
 Pista: ¿De qué tipo es cada parte que se suma?
 
-*Ejercicio, completar*
+*Ejercicio, escribir código*
 
-**6. Completá para que el programa funcione y muestre `Faltan 7 días`.**
+**6. Este programa da error. Arreglalo para que muestre `Faltan 7 días`.**
+
+Ya escrito al empezar:
 
 ```python
 dias = 7
-print("Faltan " + ___(dias) + " días")
+print("Faltan " + dias + " días")
 ```
 
-Piezas correctas, en orden: `str`. De más: `int`, `len`, `print`.
+Una solución:
 
-Explicación: `str()` convierte el 7 en el texto `"7"`, y así `+` puede unirlo con el resto de la frase.
+```python
+dias = 7
+print("Faltan " + str(dias) + " días")
+```
 
-Pista: Hay que convertir el número en texto.
+Tiene que mostrar:
+
+```
+Faltan 7 días
+```
+
+Explicación: Con `+` no se puede unir texto con un número. `str(dias)` convierte el 7 en el texto `"7"`, y ahí sí se pueden unir.
+
+Pista: Convertí el número en texto antes de unirlo.
 
 #### Tarjeta: Frases con f-strings
 
@@ -1049,36 +1214,73 @@ Explicación: La `f` antes de las comillas hace que cada llave se reemplace por 
 
 Pista: Fijate qué hay antes de las comillas.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**8. Este código muestra `Vivo en Córdoba`.**
+**8. Agregá un `print` con una f-string que muestre `Lucía tiene 25 años`, usando las dos variables.**
+
+Ya escrito al empezar:
 
 ```python
-ciudad = "Córdoba"
-print("Vivo en {ciudad}")
+nombre = "Lucía"
+edad = 25
 ```
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: Falta la `f` antes de las comillas. Sin ella es un texto común y las llaves se muestran tal cual: `Vivo en {ciudad}`.
+```python
+nombre = "Lucía"
+edad = 25
+print(f"{nombre} tiene {edad} años")
+```
 
-Pista: Mirá qué hay justo antes de las comillas.
+Tiene que mostrar:
+
+```
+Lucía tiene 25 años
+```
+
+Tiene que cumplir `f"|f\'`: Usá una f-string: una f antes de las comillas.
+
+Tiene que cumplir `\{\s*nombre\s*\}`: Poné {nombre} dentro de la f-string.
+
+Tiene que cumplir `\{\s*edad\s*\}`: Poné {edad} dentro de la f-string.
+
+Explicación: En una f-string, cada variable entre llaves se reemplaza por su valor, y no hace falta convertir el número en texto.
+
+Pista: Empezá con print(f" y poné cada variable entre llaves.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**1. Este código muestra `pan queso`.**
+**1. Agregá un `print` que muestre `Juan Pérez`, uniendo las dos variables con `+` y un espacio en el medio.**
+
+Ya escrito al empezar:
 
 ```python
-print("pan" + "queso")
+nombre = "Juan"
+apellido = "Pérez"
 ```
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: `+` no agrega espacios: el resultado es `panqueso`.
+```python
+nombre = "Juan"
+apellido = "Pérez"
+print(nombre + " " + apellido)
+```
 
-Pista: ¿El + agrega algo entre los textos?
+Tiene que mostrar:
+
+```
+Juan Pérez
+```
+
+Tiene que cumplir `nombre\s*\+`: Uní las variables con +.
+
+Explicación: El `+` pega los textos tal cual, sin espacios. Por eso hace falta sumar `" "` entre el nombre y el apellido.
+
+Pista: Sumá tres cosas: el nombre, un espacio y el apellido.
 
 *Alternativo, ordenar*
 
@@ -1124,19 +1326,27 @@ Explicación: Los espacios también son caracteres: `"a b"` tiene la `a`, el esp
 
 Pista: Contá también el espacio.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**5. Este código muestra `Nivel 5`.**
+**5. Escribí un programa que muestre cuántos caracteres tiene `"Tierra del Fuego"`, usando `len`.**
+
+Una solución:
 
 ```python
-print("Nivel " + 5)
+print(len("Tierra del Fuego"))
 ```
 
-Respuesta: **Falso**
+Tiene que mostrar:
 
-Explicación: No se puede sumar un texto y un número: Python da un `TypeError`. Funcionaría con `"Nivel " + str(5)`.
+```
+16
+```
 
-Pista: ¿De qué tipo es cada parte?
+Tiene que cumplir `len\s*\(`: Usá len() para contar.
+
+Explicación: `len` cuenta todos los caracteres, también los espacios: 6 letras, un espacio, 3 letras, otro espacio y 5 letras dan `16`.
+
+Pista: Poné el texto entre comillas dentro de len().
 
 *Alternativo, elegir*
 
@@ -1204,7 +1414,7 @@ nombre = "Marta"   # str
 socio = True       # bool
 ```
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **1. Uní cada valor con su tipo.**
 
@@ -1259,19 +1469,27 @@ Explicación: La división con `/` siempre da un `float`, así que el resultado,
 
 Pista: Acordate de qué tipo da siempre la división con /.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**4. Este código muestra `<class 'bool'>`.**
+**4. Escribí un programa que muestre el tipo de `3.14`, usando `type`.**
+
+Una solución:
 
 ```python
-print(type("True"))
+print(type(3.14))
 ```
 
-Respuesta: **Falso**
+Tiene que mostrar:
 
-Explicación: Las comillas mandan: `"True"` entre comillas es un texto, de tipo `str`. El valor booleano se escribe sin comillas.
+```
+<class 'float'>
+```
 
-Pista: Fijate si hay comillas.
+Tiene que cumplir `type\s*\(`: Usá type() para averiguar el tipo.
+
+Explicación: Un número con punto decimal es de tipo `float`, y `type` lo muestra como `<class 'float'>`.
+
+Pista: Poné type(3.14) dentro de print().
 
 #### Tarjeta: Convertir de un tipo a otro
 
@@ -1307,19 +1525,35 @@ Explicación: `int("40")` convierte el texto en el número 40, y 40 más 2 da 42
 
 Pista: ¿Qué hace int() con el texto?
 
-*Ejercicio, completar*
+*Ejercicio, escribir código*
 
-**6. Completá para que el resultado sea `7.5`.**
+**6. Este programa da error porque `precio` es texto. Arreglalo para que muestre `2000`.**
+
+Ya escrito al empezar:
 
 ```python
-print(___("5") + 2.5)
+precio = "1500"
+print(precio + 500)
 ```
 
-Piezas correctas, en orden: `float`. De más: `str`, `len`, `type`.
+Una solución:
 
-Explicación: `float("5")` convierte el texto en el número 5.0, y sumado a 2.5 da 7.5.
+```python
+precio = "1500"
+print(int(precio) + 500)
+```
 
-Pista: Hay que convertir el texto en un número.
+Tiene que mostrar:
+
+```
+2000
+```
+
+Tiene que cumplir `int\s*\(`: Convertí el texto en número con int().
+
+Explicación: `"1500"` entre comillas es texto. `int(precio)` lo convierte en el número 1500, y así se le puede sumar 500.
+
+Pista: Convertí precio en número entero dentro del print.
 
 #### Tarjeta: Conversiones que fallan
 
@@ -1333,7 +1567,7 @@ print(float("3.5"))
 print(int("007"))
 ```
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **7. Uní cada conversión con su resultado.**
 
@@ -1398,7 +1632,7 @@ Explicación: `type()` responde de qué tipo es el dato: 7 es un entero, `int`.
 
 Pista: ¿Qué función dice el tipo?
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada línea con lo que muestra.**
 
@@ -1411,19 +1645,39 @@ Explicación: Sin comillas y sin punto es `int`; con comillas, `str`; con punto,
 
 Pista: Mirá las comillas y el punto.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**5. Este código muestra `4`.**
+**5. Este programa muestra `22`. Cambialo para que sume los números y muestre `4`, sin tocar las dos primeras líneas.**
+
+Ya escrito al empezar:
 
 ```python
-print("2" + "2")
+a = "2"
+b = "2"
+print(a + b)
 ```
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: Los dos son textos, así que `+` los une: el resultado es `22`. Para sumar habría que convertirlos con `int()`.
+```python
+a = "2"
+b = "2"
+print(int(a) + int(b))
+```
 
-Pista: ¿Son números o textos?
+Tiene que mostrar:
+
+```
+4
+```
+
+Tiene que cumplir `a\s*=\s*"2"`: Dejá a = "2" como está.
+
+Tiene que cumplir `b\s*=\s*"2"`: Dejá b = "2" como está.
+
+Explicación: Con textos, `+` los pega y da `22`. Si convertís cada uno con `int`, `+` suma números y da `4`.
+
+Pista: Convertí a y b en números dentro del print.
 
 *Alternativo, ordenar*
 
@@ -1458,15 +1712,27 @@ Explicación: `int()` corta los decimales sin redondear: de 9.99 queda 9.
 
 Pista: ¿int() redondea o corta?
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**8. `int("4.5")` convierte el texto en el número 4.**
+**8. Escribí un programa que convierta el texto `"7.5"` en un número con decimales, le sume 2.5 y muestre el resultado.**
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: `int()` no acepta textos con decimales: da `ValueError`. Para ese texto hay que usar `float("4.5")`.
+```python
+print(float("7.5") + 2.5)
+```
 
-Pista: ¿El texto tiene decimales?
+Tiene que mostrar:
+
+```
+10.0
+```
+
+Tiene que cumplir `float\s*\(`: Usá float() para convertir.
+
+Explicación: `float` convierte el texto en el número 7.5. Sumado a 2.5 da `10.0`, con decimales porque los dos números los tienen.
+
+Pista: Para números con decimales se usa float().
 
 ### py1-06 · Pedir datos con input
 
@@ -1501,15 +1767,37 @@ Explicación: Lo que escribe la persona queda guardado en `color`, y `print()` m
 
 Pista: ¿Qué guarda la variable color?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**2. Cuando el programa llega a `input()`, se detiene hasta que la persona escribe algo y presiona Enter.**
+**2. Agregá un `print` que salude con `Hola,` y el nombre que escribió la persona.**
 
-Respuesta: **Verdadero**
+Ya escrito al empezar:
 
-Explicación: `input()` espera la respuesta: el programa sigue recién cuando la persona presiona Enter.
+```python
+nombre = input("¿Cómo te llamás? ")
+```
 
-Pista: ¿Qué tendría que hacer el programa mientras la persona escribe?
+Datos para input(): `Ana`
+
+Una solución:
+
+```python
+nombre = input("¿Cómo te llamás? ")
+print("Hola,", nombre)
+```
+
+Tiene que mostrar:
+
+```
+¿Cómo te llamás? Ana
+Hola, Ana
+```
+
+Tiene que cumplir `print\s*\(.*nombre`: Mostrá el saludo con la variable nombre.
+
+Explicación: Lo que escribe la persona queda guardado en `nombre`, y se usa como cualquier otra variable.
+
+Pista: Usá print con el texto y la variable, separados por una coma.
 
 #### Tarjeta: Mostrar la pregunta
 
@@ -1618,21 +1906,39 @@ Explicación: Primero se pide el dato, después se convierte en número y recié
 
 Pista: ¿Qué hace falta antes de hacer la cuenta?
 
-*Ejercicio, completar*
+*Ejercicio, escribir código*
 
-**8. Completá para que el programa sume los dos números como números.**
+**8. Este programa muestra `45` en lugar de sumar. Arreglalo para que muestre `9`.**
+
+Ya escrito al empezar:
 
 ```python
-a = ___(input("Primer número: "))
-b = ___(input("Segundo número: "))
+a = input("Primer número: ")
+b = input("Segundo número: ")
 print(a + b)
 ```
 
-Piezas correctas, en orden: `int`, `int`. De más: `str`, `len`.
+Datos para input(): `4`, `5`
 
-Explicación: Hay que convertir las dos respuestas con `int()`. Si no, `a + b` uniría los textos y, con 4 y 6, mostraría `46` en vez de `10`.
+Una solución:
 
-Pista: Las dos respuestas necesitan la misma conversión.
+```python
+a = int(input("Primer número: "))
+b = int(input("Segundo número: "))
+print(a + b)
+```
+
+Tiene que mostrar:
+
+```
+Primer número: 4
+Segundo número: 5
+9
+```
+
+Explicación: `input()` siempre devuelve texto, y `"4" + "5"` es `"45"`. Con `int` se convierten en números antes de sumar.
+
+Pista: Convertí lo que devuelve cada input con int().
 
 #### Ejercicios alternativos
 
@@ -1667,15 +1973,37 @@ Explicación: Primero se muestra la pregunta, después se espera la respuesta y 
 
 Pista: ¿Qué tiene que ver la persona antes de escribir?
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**3. El texto que va dentro de `input("Tu país: ")` es lo que se guarda en la variable.**
+**3. Agregá un `print` que muestre el nombre que escribió la persona seguido de `aprende Python`.**
 
-Respuesta: **Falso**
+Ya escrito al empezar:
 
-Explicación: Ese texto solo se muestra como pregunta. Lo que se guarda es lo que escribe la persona.
+```python
+nombre = input("Tu nombre: ")
+```
 
-Pista: ¿Quién escribe la respuesta?
+Datos para input(): `Leo`
+
+Una solución:
+
+```python
+nombre = input("Tu nombre: ")
+print(nombre, "aprende Python")
+```
+
+Tiene que mostrar:
+
+```
+Tu nombre: Leo
+Leo aprende Python
+```
+
+Tiene que cumplir `print\s*\(\s*nombre`: Empezá el print con la variable nombre.
+
+Explicación: Con una coma, `print` muestra la variable y el texto separados por un espacio.
+
+Pista: Primero la variable, una coma y después el texto entre comillas.
 
 *Alternativo, elegir*
 
@@ -1695,20 +2023,35 @@ Explicación: Primero se muestra la pregunta y la respuesta; después, la f-stri
 
 Pista: La última línea es la del print.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**5. Si la persona escribe `4`, la última línea muestra `12`.**
+**5. Cada entrada cuesta 2500. Completá el programa para que muestre el total a pagar por las entradas que pide la persona.**
+
+Ya escrito al empezar:
 
 ```python
-x = input()
-print(x * 3)
+cantidad = input("¿Cuántas entradas? ")
 ```
 
-Respuesta: **Falso**
+Datos para input(): `3`
 
-Explicación: `x` es el texto `"4"`, y un texto multiplicado por 3 se repite: `444`. Para obtener 12 habría que convertirlo con `int()`.
+Una solución:
 
-Pista: ¿Qué pasa al multiplicar un texto por un número?
+```python
+cantidad = int(input("¿Cuántas entradas? "))
+print(cantidad * 2500)
+```
+
+Tiene que mostrar:
+
+```
+¿Cuántas entradas? 3
+7500
+```
+
+Explicación: Lo que devuelve `input()` es texto: hay que convertirlo con `int` para poder multiplicarlo. 3 entradas por 2500 dan `7500`.
+
+Pista: Convertí la cantidad en número y multiplicala por 2500.
 
 *Alternativo, elegir*
 
@@ -1788,15 +2131,27 @@ Explicación: `10 > 20` pregunta si 10 es mayor que 20. No lo es, así que Pytho
 
 Pista: ¿10 es mayor que 20?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**2. Una comparación en Python siempre da `True` o `False`.**
+**2. Escribí un programa que muestre si 15 es mayor que 9.**
 
-Respuesta: **Verdadero**
+Una solución:
 
-Explicación: Por eso las comparaciones sirven para decidir: la respuesta es sí o no, nunca otra cosa.
+```python
+print(15 > 9)
+```
 
-Pista: ¿Qué tipo de valor devuelve una comparación?
+Tiene que mostrar:
+
+```
+True
+```
+
+Tiene que cumplir `15\s*>\s*9`: Escribí la comparación: 15 > 9.
+
+Explicación: La comparación `15 > 9` se cumple, así que Python responde `True`.
+
+Pista: Poné la comparación dentro de print().
 
 #### Tarjeta: Los operadores de comparación
 
@@ -1819,7 +2174,7 @@ print(edad >= 18)
 print(edad != 18)
 ```
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **3. Uní cada operador con lo que pregunta.**
 
@@ -1917,19 +2272,34 @@ Explicación: Los textos tienen que coincidir en todo: una mayúscula o un espac
 
 Pista: Buscá diferencias de mayúsculas y espacios.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**8. Este código muestra `True`.**
+**8. Agregá un `print` que muestre si `clave` es igual a `"Sendero"`, con mayúscula.**
+
+Ya escrito al empezar:
 
 ```python
-print("perro" == "Perro")
+clave = "sendero"
 ```
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: Python distingue mayúsculas: `perro` y `Perro` son textos distintos, así que la comparación da `False`.
+```python
+clave = "sendero"
+print(clave == "Sendero")
+```
 
-Pista: Compará la primera letra.
+Tiene que mostrar:
+
+```
+False
+```
+
+Tiene que cumplir `==`: Compará con ==.
+
+Explicación: Python distingue mayúsculas: `sendero` y `Sendero` son textos distintos, así que la comparación da `False`.
+
+Pista: Para preguntar si son iguales se usan dos signos igual.
 
 #### Ejercicios alternativos
 
@@ -1975,29 +2345,59 @@ Explicación: `>=` es "mayor o igual", con el igual en segundo lugar. `=>` no ex
 
 Pista: El signo igual va segundo.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**4. Este código muestra `True`.**
+**4. Agregá un `print` que muestre si `temperatura` es distinta de 37.**
+
+Ya escrito al empezar:
 
 ```python
-print(3 != 3)
+temperatura = 38
 ```
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: `!=` pregunta si son distintos. 3 y 3 son iguales, así que la respuesta es `False`.
+```python
+temperatura = 38
+print(temperatura != 37)
+```
 
-Pista: ¿3 es distinto de 3?
+Tiene que mostrar:
 
-*Alternativo, verdadero o falso*
+```
+True
+```
 
-**5. `x = 5` compara si `x` es igual a 5.**
+Tiene que cumplir `!=`: Usá != para preguntar si son distintos.
 
-Respuesta: **Falso**
+Explicación: `!=` pregunta si son distintos. 38 no es 37, así que se muestra `True`.
 
-Explicación: Con un solo `=` se asigna: se guarda 5 en `x`. Para comparar hacen falta dos: `x == 5`.
+Pista: El operador de distinto lleva un signo de exclamación y un igual.
 
-Pista: Contá los signos igual.
+*Alternativo, escribir código*
+
+**5. Escribí dos líneas: la primera guarda 3 en `goles` y la segunda muestra si `goles` vale 5.**
+
+Una solución:
+
+```python
+goles = 3
+print(goles == 5)
+```
+
+Tiene que mostrar:
+
+```
+False
+```
+
+Tiene que cumplir `goles\s*=\s*3`: Guardá 3 en goles con un solo =.
+
+Tiene que cumplir `goles\s*==\s*5`: Preguntá con ==: goles == 5.
+
+Explicación: Con un `=` se guarda el valor; con `==` se pregunta. Como `goles` vale 3, la pregunta da `False`.
+
+Pista: Un signo igual para guardar y dos para comparar.
 
 *Alternativo, elegir*
 
@@ -2087,15 +2487,35 @@ Explicación: 50 no es mayor que 100, así que la condición da `False` y se sal
 
 Pista: ¿Se cumple la condición?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**2. Si la condición del `if` da `False`, Python salta las líneas que dependen de él.**
+**2. Agregá un `if` que muestre `Alcanza` si `saldo` es mayor o igual a 1000.**
 
-Respuesta: **Verdadero**
+Ya escrito al empezar:
 
-Explicación: Las líneas corridas debajo del `if` solo se ejecutan cuando la condición da `True`; si no, el programa sigue con lo que viene después.
+```python
+saldo = 1500
+```
 
-Pista: ¿Para qué sirve el if?
+Una solución:
+
+```python
+saldo = 1500
+if saldo >= 1000:
+    print("Alcanza")
+```
+
+Tiene que mostrar:
+
+```
+Alcanza
+```
+
+Tiene que cumplir `if\s+.*saldo`: La condición del if tiene que usar saldo.
+
+Explicación: Se escribe `if`, la condición y dos puntos. La línea que depende de la condición va abajo, corrida hacia la derecha.
+
+Pista: No te olvides de los dos puntos ni de la sangría.
 
 #### Tarjeta: La sangría marca el bloque
 
@@ -2237,23 +2657,40 @@ Explicación: La comparación distingue mayúsculas: `Sendero` no es igual a `se
 
 Pista: Compará letra por letra.
 
-*Ejercicio, completar*
+*Ejercicio, escribir código*
 
-**8. Completá para que el programa compare la edad como número.**
+**8. Completá el programa: si la nota es 7 o más, que muestre `Promocionás`; si no, `Vas a final`.**
+
+Ya escrito al empezar:
 
 ```python
-edad = ___(input("Edad: "))
-if edad >= 18:
-    print("Puede entrar")
-else:
-    print("No puede entrar")
+nota = int(input("Nota: "))
 ```
 
-Piezas correctas, en orden: `int`. De más: `str`, `len`.
+Datos para input(): `7`
 
-Explicación: `int()` convierte la respuesta en número para poder compararla con 18. Sin convertirla, comparar texto con número da error.
+Una solución:
 
-Pista: Lo que devuelve input() es texto.
+```python
+nota = int(input("Nota: "))
+if nota >= 7:
+    print("Promocionás")
+else:
+    print("Vas a final")
+```
+
+Tiene que mostrar:
+
+```
+Nota: 7
+Promocionás
+```
+
+Tiene que cumplir `\belse\s*:`: Usá else para el otro camino.
+
+Explicación: Con 7 justo se promociona, así que la condición es `nota >= 7`. Con `>` el 7 quedaría afuera.
+
+Pista: 7 o más se escribe con >=.
 
 #### Ejercicios alternativos
 
@@ -2293,9 +2730,11 @@ Explicación: `lluvia` vale `True`, así que la condición se cumple y se muestr
 
 Pista: Una variable que vale True ya sirve como condición.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**3. Este código funciona y muestra `Mayor de edad`.**
+**3. Este programa da error. Arreglalo para que muestre `Mayor de edad`.**
+
+Ya escrito al empezar:
 
 ```python
 edad = 20
@@ -2303,11 +2742,25 @@ if edad >= 18:
 print("Mayor de edad")
 ```
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: La línea que depende del `if` tiene que ir con sangría. Sin los espacios al principio, Python da un error (`IndentationError`).
+```python
+edad = 20
+if edad >= 18:
+    print("Mayor de edad")
+```
 
-Pista: Mirá el comienzo de la última línea.
+Tiene que mostrar:
+
+```
+Mayor de edad
+```
+
+Tiene que cumplir `if\s+edad`: Dejá el if: el arreglo es la sangría.
+
+Explicación: Las líneas que dependen de un `if` van corridas hacia la derecha. Sin esa sangría, Python da un error.
+
+Pista: ¿Qué le falta a la línea del print?
 
 *Alternativo, elegir*
 
@@ -2378,9 +2831,11 @@ Explicación: 0 no es mayor que 0, así que la condición da `False` y se ejecut
 
 Pista: ¿0 es mayor que 0?
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**8. Este código funciona bien si la persona escribe `30`.**
+**8. Este programa da error cuando la persona escribe su edad. Arreglalo para que muestre `Adulto`.**
+
+Ya escrito al empezar:
 
 ```python
 edad = input("Edad: ")
@@ -2388,11 +2843,26 @@ if edad >= 18:
     print("Adulto")
 ```
 
-Respuesta: **Falso**
+Datos para input(): `30`
 
-Explicación: `input()` devuelve el texto `"30"`, y Python no puede comparar un texto con el número 18: da un `TypeError`. Hay que convertirlo con `int()`.
+Una solución:
 
-Pista: ¿De qué tipo es edad?
+```python
+edad = int(input("Edad: "))
+if edad >= 18:
+    print("Adulto")
+```
+
+Tiene que mostrar:
+
+```
+Edad: 30
+Adulto
+```
+
+Explicación: `input()` devuelve texto, y un texto no se puede comparar con un número. Con `int` la edad pasa a ser un número.
+
+Pista: Convertí lo que devuelve input en número.
 
 ### py1-09 · Más caminos: elif, and, or y not
 
@@ -2494,23 +2964,41 @@ Explicación: 70 ya cumple la primera condición, `edad >= 18`, así que se mues
 
 Pista: ¿Cuál es la primera condición que se cumple?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**4. Este código muestra `Mayor que 40`.**
+**4. Escribí un `if` con `elif` y `else` que muestre `Multa grave` si `velocidad` es mayor que 130, `Multa` si es mayor que 110 y `Bien` en los demás casos.**
+
+Ya escrito al empezar:
 
 ```python
-x = 50
-if x > 10:
-    print("Mayor que 10")
-elif x > 40:
-    print("Mayor que 40")
+velocidad = 135
 ```
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: 50 ya cumple `x > 10`, que es la primera condición, así que se muestra `Mayor que 10` y el `elif` no se revisa.
+```python
+velocidad = 135
+if velocidad > 130:
+    print("Multa grave")
+elif velocidad > 110:
+    print("Multa")
+else:
+    print("Bien")
+```
 
-Pista: ¿Qué condición se revisa primero?
+Tiene que mostrar:
+
+```
+Multa grave
+```
+
+Tiene que cumplir `\belif\b`: Usá elif para el segundo camino.
+
+Tiene que cumplir `\belse\s*:`: Usá else para los demás casos.
+
+Explicación: Python revisa las condiciones de arriba hacia abajo y entra en la primera que se cumple. Por eso la más exigente, mayor que 130, va primero.
+
+Pista: Empezá por la condición más alta.
 
 #### Tarjeta: Combinar condiciones con and y or
 
@@ -2541,23 +3029,35 @@ Explicación: Con `or` alcanza con que una parte sea verdadera, y `5 > 3` lo es.
 
 Pista: Resolvé cada comparación y después aplicá and u or.
 
-*Ejercicio, completar*
+*Ejercicio, escribir código*
 
-**6. Completá para que tengan descuento los menores de 12 y los mayores de 65.**
+**6. Agregá un `if` que muestre `Descuento` si `edad` es menor que 12 o mayor que 65, usando `or`.**
+
+Ya escrito al empezar:
 
 ```python
 edad = 70
-if edad < 12 ___ edad > 65:
-    print("Tiene descuento")
-else:
-    print("Paga entrada completa")
 ```
 
-Piezas correctas, en orden: `or`. De más: `and`, `not`.
+Una solución:
 
-Explicación: Alcanza con cumplir una de las dos condiciones, así que va `or`. Con `and` nadie tendría descuento: no se puede tener menos de 12 y más de 65 a la vez.
+```python
+edad = 70
+if edad < 12 or edad > 65:
+    print("Descuento")
+```
 
-Pista: ¿Hace falta cumplir las dos o alcanza con una?
+Tiene que mostrar:
+
+```
+Descuento
+```
+
+Tiene que cumplir `\bor\b`: Uní las dos condiciones con or.
+
+Explicación: Con `or` alcanza con que se cumpla una de las dos condiciones. 70 no es menor que 12, pero sí es mayor que 65.
+
+Pista: Escribí las dos comparaciones completas, unidas con or.
 
 #### Tarjeta: Dar vuelta una condición con not
 
@@ -2588,7 +3088,7 @@ Explicación: Primero se resuelve la comparación, `5 > 3`, que da `True`. Despu
 
 Pista: Resolvé la comparación y después aplicá not.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **8. Uní cada condición con lo que significa.**
 
@@ -2646,9 +3146,21 @@ Explicación: De la más exigente a la menos exigente. Si `puntos >= 50` fuera p
 
 Pista: Pensá qué pasa con un 95 en cada orden.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**4. Este código muestra `Mayor que 40`.**
+**4. Este programa muestra `Mayor que 10`, aunque 50 también es mayor que 40. Cambiá el orden de las condiciones para que muestre `Mayor que 40`.**
+
+Ya escrito al empezar:
+
+```python
+x = 50
+if x > 10:
+    print("Mayor que 10")
+elif x > 40:
+    print("Mayor que 40")
+```
+
+Una solución:
 
 ```python
 x = 50
@@ -2658,21 +3170,49 @@ elif x > 10:
     print("Mayor que 10")
 ```
 
-Respuesta: **Verdadero**
+Tiene que mostrar:
 
-Explicación: La primera condición, `x > 40`, ya se cumple con 50, así que se muestra `Mayor que 40` y el `elif` no se revisa.
+```
+Mayor que 40
+```
 
-Pista: ¿Qué condición se revisa primero?
+Tiene que cumplir `\belif\b`: Mantené el if y el elif, en el otro orden.
 
-*Alternativo, verdadero o falso*
+Explicación: Python entra en la primera condición que se cumple y saltea las demás. La más exigente tiene que ir primero.
 
-**5. `True and False` da `True`.**
+Pista: Intercambiá las dos condiciones con sus print.
 
-Respuesta: **Falso**
+*Alternativo, escribir código*
 
-Explicación: `and` necesita que las dos partes sean verdaderas. Como una es `False`, el resultado es `False`.
+**5. Agregá un `if` que muestre `Puede votar` si `edad` es 16 o más y además `tiene_dni` es verdadero, usando `and`.**
 
-Pista: ¿Qué pide and?
+Ya escrito al empezar:
+
+```python
+edad = 20
+tiene_dni = True
+```
+
+Una solución:
+
+```python
+edad = 20
+tiene_dni = True
+if edad >= 16 and tiene_dni:
+    print("Puede votar")
+```
+
+Tiene que mostrar:
+
+```
+Puede votar
+```
+
+Tiene que cumplir `\band\b`: Uní las dos condiciones con and.
+
+Explicación: Con `and` se tienen que cumplir las dos condiciones. `tiene_dni` ya es `True` o `False`, así que se puede usar directo.
+
+Pista: Uní edad >= 16 y tiene_dni con and.
 
 *Alternativo, elegir*
 
@@ -2762,15 +3302,38 @@ Explicación: `n` empieza en 1 y sube de a uno. Cuando llega a 5, la condición 
 
 Pista: Seguí el valor de `n` en cada vuelta.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**2. Un `while` revisa la condición antes de cada repetición.**
+**2. Escribí un `while` que cuente para atrás desde 3: tiene que mostrar 3, 2 y 1, uno por línea.**
 
-Respuesta: **Verdadero**
+Ya escrito al empezar:
 
-Explicación: Antes de cada vuelta, Python pregunta si la condición sigue siendo `True`. Si es `False`, no entra más.
+```python
+n = 3
+```
 
-Pista: ¿Cuándo decide Python si da otra vuelta?
+Una solución:
+
+```python
+n = 3
+while n > 0:
+    print(n)
+    n = n - 1
+```
+
+Tiene que mostrar:
+
+```
+3
+2
+1
+```
+
+Tiene que cumplir `\bwhile\b`: Usá while para repetir.
+
+Explicación: El bucle se repite mientras `n` sea mayor que 0. En cada vuelta muestra `n` y le resta 1, hasta que llega a 0 y termina.
+
+Pista: Adentro del while, mostrá n y después restale 1.
 
 #### Tarjeta: Contadores
 
@@ -2910,22 +3473,42 @@ Explicación: Cada vuelta pide la clave y suma un intento. Con `1234`, en el ter
 
 Pista: Contá cuántas veces se pide la clave.
 
-*Ejercicio, completar*
+*Ejercicio, escribir código*
 
-**8. Completá para que el programa pregunte hasta que la persona escriba `sí`.**
+**8. Este programa termina sin preguntar nada. Arreglá la condición para que pregunte hasta que la persona escriba `sí`.**
+
+Ya escrito al empezar:
 
 ```python
 r = ""
-while r ___ "sí":
-    r = input("¿Terminaste? ")
-print("Perfecto")
+while r == "sí":
+    r = input("¿Seguimos? ")
+print("Listo")
 ```
 
-Piezas correctas, en orden: `!=`. De más: `==`, `=`.
+Datos para input(): `no`, `tal vez`, `sí`
 
-Explicación: El bucle tiene que seguir **mientras** la respuesta sea distinta de `sí`, así que va `!=`. Con `==` ni siquiera entraría, porque al principio `r` está vacía.
+Una solución:
 
-Pista: ¿El bucle sigue mientras la respuesta es igual o distinta?
+```python
+r = ""
+while r != "sí":
+    r = input("¿Seguimos? ")
+print("Listo")
+```
+
+Tiene que mostrar:
+
+```
+¿Seguimos? no
+¿Seguimos? tal vez
+¿Seguimos? sí
+Listo
+```
+
+Explicación: Al principio `r` está vacía, así que `r == "sí"` da `False` y el bucle ni empieza. Tiene que repetirse mientras `r` sea distinta de `sí`.
+
+Pista: ¿Mientras qué tiene que seguir preguntando?
 
 #### Ejercicios alternativos
 
@@ -2967,24 +3550,45 @@ Explicación: La condición `x < 5` ya es `False` al empezar, porque `x` vale 10
 
 Pista: ¿Se cumple la condición la primera vez?
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**3. Este código muestra `6`.**
+**3. Completá con un `while` que sume los números del 1 al 4 en `total`, y después mostrá el total.**
+
+Ya escrito al empezar:
 
 ```python
 total = 0
 n = 1
-while n <= 3:
+```
+
+Una solución:
+
+```python
+total = 0
+n = 1
+while n <= 4:
     total += n
     n += 1
 print(total)
 ```
 
-Respuesta: **Verdadero**
+Tiene que mostrar:
 
-Explicación: El bucle suma 1, después 2 y después 3: 1 + 2 + 3 da 6.
+```
+10
+```
 
-Pista: Seguí `total` y `n` vuelta por vuelta.
+Pruebas:
+
+```python
+assert total == 10, "total tiene que terminar en 10"
+```
+
+Tiene que cumplir `\bwhile\b`: Usá while para repetir.
+
+Explicación: En cada vuelta se suma `n` al total y `n` aumenta en 1: 1 + 2 + 3 + 4 da `10`.
+
+Pista: Adentro del while van dos cosas: sumar n al total y aumentar n.
 
 *Alternativo, elegir*
 
@@ -3035,22 +3639,42 @@ Explicación: `x` toma los valores 0, 2, 4, 6, 8 y así: se saltea el 5, así qu
 
 Pista: Anotá los valores de `x` vuelta por vuelta.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**7. Si la persona escribe `5` y después `3`, el programa hace la pregunta dos veces.**
+**7. Completá el programa para que siga pidiendo números mientras no sea 0, los vaya sumando y al final muestre la suma.**
+
+Ya escrito al empezar:
 
 ```python
-n = 0
-while n != 3:
-    n = int(input("Número: "))
-print("Encontraste el 3")
+suma = 0
+n = int(input("Número: "))
 ```
 
-Respuesta: **Verdadero**
+Datos para input(): `5`, `2`, `0`
 
-Explicación: La primera respuesta, 5, no es 3, así que el bucle pregunta de nuevo. Con el 3 la condición deja de cumplirse.
+Una solución:
 
-Pista: Seguí el valor de `n` con cada respuesta.
+```python
+suma = 0
+n = int(input("Número: "))
+while n != 0:
+    suma += n
+    n = int(input("Número: "))
+print(suma)
+```
+
+Tiene que mostrar:
+
+```
+Número: 5
+Número: 2
+Número: 0
+7
+```
+
+Explicación: El bucle suma el número y pide otro, mientras no sea 0. Con 5 y 2 la suma da `7`, y el 0 lo termina.
+
+Pista: Adentro del while, sumá n y volvé a pedir un número con el mismo input.
 
 *Alternativo, elegir*
 
@@ -3142,15 +3766,34 @@ Explicación: `range(4)` empieza en 0 y termina uno antes del 4: 0, 1, 2 y 3.
 
 Pista: ¿Dónde empieza range() y dónde termina?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**4. `range(10)` incluye el número 10.**
+**4. Escribí un `for` con `range` que muestre los números del 0 al 4, uno por línea.**
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: `range(10)` va del 0 al 9: son diez números, pero el 10 queda afuera.
+```python
+for i in range(5):
+    print(i)
+```
 
-Pista: range() llega hasta uno antes.
+Tiene que mostrar:
+
+```
+0
+1
+2
+3
+4
+```
+
+Tiene que cumplir `\bfor\b`: Usá for para repetir.
+
+Tiene que cumplir `range\s*\(`: Usá range().
+
+Explicación: `range(5)` genera 0, 1, 2, 3 y 4: empieza en 0 y llega hasta el número anterior al que le pasás.
+
+Pista: ¿Qué número va en range para terminar en 4?
 
 #### Tarjeta: Elegir el inicio, el fin y el paso
 
@@ -3165,7 +3808,7 @@ for n in range(1, 6):
     print(n)
 ```
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **5. Uní cada range con los números que genera.**
 
@@ -3178,23 +3821,31 @@ Explicación: Con un número empieza en 0; con dos, el primero es el inicio; el 
 
 Pista: Empezá por el que tiene un solo número.
 
-*Ejercicio, elegir*
+*Ejercicio, escribir código*
 
-**6. ¿Qué números muestra este código, en orden?**
+**6. Escribí un `for` que muestre 5, 10, 15 y 20, eligiendo el inicio, el fin y el paso de `range`.**
+
+Una solución:
 
 ```python
-for n in range(10, 31, 10):
+for n in range(5, 21, 5):
     print(n)
 ```
 
-- **[correcta]** 10, 20, 30
-- 10, 20
-- 10, 11, 12 … 30
-- 0, 10, 20, 30
+Tiene que mostrar:
 
-Explicación: Empieza en 10 y va de 10 en 10. El fin es 31, así que el 30 entra.
+```
+5
+10
+15
+20
+```
 
-Pista: El tercer número es el paso.
+Tiene que cumplir `range\s*\(\s*5\s*,`: Empezá el range en 5.
+
+Explicación: Empieza en 5, avanza de a 5 y el fin tiene que pasar el 20, porque el último número no se incluye: `range(5, 21, 5)`.
+
+Pista: range(inicio, fin, paso), y el fin no se incluye.
 
 #### Tarjeta: Recorrer un texto
 
@@ -3249,21 +3900,31 @@ Pista: El print va al final y sin sangría.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**1. Este código muestra `B` dos veces.**
+**1. Escribí un `for` que muestre `Práctica` cuatro veces.**
+
+Una solución:
 
 ```python
-for i in range(2):
-    print("A")
-print("B")
+for i in range(4):
+    print("Práctica")
 ```
 
-Respuesta: **Falso**
+Tiene que mostrar:
 
-Explicación: Solo `print("A")` está dentro del bucle y se repite. `print("B")` no tiene sangría, así que se ejecuta una vez, al final.
+```
+Práctica
+Práctica
+Práctica
+Práctica
+```
 
-Pista: Fijate qué línea tiene sangría.
+Tiene que cumplir `\bfor\b`: Usá for para repetir.
+
+Explicación: Con `range(4)` el bucle da cuatro vueltas, y en cada una se ejecuta el `print`.
+
+Pista: for i in range(...) y el print corrido hacia la derecha.
 
 *Alternativo, ordenar*
 
@@ -3329,15 +3990,32 @@ Explicación: El fin no se incluye: para que el 8 entre, el fin tiene que ser ma
 
 Pista: El fin queda afuera.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**6. `range(5, 0, -1)` genera 5, 4, 3, 2, 1 y 0.**
+**6. Escribí un `for` con `range` y paso -1 que muestre 5, 4, 3, 2 y 1.**
 
-Respuesta: **Falso**
+Una solución:
 
-Explicación: El fin nunca se incluye, tampoco hacia atrás: termina en 1.
+```python
+for n in range(5, 0, -1):
+    print(n)
+```
 
-Pista: ¿El fin entra o queda afuera?
+Tiene que mostrar:
+
+```
+5
+4
+3
+2
+1
+```
+
+Tiene que cumplir `-\s*1\s*\)`: Usá un paso de -1.
+
+Explicación: Con paso -1, `range` cuenta para atrás: empieza en 5 y para antes de llegar al 0.
+
+Pista: El fin es el número donde para, sin incluirlo.
 
 *Alternativo, completar*
 
@@ -3403,15 +4081,32 @@ Explicación: La lista va entre corchetes, con los valores separados por comas, 
 
 Pista: Fijate en los corchetes, las comillas y las comas.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, escribir código*
 
-**2. Una lista puede guardar textos y números a la vez.**
+**2. Creá una lista llamada `frutas` con `"banana"`, `"pera"` y `"uva"`, en ese orden, y mostrala.**
 
-Respuesta: **Verdadero**
+Una solución:
 
-Explicación: Una lista acepta valores de distintos tipos, como `["Ana", 30, True]`. Aunque, en general, conviene que sean del mismo tipo.
+```python
+frutas = ["banana", "pera", "uva"]
+print(frutas)
+```
 
-Pista: ¿Las listas tienen un tipo fijo?
+Tiene que mostrar:
+
+```
+['banana', 'pera', 'uva']
+```
+
+Pruebas:
+
+```python
+assert frutas == ["banana", "pera", "uva"], "La lista frutas no tiene lo pedido"
+```
+
+Explicación: Una lista va entre corchetes, con los elementos separados por comas. `print` la muestra con sus corchetes y comillas.
+
+Pista: Los elementos van entre corchetes, separados por comas.
 
 #### Tarjeta: Cada elemento tiene una posición
 
@@ -3543,23 +4238,44 @@ Explicación: El `for` da una vuelta por cada elemento, y en cada una `a` vale u
 
 Pista: ¿Qué valor toma `a` en cada vuelta?
 
-*Ejercicio, completar*
+*Ejercicio, escribir código*
 
-**8. Completá para sumar todos los números de la lista.**
+**8. Recorré `gastos` con un `for`, sumá cada gasto en `total` y mostrá el total al final.**
+
+Ya escrito al empezar:
 
 ```python
-numeros = [3, 5, 2]
-suma = 0
-for n ___ numeros:
-    suma ___ n
-print(suma)
+gastos = [1500, 700, 2300]
+total = 0
 ```
 
-Piezas correctas, en orden: `in`, `+=`. De más: `=`, `of`.
+Una solución:
 
-Explicación: El `for` recorre la lista con `in`, y `+=` va acumulando cada número en `suma`: 3 + 5 + 2 da 10.
+```python
+gastos = [1500, 700, 2300]
+total = 0
+for g in gastos:
+    total += g
+print(total)
+```
 
-Pista: Hay que acumular, no reemplazar.
+Tiene que mostrar:
+
+```
+4500
+```
+
+Pruebas:
+
+```python
+assert total == 4500, "total tiene que ser 4500"
+```
+
+Tiene que cumplir `\bfor\b`: Usá for para recorrer la lista.
+
+Explicación: El `for` toma un gasto por vuelta y lo suma al total. El `print` va afuera del bucle, para mostrar el total una sola vez.
+
+Pista: El print va sin sangría, después del for.
 
 #### Ejercicios alternativos
 
@@ -3610,7 +4326,7 @@ Explicación: Hay 3 elementos, en las posiciones 0, 1 y 2. La posición 3 no exi
 
 Pista: ¿Cuál es el índice del último elemento?
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Con `dias = ["lun", "mar", "mié", "jue"]`, uní cada índice con lo que devuelve.**
 
@@ -3639,36 +4355,75 @@ Explicación: `append()` agrega un elemento al final de la lista. `add` y `push`
 
 Pista: Es la palabra que viste en la tarjeta.
 
-*Alternativo, verdadero o falso*
+*Alternativo, escribir código*
 
-**6. Este código muestra `['Ana', 'Carla']`.**
+**6. Agregá `"yerba"` al final de la lista con `append` y después mostrá cuántos elementos tiene.**
 
-```python
-equipo = ["Ana", "Beto"]
-equipo[1] = "Carla"
-print(equipo)
-```
-
-Respuesta: **Verdadero**
-
-Explicación: La posición 1 es el segundo elemento: `Beto` se reemplaza por `Carla`.
-
-Pista: ¿Qué elemento está en la posición 1?
-
-*Alternativo, verdadero o falso*
-
-**7. La última línea que muestra este código es `12`.**
+Ya escrito al empezar:
 
 ```python
-for x in [2, 4, 6]:
-    print(x * 2)
+compras = ["leche", "pan"]
 ```
 
-Respuesta: **Verdadero**
+Una solución:
 
-Explicación: El bucle muestra el doble de cada número: 4, 8 y 12. El último es 12.
+```python
+compras = ["leche", "pan"]
+compras.append("yerba")
+print(len(compras))
+```
 
-Pista: Calculá el doble del último elemento.
+Tiene que mostrar:
+
+```
+3
+```
+
+Pruebas:
+
+```python
+assert compras == ["leche", "pan", "yerba"], "yerba tiene que quedar al final de compras"
+```
+
+Tiene que cumplir `\.append\s*\(`: Usá append() para agregar.
+
+Tiene que cumplir `len\s*\(`: Usá len() para contar.
+
+Explicación: `append` agrega un elemento al final de la lista, y `len` cuenta cuántos hay: ahora son `3`.
+
+Pista: Primero compras.append(...) y después print(len(...)).
+
+*Alternativo, escribir código*
+
+**7. Recorré la lista con un `for` y saludá a cada persona: tiene que mostrar `Hola, Ana`, `Hola, Beto` y `Hola, Caro`.**
+
+Ya escrito al empezar:
+
+```python
+nombres = ["Ana", "Beto", "Caro"]
+```
+
+Una solución:
+
+```python
+nombres = ["Ana", "Beto", "Caro"]
+for n in nombres:
+    print("Hola,", n)
+```
+
+Tiene que mostrar:
+
+```
+Hola, Ana
+Hola, Beto
+Hola, Caro
+```
+
+Tiene que cumplir `\bfor\b`: Usá for para recorrer la lista.
+
+Explicación: En cada vuelta, la variable del `for` toma un nombre de la lista, en orden, y el `print` lo saluda.
+
+Pista: for n in nombres: y el print corrido hacia la derecha.
 
 *Alternativo, elegir*
 

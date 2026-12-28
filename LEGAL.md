@@ -31,10 +31,10 @@ Está armada con las normas vigentes a diciembre de 2026 (las fuentes están al 
 
 **En la app.**
 
-- **Bienvenida:** avisa que al tocar Empezar se aceptan los términos y la política, con enlaces a las dos.
-- **Crear la cuenta:** pide marcar una casilla que no viene marcada. Con ella, la persona acepta los términos y la política y da su consentimiento expreso para que sus datos se guarden en servidores de Estados Unidos (la ley no deja pasar datos a países sin una protección equivalente, salvo que la persona lo consienta de forma expresa). Sin la casilla, no se manda el código y no se crea la cuenta.
+- **Cuenta obligatoria:** para usar la app hay que crear una cuenta con correo y contraseña (o entrar a una). La política explica que sin cuenta no se puede usar y por qué.
+- **Crear la cuenta:** pide marcar una casilla que no viene marcada. Con ella, la persona acepta los términos y la política y da su consentimiento expreso para que sus datos se guarden en servidores de Estados Unidos (la ley no deja pasar datos a países sin una protección equivalente, salvo que la persona lo consienta de forma expresa). Sin la casilla, no se crea la cuenta (el servidor también lo controla).
 - **El servidor** guarda qué versión de los textos aceptó cada cuenta y cuándo (`legal_version` y `legal_at`).
-- **El correo con el código** lleva los enlaces a los términos y a la política.
+- **El correo con el código** (para recuperar la contraseña) lleva los enlaces a los términos y a la política.
 - **En Perfil**, al pie, están los enlaces a las tres páginas.
 
 **Las fotos.** Se revisaron las 46:
@@ -101,10 +101,10 @@ La Agencia de Acceso a la Información Pública (AAIP) controla la protección d
 1. Entrá a TAD (tramitesadistancia.gob.ar) y buscá el trámite de inscripción como **responsable de bases de datos personales privadas**. Al terminarlo te dan un número de responsable.
 2. Con ese número, hacé el trámite de inscripción de la **base de datos**. Datos para completarlo:
    - **Nombre:** Usuarios de Sendero.
-   - **Datos que guarda:** correo, apodo, progreso de estudio y ajustes, registro de aceptación de los términos y sesiones abiertas (sin contraseñas).
+   - **Datos que guarda:** correo, contraseña (solo su hash), apodo, progreso de estudio y ajustes, registro de aceptación de los términos y sesiones abiertas.
    - **Finalidad:** prestar el servicio (cuenta y sincronización del progreso).
-   - **Dónde se guardan:** Render (servidor) y Neon (base de datos), en Estados Unidos. Resend manda los correos con el código.
-   - **Seguridad:** conexiones cifradas, códigos y sesiones guardados con hash, acceso restringido.
+   - **Dónde se guardan:** Render (servidor) y Neon (base de datos), en Estados Unidos. Resend manda los correos con el código para recuperar la contraseña.
+   - **Seguridad:** conexiones cifradas, contraseñas guardadas con scrypt y una sal por cuenta, códigos y sesiones guardados con hash, límite de intentos, acceso restringido.
 3. Cuando tengas el número de inscripción, ponelo en `"aaip"` de `app.config.json`. La política de privacidad lo muestra sola.
 
 Los nombres de los trámites en TAD pueden cambiar un poco. Si no los encontrás, buscá «bases de datos personales».

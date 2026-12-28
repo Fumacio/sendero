@@ -26,6 +26,9 @@ function createApp(cfg, pool, mail) {
   const routes = {
     'POST /api/auth/start': async (req, ip) => A.start(await readJson(req, 4096), ip),
     'POST /api/auth/verify': async (req, ip) => A.verify(await readJson(req, 4096), ip),
+    'POST /api/auth/signup': async (req, ip) => A.signup(await readJson(req, 4096), ip),
+    'POST /api/auth/login': async (req, ip) => A.login(await readJson(req, 4096), ip),
+    'POST /api/account/password': async req => { const u = await A.who(req); return A.changePassword(u, await readJson(req, 4096)); },
     'POST /api/auth/logout': async req => A.logout(req),
     'GET /api/me': async req => { const u = await A.who(req); return { user: { email: u.email, createdAt: u.createdAt } }; },
     'POST /api/sync': async (req, ip) => {
@@ -94,7 +97,7 @@ async function main() {
   const pool = db.connect(cfg.databaseUrl);
   await db.migrate(pool);
   const mail = mailer(cfg);
-  if (!mail.ready) console.warn('[correo] sin configurar: la app funciona, pero todavía no se pueden crear cuentas.');
+  if (!mail.ready) console.warn('[correo] sin configurar: las cuentas se crean y entran con contraseña, pero no se pueden mandar los códigos para recuperarla.');
   const app = createApp(cfg, pool, mail);
   const server = http.createServer(app.handle);
   server.keepAliveTimeout = 65000;

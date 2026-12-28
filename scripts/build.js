@@ -48,7 +48,9 @@ if (problems.length) {
 }
 
 /* los archivos de la app */
-const SCRIPTS = ['theme.js', 'plat.js', 'core.js', 'icons.js', 'hito.js', 'views1.js', 'views2.js', 'app.js'];
+const SCRIPTS = ['theme.js', 'plat.js', 'core.js', 'icons.js', 'hito.js', 'pyrun.js', 'views1.js', 'views2.js', 'app.js'];
+/* Python para los ejercicios de código (Pyodide, de node_modules): se descarga recién la primera vez que hace falta */
+const PYODIDE = ['pyodide.js', 'pyodide.asm.js', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json'];
 const STYLES = ['styles.css', 'screens.css', 'hito.css'];
 const DIRS = { fonts: /\.(woff2|txt)$/, fotos: /\.webp$/, marca: /\.(svg|png)$/, cursos: /\.json$/ };
 const LEGAL = ['privacidad.html', 'terminos.html', 'licencias.html', 'borrar-cuenta.html', '404.html'];
@@ -76,7 +78,12 @@ function put(rel, data) {
 }
 const read = rel => fs.readFileSync(path.join(ROOT, rel));
 
-for (const f of [...SCRIPTS, ...STYLES]) put(f, read(f));
+for (const f of [...SCRIPTS, ...STYLES, 'pyworker.js']) put(f, read(f));
+const PYDIR = path.join(ROOT, 'node_modules', 'pyodide');
+for (const f of PYODIDE) {
+  if (!fs.existsSync(path.join(PYDIR, f))) { console.error(`Falta node_modules/pyodide/${f}: corré npm install.`); process.exit(1); }
+  put(path.join('py', f), fs.readFileSync(path.join(PYDIR, f)));
+}
 for (const [dir, re] of Object.entries(DIRS)) {
   if (dir === 'fotos') continue;
   for (const f of walk(path.join(ROOT, dir), re)) put(path.join(dir, f), read(path.join(dir, f)));
@@ -188,6 +195,8 @@ const config = {
   site: NATIVE && SITE_OK ? SITE : '',
   version: pkg.version,
   legal: LEGAL_V,
+  /* para pedir ayuda si no llega el correo de recuperación */
+  contact: conf.contact && !/PENDIENTE/i.test(conf.contact) ? conf.contact : '',
   photos: [...photos].sort(),
   build,
   sw: !NATIVE
@@ -197,15 +206,17 @@ put('index.html', html);
 
 if (!NATIVE) {
   /* lo que el service worker guarda al instalarse; las fotos se guardan a medida que se ven */
-  const core = ['./', ...written.filter(f => !/^fotos\//.test(f) && !/\.txt$/.test(f) && !LEGAL.includes(f) && f !== 'legal.css' && !/^licencias\//.test(f) && f !== 'marca/web/compartir.png')].filter(f => f !== 'index.html').concat('index.html');
+  const core = ['./', ...written.filter(f => !/^fotos\//.test(f) && !/^py\//.test(f) && !/\.txt$/.test(f) && !LEGAL.includes(f) && f !== 'legal.css' && !/^licencias\//.test(f) && f !== 'marca/web/compartir.png')].filter(f => f !== 'index.html').concat('index.html');
   const sw = `/* lo arma scripts/build.js: la app abre sin conexión una vez que se visitó */
 const V = 'sendero-${build}';
+/* Python se guarda aparte la primera vez que se usa y sobrevive a las versiones nuevas de la app */
+const PY = 'py-${require(path.join(ROOT, 'node_modules', 'pyodide', 'package.json')).version}';
 const CORE = ${JSON.stringify(core)};
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sendero-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith('sendero-') && k !== V) || (k.startsWith('py-') && k !== PY)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request; const u = new URL(r.url);
@@ -213,6 +224,10 @@ self.addEventListener('fetch', e => {
   if (r.mode === 'navigate') {
     if (u.pathname !== '/' && u.pathname !== '/index.html') return;
     e.respondWith(caches.match('index.html').then(m => m || fetch(r)));
+    return;
+  }
+  if (u.pathname.startsWith('/py/')) {
+    e.respondWith(caches.open(PY).then(c => c.match(r, { ignoreSearch: true }).then(m => m || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }))));
     return;
   }
   e.respondWith(caches.match(r, { ignoreSearch: true }).then(m => m || fetch(r).then(res => {
@@ -225,7 +240,7 @@ self.addEventListener('fetch', e => {
   /* las versiones comprimidas de cada texto */
   let packed = 0;
   for (const f of written) {
-    if (!/\.(html|js|css|json|svg|webmanifest|txt)$/.test(f)) continue;
+    if (!/\.(html|js|css|json|svg|webmanifest|txt|wasm)$/.test(f)) continue;
     const p = path.join(OUT, f); const buf = fs.readFileSync(p);
     if (buf.length < 1024) continue;
     fs.writeFileSync(p + '.br', zlib.brotliCompressSync(buf, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }));

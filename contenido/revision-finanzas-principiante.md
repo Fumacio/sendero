@@ -29,15 +29,19 @@ Explicación: Un ingreso es dinero que entra. El alquiler, el supermercado y el 
 
 Pista: ¿Cuál de estos movimientos suma plata a tu bolsillo?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, clasificar*
 
-**2. Un ingreso variable es el que llega todos los meses por el mismo monto.**
+**2. Clasificá cada ingreso: ¿es fijo o variable?**
 
-Respuesta: **Falso**
+- El sueldo de un empleo: **Fijo**
+- El alquiler que te paga un inquilino: **Fijo**
+- Las ventas de un emprendimiento: **Variable**
+- Las horas extra: **Variable**
+- Las propinas: **Variable**
 
-Explicación: Ese es un ingreso fijo, como el sueldo. Un ingreso variable cambia de un mes a otro, como las ventas o las horas extra.
+Explicación: Los fijos llegan todos los meses por un monto parecido. Los variables cambian de un mes a otro.
 
-Pista: Variable es lo que cambia.
+Pista: ¿Cuáles llegan siempre por el mismo monto?
 
 #### Tarjeta: Lo que sale: gastos
 
@@ -47,7 +51,7 @@ Para ordenar tu plata, primero tenés que saber cuánto gastás. Y casi nadie lo
 
 > **Idea clave:** pagar con tarjeta o con el celular no hace que un gasto sea menos gasto. Cuenta igual.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **3. Uní cada movimiento de dinero con su tipo.**
 
@@ -110,15 +114,15 @@ Si es **negativo**, gastaste más de lo que entró, y esa diferencia salió de a
 
 Un mes negativo puede pasar. Varios seguidos son una señal de que algo hay que cambiar.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, hacer la cuenta*
 
-**7. Con ingresos de $600.000 y gastos de $650.000, te faltan $50.000.**
+**7. Este mes cobraste $600.000 y gastaste $650.000. ¿Cuánto te faltó para cubrir los gastos?**
 
-Respuesta: **Verdadero**
+Respuesta: **50000** $
 
-Explicación: Los gastos superan a los ingresos por $650.000 − $600.000 = $50.000: el saldo es negativo.
+Explicación: Los gastos superan a los ingresos: $650.000 − $600.000 = $50.000. El saldo es negativo.
 
-Pista: ¿Qué es más grande, lo que entra o lo que sale?
+Pista: Restá lo que entró a lo que salió.
 
 *Ejercicio, elegir*
 
@@ -183,17 +187,17 @@ Explicación: Los ingresos se suman: $700.000 + $150.000 = $850.000.
 
 Pista: Todo lo que entra se suma.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**5. Si cobrás $1.000.000 y gastás $940.000, tu saldo es de $60.000.**
+**5. Cobrás $1.000.000 y gastás $940.000. ¿Cuál es tu saldo?**
 
-Respuesta: **Verdadero**
+Respuesta: **60000** $
 
-Explicación: $1.000.000 − $940.000 = $60.000. Es un saldo positivo: te sobró plata.
+Explicación: El saldo es ingresos menos gastos: $1.000.000 − $940.000 = $60.000.
 
 Pista: Restá los gastos a los ingresos.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **6. Uní cada mes con su saldo.**
 
@@ -218,15 +222,17 @@ Explicación: Los gastos chicos se olvidan fácil, pero se repiten y suman. Si n
 
 Pista: Pensá en lo que dice la tarjeta de los gastos.
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**8. Si el saldo es negativo, la diferencia salió de algún lado, como tus ahorros o la tarjeta.**
+**8. Tu saldo del mes fue negativo. ¿De dónde pudo salir la plata que faltó?**
 
-Respuesta: **Verdadero**
+- **[correcta]** De tus ahorros o de una deuda, como la tarjeta.
+- De ningún lado: un saldo negativo no se paga.
+- Del sueldo del mes pasado, sin ningún costo.
 
-Explicación: La plata que faltó tuvo que salir de algún lado: de lo que tenías guardado o de una deuda.
+Explicación: Si gastaste más de lo que entró, la diferencia salió de tus ahorros o de una deuda, y la deuda se paga con intereses.
 
-Pista: Gastaste más de lo que entró. ¿Con qué se pagó?
+Pista: Lo que falta se cubre con algo.
 
 ### fi1-02 · Tipos de gastos
 
@@ -270,15 +276,20 @@ Los **gastos variables** cambian de un mes a otro: el supermercado, la nafta, la
 
 Para estimarlos, mirá lo que gastaste en los últimos tres meses y sacá el promedio: sumás los tres y dividís por 3. Si en el supermercado gastaste $180.000, $210.000 y $195.000, el promedio es de $195.000 por mes.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, clasificar*
 
-**3. La nafta es un gasto variable.**
+**3. Clasificá cada gasto: ¿es fijo o variable?**
 
-Respuesta: **Verdadero**
+- Las expensas: **Fijo**
+- La cuota del colegio: **Fijo**
+- El plan del celular: **Fijo**
+- La nafta: **Variable**
+- El supermercado: **Variable**
+- Los regalos: **Variable**
 
-Explicación: Lo que gastás en nafta depende de cuánto uses el auto y de los precios: cambia de un mes a otro.
+Explicación: Los fijos se repiten todos los meses por un monto parecido. Los variables cambian de un mes a otro.
 
-Pista: ¿Gastás lo mismo en nafta todos los meses?
+Pista: ¿Cuáles pagás siempre por el mismo monto?
 
 *Ejercicio, completar*
 
@@ -300,18 +311,15 @@ Ejemplo: un café de $2.500 cada día hábil, unos 22 por mes, suma $55.000 por 
 
 No se trata de prohibirte el café, sino de saber cuánto te cuesta y decidir si vale la pena.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **5. Comprás una gaseosa de $1.800 cinco días por semana. ¿Cuánto gastás en 4 semanas?**
 
-- **[correcta]** $36.000
-- $9.000
-- $7.200
-- $1.800
+Respuesta: **36000** $
 
-Explicación: En una semana son $1.800 × 5 = $9.000, y en 4 semanas, $36.000.
+Explicación: $1.800 × 5 días = $9.000 por semana, y $9.000 × 4 semanas = $36.000.
 
-Pista: Primero calculá una semana.
+Pista: Primero calculá la semana.
 
 *Ejercicio, verdadero o falso*
 
@@ -360,15 +368,18 @@ Pista: Lo primero es anotar.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**1. Las expensas son un gasto fijo.**
+**1. ¿Cuál de estos gastos se repite todos los meses por un monto parecido?**
 
-Respuesta: **Verdadero**
+- **[correcta]** La cuota del gimnasio.
+- Un arreglo de la heladera.
+- Un regalo de casamiento.
+- Una multa de tránsito.
 
-Explicación: Se pagan todos los meses por un monto parecido, como el alquiler.
+Explicación: La cuota del gimnasio es un gasto fijo: se paga todos los meses. Los otros aparecen de vez en cuando.
 
-Pista: ¿Se repiten todos los meses?
+Pista: Buscá el que pagás todos los meses.
 
 *Alternativo, elegir*
 
@@ -396,7 +407,7 @@ Explicación: En una semana son $9.000 × 2 = $18.000, y en 4 semanas, $72.000.
 
 Pista: Primero calculá una semana.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada gasto con su tipo.**
 
@@ -420,13 +431,13 @@ Explicación: Un gasto fijo que dejás se ahorra todos los meses: $6.000 × 12 =
 
 Pista: Un año tiene 12 meses.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**6. Si gastás $3.000 por día en café, en 30 días gastás $90.000.**
+**6. Gastás $3.000 por día en café. ¿Cuánto gastás en 30 días?**
 
-Respuesta: **Verdadero**
+Respuesta: **90000** $
 
-Explicación: $3.000 × 30 = $90.000. Un gasto chico de todos los días termina siendo un gasto grande en el mes.
+Explicación: $3.000 × 30 días = $90.000. Un gasto chico de todos los días suma mucho en el mes.
 
 Pista: Multiplicá por los días.
 
@@ -476,15 +487,20 @@ Explicación: La luz es un servicio básico. Las otras tres son deseos: lindos, 
 
 Pista: ¿Sin cuál no podrías vivir bien?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, clasificar*
 
-**2. Si algo es una necesidad, cualquier versión de eso también lo es.**
+**2. Clasificá cada gasto: ¿es una necesidad o un deseo?**
 
-Respuesta: **Falso**
+- La comida del supermercado: **Necesidad**
+- Pagar el agua y la luz: **Necesidad**
+- El boleto para ir a trabajar: **Necesidad**
+- Comer afuera todos los días: **Deseo**
+- El celular más nuevo: **Deseo**
+- Otra plataforma de series: **Deseo**
 
-Explicación: Comer es una necesidad, pero comer afuera todos los días es un deseo. Dentro de una necesidad hay versiones que son deseos.
+Explicación: Comer es una necesidad; comer afuera todos los días, no. Dentro de una necesidad también hay deseos.
 
-Pista: Pensá en el ejemplo del celular.
+Pista: ¿Sin cuáles no podrías vivir o trabajar bien?
 
 #### Tarjeta: Deseos
 
@@ -540,15 +556,17 @@ Explicación: Primero aparece el deseo, después esperás, y recién ahí decid�
 
 Pista: Lo que da nombre a la regla es la espera.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**6. La regla de las 48 horas sirve para evitar compras por impulso.**
+**6. ¿Para qué sirve la regla de las 48 horas?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Para evitar las compras por impulso.
+- Para conseguir mejores precios.
+- Para pagar en cuotas sin interés.
 
-Explicación: Esperar dos días deja pasar el impulso: si lo seguís queriendo, lo comprás con un plan.
+Explicación: Al esperar dos días, muchas compras por impulso pierden el encanto. Si todavía lo querés, lo comprás con la cabeza fría.
 
-Pista: ¿Qué pasa con las ganas después de dos días?
+Pista: Pensá en las compras que no tenías planeadas.
 
 #### Tarjeta: Cuántas horas de trabajo cuesta
 
@@ -558,18 +576,15 @@ Si cobrás $960.000 y trabajás 160 horas por mes, ganás $6.000 por hora. Enton
 
 Visto así, es más fácil decidir si algo vale la pena.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **7. Ganás $5.000 por hora. ¿Cuántas horas de trabajo cuesta una campera de $60.000?**
 
-- **[correcta]** 12 horas.
-- 6 horas.
-- 30 horas.
-- 120 horas.
+Respuesta: **12**
 
-Explicación: Dividís el precio por lo que ganás por hora: $60.000 ÷ $5.000 = 12 horas.
+Explicación: $60.000 ÷ $5.000 = 12 horas de trabajo.
 
-Pista: Dividí el precio por lo que ganás en una hora.
+Pista: Dividí el precio por lo que ganás por hora.
 
 *Ejercicio, completar*
 
@@ -585,15 +600,18 @@ Pista: Dividí el sueldo por las horas.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**1. Los remedios que te recetaron son una necesidad.**
+**1. ¿Cuál de estas compras es una necesidad?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Los remedios que te recetaron.
+- Unos auriculares nuevos.
+- Una entrada para un recital.
+- Un perfume importado.
 
-Explicación: La salud es una necesidad básica: los remedios recetados no son un gusto.
+Explicación: La salud es una necesidad. Los auriculares, el recital y el perfume son deseos.
 
-Pista: ¿Podrías dejarlos sin que pase nada?
+Pista: ¿Sin cuál no podrías estar bien?
 
 *Alternativo, elegir*
 
@@ -621,17 +639,17 @@ Explicación: $40.000 ÷ $8.000 = 5 horas de trabajo.
 
 Pista: Dividí el precio por lo que ganás por hora.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**4. Si cobrás $1.200.000 por mes y trabajás 200 horas, ganás $6.000 por hora.**
+**4. Cobrás $1.200.000 por mes y trabajás 200 horas. ¿Cuánto ganás por hora?**
 
-Respuesta: **Verdadero**
+Respuesta: **6000** $
 
-Explicación: $1.200.000 ÷ 200 = $6.000 por hora.
+Explicación: $1.200.000 ÷ 200 horas = $6.000 por hora.
 
-Pista: Dividí el sueldo por las horas.
+Pista: Dividí lo que cobrás por las horas.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **5. Uní cada compra con las horas de trabajo que cuesta, si ganás $4.000 por hora.**
 
@@ -774,13 +792,13 @@ Explicación: El 10 % es multiplicar por 10 y dividir por 100: $750.000 × 10 ÷
 
 Pista: El 10 % es la décima parte.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, hacer la cuenta*
 
-**6. El 5 % de $800.000 es $40.000.**
+**6. ¿Cuánto es el 5 % de $800.000?**
 
-Respuesta: **Verdadero**
+Respuesta: **40000** $
 
-Explicación: $800.000 × 5 ÷ 100 = $40.000.
+Explicación: Multiplicás el ingreso por el porcentaje y dividís por 100: $800.000 × 5 ÷ 100 = $40.000.
 
 Pista: Multiplicá por 5 y dividí por 100.
 
@@ -807,27 +825,33 @@ Explicación: Cubrir la diferencia con la tarjeta todos los meses no la resuelve
 
 Pista: Tres de las opciones son caminos de la tarjeta.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, clasificar*
 
-**8. Con ingresos de $700.000, gastos fijos de $450.000 y un ahorro de $70.000, te quedan $180.000 para gastos variables.**
+**8. Tu presupuesto no cierra. Clasificá cada idea: ¿conviene o no conviene?**
 
-Respuesta: **Verdadero**
+- Pedir menos delivery: **Conviene**
+- Pasarte a un plan de celular más barato: **Conviene**
+- Vender algo que no usás: **Conviene**
+- Cubrir la diferencia todos los meses con la tarjeta: **No conviene**
+- Sacar un préstamo cada mes para llegar: **No conviene**
 
-Explicación: $700.000 − $450.000 − $70.000 = $180.000.
+Explicación: Bajar gastos y sumar ingresos son caminos que conviene combinar. Tapar la diferencia con deuda todos los meses la hace crecer.
 
-Pista: Restá los fijos y el ahorro a los ingresos.
+Pista: ¿Cuáles agregan una deuda?
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**1. En el presupuesto, conviene separar el ahorro antes que los gastos variables.**
+**1. ¿Por qué conviene separar el ahorro antes que los gastos variables?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Porque si lo dejás para el final, casi nunca sobra.
+- Porque el banco lo pide.
+- Porque los gastos variables no se pueden planear.
 
-Explicación: Si el ahorro queda para el final, casi nunca sobra. Separarlo antes lo convierte en un gasto más del plan.
+Explicación: El ahorro va antes que los variables porque, si esperás a ver qué sobra, casi siempre se gasta todo.
 
-Pista: Revisá la tarjeta de los cuatro pasos.
+Pista: Pensá qué pasa con lo que queda para el final.
 
 *Alternativo, elegir*
 
@@ -854,7 +878,7 @@ Explicación: $1.000.000 − $500.000 − $100.000 = $400.000.
 
 Pista: Restá las dos cosas.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada camino con un ejemplo, para cuando el presupuesto no cierra.**
 
@@ -889,15 +913,15 @@ Explicación: $600.000 − $350.000 − $60.000 = $190.000.
 
 Pista: Restá los fijos y el ahorro.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**7. Un presupuesto se puede armar en una hoja de papel.**
+**7. Querés ahorrar el 15 % de un ingreso de $600.000. ¿Cuánto apartás por mes?**
 
-Respuesta: **Verdadero**
+Respuesta: **90000** $
 
-Explicación: Alcanza con una hoja, una planilla o una app. Lo importante es hacerlo y revisarlo.
+Explicación: $600.000 × 15 ÷ 100 = $90.000.
 
-Pista: Revisá la primera tarjeta.
+Pista: Multiplicá por 15 y dividí por 100.
 
 *Alternativo, completar*
 
@@ -938,15 +962,19 @@ Explicación: La mitad del ingreso, el 50 %, va para necesidades. El 30 % es par
 
 Pista: Es la parte más grande.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, clasificar*
 
-**2. En la regla 50/30/20, el 30 % es para el ahorro.**
+**2. Clasificá cada gasto según la regla 50/30/20.**
 
-Respuesta: **Falso**
+- La luz y el gas: **Necesidades**
+- El colectivo para ir a trabajar: **Necesidades**
+- Un viaje de fin de semana: **Deseos**
+- Una campera de marca: **Deseos**
+- Lo que guardás cada mes en una cuenta de ahorro: **Ahorro**
 
-Explicación: El 30 % es para deseos. El ahorro es el 20 %.
+Explicación: Los servicios y el viaje al trabajo son necesidades; el viaje de fin de semana y la ropa de marca, deseos; lo que guardás es ahorro.
 
-Pista: Revisá el orden: necesidades, deseos, ahorro.
+Pista: ¿Sin cuáles no podrías vivir o trabajar bien?
 
 #### Tarjeta: Calcular cada parte
 
@@ -958,20 +986,17 @@ Con un ingreso de $1.000.000, la regla queda así:
 
 Para calcular cada parte, multiplicás el ingreso por el porcentaje y dividís por 100. Las tres partes siempre suman el ingreso completo.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **3. Tu ingreso es de $800.000. Según la regla 50/30/20, ¿cuánto va para ahorro?**
 
-- **[correcta]** $160.000
-- $240.000
-- $400.000
-- $200.000
+Respuesta: **160000** $
 
 Explicación: El ahorro es el 20 %: $800.000 × 20 ÷ 100 = $160.000.
 
-Pista: El ahorro es el 20 %.
+Pista: El ahorro es la parte del 20 %.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **4. Uní cada parte con su monto, para un ingreso de $600.000.**
 
@@ -991,15 +1016,17 @@ Lo importante es que el ahorro no quede en cero y que sepas a dónde va cada par
 
 Con el tiempo, si tus ingresos suben, intentá acercarte de a poco al 50/30/20.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**5. Si tus necesidades ocupan el 60 % de tu ingreso, ya no tiene sentido hacer un presupuesto.**
+**5. Tus necesidades ya ocupan el 60 % de tu ingreso. ¿Qué conviene hacer?**
 
-Respuesta: **Falso**
+- **[correcta]** Ajustar las otras partes, por ejemplo a un 60/25/15.
+- Dejar de hacer el presupuesto.
+- Dejar el ahorro en cero hasta que cobres más.
 
-Explicación: Se ajustan las proporciones, por ejemplo a un 60/25/15. Lo importante es que el ahorro no quede en cero.
+Explicación: La regla es un punto de partida: si las necesidades pesan más, ajustás las otras partes sin dejar el ahorro en cero.
 
-Pista: Revisá la tarjeta.
+Pista: Revisá la tarjeta de adaptar la regla.
 
 *Ejercicio, elegir*
 
@@ -1060,15 +1087,15 @@ Explicación: Necesidades es el 50 %, la mitad: $350.000.
 
 Pista: Es la mitad del ingreso.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**2. Con un ingreso de $500.000, el 30 % para deseos es de $150.000.**
+**2. Con un ingreso de $500.000, ¿cuánto va para deseos según la regla 50/30/20?**
 
-Respuesta: **Verdadero**
+Respuesta: **150000** $
 
-Explicación: $500.000 × 30 ÷ 100 = $150.000.
+Explicación: Los deseos son el 30 %: $500.000 × 30 ÷ 100 = $150.000.
 
-Pista: Multiplicá por 30 y dividí por 100.
+Pista: Los deseos son la parte del 30 %.
 
 *Alternativo, completar*
 
@@ -1095,7 +1122,7 @@ Explicación: La vivienda es una necesidad básica: el alquiler va en el 50 %.
 
 Pista: ¿Podrías vivir sin vivienda?
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **5. Uní cada gasto con la parte de la regla donde va.**
 
@@ -1156,15 +1183,17 @@ Podés hacerlo en una libreta, en una planilla o en una app. Muchos bancos y bil
 
 El mejor método es el que vas a sostener: si anotar todo el día te cansa, hacelo una vez por día, a la noche.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**1. Los gastos en efectivo también hay que anotarlos.**
+**1. ¿Qué gastos hay que anotar a mano, porque no aparecen en el banco ni en la billetera virtual?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Los que pagás en efectivo.
+- Los que pagás con débito.
+- Los que pagás con la tarjeta de crédito.
 
-Explicación: El banco no ve lo que pagás en efectivo: si no lo anotás, desaparece de tus cuentas.
+Explicación: El banco y la billetera muestran los pagos con débito, crédito o QR. El efectivo no deja rastro: hay que anotarlo.
 
-Pista: ¿Quién registra lo que pagás en efectivo?
+Pista: ¿Qué pago no pasa por ninguna cuenta?
 
 *Ejercicio, elegir*
 
@@ -1200,15 +1229,20 @@ Explicación: $80.000 + $65.000 + $55.000 = $200.000.
 
 Pista: Sumá los tres gastos.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, clasificar*
 
-**4. Una categoría como “varios” que crece todos los meses puede esconder gastos hormiga.**
+**4. Clasificá cada gasto en su categoría.**
 
-Respuesta: **Verdadero**
+- El supermercado: **Comida**
+- La verdulería: **Comida**
+- La carga de la tarjeta del colectivo: **Transporte**
+- La nafta: **Transporte**
+- Una entrada al cine: **Salidas**
+- Una cena con amigos: **Salidas**
 
-Explicación: Los gastos chicos que no sabés dónde poner terminan en “varios”. Si crece, conviene mirarla de cerca.
+Explicación: Agrupar los gastos en categorías muestra en qué se va la plata. Si una categoría como “varios” crece, puede esconder gastos hormiga.
 
-Pista: Revisá la tarjeta de las categorías.
+Pista: ¿Para qué sirve cada gasto?
 
 #### Tarjeta: Planeado contra real
 
@@ -1232,18 +1266,15 @@ Explicación: Desvío = real − planeado: $62.000 − $50.000 = $12.000.
 
 Pista: Restá lo planeado a lo real.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **6. En supermercado planeaste $200.000 y gastaste $230.000. ¿En qué porcentaje te pasaste?**
 
-- **[correcta]** 15 %
-- 30 %
-- 23 %
-- 13 %
+Respuesta: **15** %
 
-Explicación: Te pasaste $30.000, que sobre los $200.000 planeados es el 15 %: $30.000 ÷ $200.000 × 100.
+Explicación: El desvío es $230.000 − $200.000 = $30.000, y $30.000 sobre $200.000 es el 15 %.
 
-Pista: Dividí el desvío por lo planeado.
+Pista: Dividí el desvío por lo planeado y multiplicá por 100.
 
 #### Tarjeta: Ajustar sin culpa
 
@@ -1294,17 +1325,17 @@ Explicación: Registrar es anotar cada gasto: cuánto fue y en qué. Con eso des
 
 Pista: Revisá la primera tarjeta.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**2. Si planeaste $40.000 en salidas y gastaste $50.000, te desviaste $10.000.**
+**2. En salidas planeaste $40.000 y gastaste $50.000. ¿De cuánto fue el desvío?**
 
-Respuesta: **Verdadero**
+Respuesta: **10000** $
 
-Explicación: Desvío = real − planeado: $50.000 − $40.000 = $10.000.
+Explicación: Desvío = gasto real − gasto planeado: $50.000 − $40.000 = $10.000.
 
 Pista: Restá lo planeado a lo real.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **3. Uní cada categoría con su desvío.**
 
@@ -1405,15 +1436,20 @@ Explicación: Si no hay plata guardada, el imprevisto se paga con la tarjeta o c
 
 Pista: Revisá la última línea de la tarjeta.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, clasificar*
 
-**2. El ahorro sirve solo para comprar cosas caras.**
+**2. Clasificá cada uso del ahorro: ¿es un imprevisto o una meta?**
 
-Respuesta: **Falso**
+- Un arreglo urgente del auto: **Imprevisto**
+- Un problema de salud: **Imprevisto**
+- Quedarte sin trabajo: **Imprevisto**
+- Un viaje en vacaciones: **Meta**
+- Una computadora nueva: **Meta**
+- Un curso que querés hacer: **Meta**
 
-Explicación: También sirve para los imprevistos y para tener tranquilidad, no solo para las metas.
+Explicación: El ahorro sirve para los imprevistos, que no se eligen, y para las metas, que sí se planean. Y en los dos casos te da tranquilidad.
 
-Pista: La tarjeta nombra tres usos.
+Pista: ¿Cuáles aparecen sin que los elijas?
 
 #### Tarjeta: Pagate primero
 
@@ -1468,15 +1504,17 @@ Explicación: Si la transferencia sale sola, el ahorro pasa todos los meses, aun
 
 Pista: Pensá en qué cosas fallan cuando hay que hacerlo a mano.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**6. Tener el ahorro en una cuenta separada ayuda a no gastarlo.**
+**6. ¿Qué ayuda a no gastar el ahorro sin darte cuenta?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Tenerlo en una cuenta separada de la del día a día.
+- Tenerlo en la misma cuenta con la que pagás todo.
+- Llevarlo siempre en la billetera.
 
-Explicación: Si el ahorro no está mezclado con la plata del día a día, no lo usás sin darte cuenta.
+Explicación: Si el ahorro está en otra cuenta, no lo ves mezclado con la plata del día a día. Lo que no ves, es más difícil de gastar.
 
-Pista: Revisá la última línea de la tarjeta.
+Pista: Pensá en lo que no ves todos los días.
 
 #### Tarjeta: Empezar con poco
 
@@ -1486,14 +1524,11 @@ Con un ingreso de $800.000, el 5 % son $40.000 por mes. En un año, sin contar i
 
 Un truco: cada vez que te aumenten el sueldo, sumá al ahorro una parte del aumento.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **7. Ahorrás $25.000 por mes. ¿Cuánto juntás en un año, sin contar intereses?**
 
-- **[correcta]** $300.000
-- $250.000
-- $25.000
-- $3.000.000
+Respuesta: **300000** $
 
 Explicación: $25.000 × 12 meses = $300.000.
 
@@ -1513,15 +1548,17 @@ Pista: Multiplicá por 5 y dividí por 100.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**1. Pagate primero significa separar el ahorro el mismo día que cobrás.**
+**1. ¿Cuándo separás el ahorro con el método pagate primero?**
 
-Respuesta: **Verdadero**
+- **[correcta]** El mismo día que cobrás, antes de gastar.
+- A fin de mes, con lo que sobra.
+- Cuando aparece un imprevisto.
 
-Explicación: El ahorro se separa antes de gastar en nada más. Así no depende de lo que sobre.
+Explicación: Pagate primero cambia el orden: separás el ahorro apenas cobrás y vivís con lo que queda.
 
-Pista: Primero te pagás a vos.
+Pista: El nombre lo dice: primero vos.
 
 *Alternativo, elegir*
 
@@ -1548,7 +1585,7 @@ Explicación: $30.000 × 6 = $180.000. $360.000 sería un año.
 
 Pista: Multiplicá por 6.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada porcentaje de ahorro con su monto, para un ingreso de $900.000.**
 
@@ -1583,15 +1620,15 @@ Explicación: Si sumás una parte del aumento al ahorro, ahorrás más sin senti
 
 Pista: Revisá el truco de la última tarjeta.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**7. Si ahorrás $50.000 por mes, en un año juntás $500.000, sin contar intereses.**
+**7. Ahorrás $50.000 por mes. ¿Cuánto juntás en un año, sin contar intereses?**
 
-Respuesta: **Falso**
+Respuesta: **600000** $
 
-Explicación: En un año son $50.000 × 12 = $600.000, no $500.000.
+Explicación: $50.000 × 12 meses = $600.000.
 
-Pista: Un año tiene 12 meses, no 10.
+Pista: Multiplicá por 12.
 
 *Alternativo, ordenar*
 
@@ -1630,15 +1667,20 @@ Explicación: La heladera rota es urgente, necesaria e inesperada: una emergenci
 
 Pista: ¿Cuál no podés postergar?
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, clasificar*
 
-**2. El fondo de emergencia sirve para aprovechar ofertas.**
+**2. Clasificá cada gasto: ¿es para el fondo de emergencia o no?**
 
-Respuesta: **Falso**
+- Te quedaste sin trabajo: **Emergencia**
+- Se rompió el calefón en invierno: **Emergencia**
+- Un tratamiento médico urgente: **Emergencia**
+- Una oferta de zapatillas: **No es emergencia**
+- Las vacaciones de verano: **No es emergencia**
+- El celular nuevo que salió: **No es emergencia**
 
-Explicación: Es solo para imprevistos. Una oferta puede esperar o planearse con otra meta de ahorro.
+Explicación: El fondo es solo para lo urgente, necesario e inesperado. Las ofertas, las vacaciones y el celular nuevo se planean con otras metas.
 
-Pista: Revisá para qué no es.
+Pista: ¿Cuáles no podías prever?
 
 #### Tarjeta: ¿Cuánto tiene que tener?
 
@@ -1661,15 +1703,15 @@ Explicación: $500.000 × 3 = $1.500.000. $3.000.000 serían 6 meses.
 
 Pista: Multiplicá los gastos de un mes por 3.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, hacer la cuenta*
 
-**4. Con gastos esenciales de $700.000 por mes, 6 meses de fondo son $4.200.000.**
+**4. Tus gastos esenciales son de $700.000 por mes. ¿Cuánto son 6 meses de fondo de emergencia?**
 
-Respuesta: **Verdadero**
+Respuesta: **4.2e+06** $
 
-Explicación: $700.000 × 6 = $4.200.000.
+Explicación: $700.000 × 6 meses = $4.200.000.
 
-Pista: Multiplicá por 6.
+Pista: Multiplicá los gastos del mes por 6.
 
 #### Tarjeta: Dónde guardarlo
 
@@ -1741,15 +1783,17 @@ Pista: Para usarlo, primero tiene que existir.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**1. El fondo de emergencia se calcula sobre tus gastos esenciales, sin contar los deseos.**
+**1. ¿Sobre qué gastos se calcula el fondo de emergencia?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Sobre tus gastos esenciales, sin los deseos.
+- Sobre todo lo que gastaste el mes más caro.
+- Sobre tu sueldo de un año.
 
-Explicación: En una emergencia recortás los deseos: el fondo tiene que cubrir lo que necesitás para vivir.
+Explicación: El fondo tiene que cubrir lo que necesitás para vivir. Los deseos se pueden cortar en una emergencia.
 
-Pista: Revisá la tarjeta de cuánto juntar.
+Pista: ¿Qué necesitás sí o sí para vivir?
 
 *Alternativo, elegir*
 
@@ -1776,7 +1820,7 @@ Explicación: $1.200.000 ÷ $100.000 = 12 meses.
 
 Pista: Dividí el fondo por tu ahorro mensual.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada situación con lo que es.**
 
@@ -1811,15 +1855,15 @@ Explicación: El fondo tiene que estar listo para la próxima emergencia: se vue
 
 Pista: Revisá la última tarjeta.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**7. Si tus gastos esenciales son de $800.000, 3 meses de fondo son $2.400.000.**
+**7. Usaste $300.000 del fondo y ahorrás $60.000 por mes. ¿En cuántos meses lo reponés?**
 
-Respuesta: **Verdadero**
+Respuesta: **5**
 
-Explicación: $800.000 × 3 = $2.400.000.
+Explicación: $300.000 ÷ $60.000 = 5 meses.
 
-Pista: Multiplicá por 3.
+Pista: Dividí lo que usaste por lo que ahorrás por mes.
 
 *Alternativo, elegir*
 
@@ -1859,15 +1903,17 @@ Explicación: Es la única con un monto y una fecha. Las otras son buenas intenc
 
 Pista: Buscá la que tiene monto y fecha.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**2. Una meta de ahorro necesita un monto y una fecha.**
+**2. A la frase “quiero juntar $600.000 para una bici” le falta algo para ser una meta. ¿Qué le falta?**
 
-Respuesta: **Verdadero**
+- **[correcta]** La fecha.
+- El monto.
+- El nombre del banco.
 
-Explicación: Con esos dos datos podés calcular cuánto ahorrar por mes y medir si vas bien.
+Explicación: Una meta tiene monto y fecha. Esta tiene el monto, $600.000, pero no dice para cuándo.
 
-Pista: Revisá la tarjeta.
+Pista: Ya tiene un número.
 
 #### Tarjeta: Cuánto ahorrar por mes
 
@@ -1879,18 +1925,15 @@ Si querés juntar $900.000 en 6 meses, necesitás ahorrar $150.000 por mes.
 
 Si la inflación es alta, el precio de lo que querés comprar probablemente suba antes de la fecha: conviene sumarle un margen a la meta, o guardar el ahorro en algo que rinda.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **3. Querés juntar $480.000 en 8 meses. ¿Cuánto tenés que ahorrar por mes?**
 
-- **[correcta]** $60.000
-- $48.000
-- $80.000
-- $3.840.000
+Respuesta: **60000** $
 
-Explicación: $480.000 ÷ 8 = $60.000 por mes.
+Explicación: Ahorro por mes = monto ÷ meses: $480.000 ÷ 8 = $60.000.
 
-Pista: Dividí la meta por los meses.
+Pista: Dividí el monto por los meses.
 
 *Ejercicio, completar*
 
@@ -1914,7 +1957,7 @@ Es normal tener más de una meta: el fondo de emergencia, un viaje, cambiar el c
 
 Una regla útil: primero el fondo de emergencia, después las demás metas.
 
-*Ejercicio, unir pares*
+*Ejercicio, unir con flechas*
 
 **5. Uní cada meta con su plazo.**
 
@@ -1976,15 +2019,17 @@ Pista: Lo primero es que la meta sea concreta.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**1. Para juntar $300.000 en 5 meses tenés que ahorrar $60.000 por mes.**
+**1. ¿Cuál de estas metas tiene monto y fecha?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Juntar $400.000 para un curso en agosto.
+- Juntar plata para un curso.
+- Hacer un curso algún día.
 
-Explicación: $300.000 ÷ 5 = $60.000 por mes.
+Explicación: Solo la primera dice cuánto, $400.000, y para cuándo, agosto. Con eso podés calcular cuánto ahorrar por mes.
 
-Pista: Dividí la meta por los meses.
+Pista: Buscá un número y un mes.
 
 *Alternativo, elegir*
 
@@ -2024,7 +2069,7 @@ Explicación: Una meta se ajusta: con más ahorro, más tiempo o un monto más c
 
 Pista: Revisá la última tarjeta.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **5. Uní cada meta con su ahorro por mes.**
 
@@ -2046,18 +2091,15 @@ Explicación: Lo que querés comprar probablemente suba antes de la fecha: con u
 
 Pista: Revisá el final de la tarjeta del ahorro por mes.
 
-*Alternativo, elegir*
+*Alternativo, hacer la cuenta*
 
 **7. Querés juntar $900.000 y podés ahorrar $75.000 por mes. ¿Cuántos meses tardás?**
 
-- **[correcta]** 12 meses.
-- 9 meses.
-- 75 meses.
-- 15 meses.
+Respuesta: **12**
 
 Explicación: $900.000 ÷ $75.000 = 12 meses.
 
-Pista: Dividí la meta por el ahorro mensual.
+Pista: Dividí la meta por lo que ahorrás por mes.
 
 *Alternativo, completar*
 
@@ -2083,15 +2125,17 @@ El **interés** es el precio del dinero en el tiempo. Si pedís prestado, pagás
 
 El interés se expresa con una **tasa**: un porcentaje por período, por mes o por año. Una tasa del 3 % mensual significa que por cada $100 se pagan $3 por mes.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**1. Cuando pedís un préstamo, el interés es lo que pagás por usar esa plata.**
+**1. Pedís un préstamo. ¿Qué es el interés?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Lo que pagás por usar plata que no es tuya.
+- La plata que te prestan.
+- Un descuento por pagar antes.
 
-Explicación: El interés es el precio de usar plata ajena. Cuando ahorrás pasa al revés: el interés lo cobrás vos.
+Explicación: El interés es el precio del dinero en el tiempo: si pedís prestado, lo pagás; si ahorrás, lo cobrás.
 
-Pista: Revisá la primera tarjeta.
+Pista: Es un precio.
 
 *Ejercicio, elegir*
 
@@ -2126,18 +2170,15 @@ Explicación: Cada mes se paga el 3 % de $100.000, que son $3.000. En 4 meses: $
 
 Pista: Calculá un mes y multiplicá por 4.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **4. Pedís $50.000 al 10 % mensual de interés simple durante 2 meses. ¿Cuánto devolvés en total?**
 
-- **[correcta]** $60.000
-- $10.000
-- $55.000
-- $100.000
+Respuesta: **60000** $
 
-Explicación: El interés es $5.000 por mes, $10.000 en dos meses. Sumado al capital: $60.000.
+Explicación: El interés es $50.000 × 0,10 × 2 = $10.000. En total devolvés $50.000 + $10.000 = $60.000.
 
-Pista: Al final devolvés el capital más el interés.
+Pista: Calculá el interés y sumale el capital.
 
 #### Tarjeta: Interés compuesto
 
@@ -2164,15 +2205,17 @@ Explicación: Mes 1: $200.000 + $20.000 = $220.000. Mes 2: $220.000 + $22.000 = 
 
 Pista: El segundo mes, el interés se calcula sobre $220.000.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**6. En el interés compuesto, el interés de cada mes se calcula también sobre los intereses anteriores.**
+**6. ¿Qué tiene de especial el interés compuesto?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Que el interés de cada mes se calcula también sobre los intereses anteriores.
+- Que el interés se calcula siempre sobre el capital inicial.
+- Que nunca cambia el saldo.
 
-Explicación: Los intereses se suman al capital, y el mes siguiente generan su propio interés: interés sobre interés.
+Explicación: En el compuesto, cada mes el interés se suma al capital: es interés sobre interés. El que se calcula siempre sobre el capital inicial es el simple.
 
-Pista: Revisá la tarjeta del interés compuesto.
+Pista: Es interés sobre interés.
 
 #### Tarjeta: A favor o en contra
 
@@ -2207,15 +2250,15 @@ Pista: Revisá la idea clave de la tarjeta.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**1. El interés simple de $300.000 al 2 % mensual durante 5 meses es de $30.000.**
+**1. ¿Cuál es el interés simple de $300.000 al 2 % mensual durante 5 meses?**
 
-Respuesta: **Verdadero**
+Respuesta: **30000** $
 
-Explicación: Cada mes son $6.000, el 2 % de $300.000. En 5 meses, $30.000.
+Explicación: Interés = capital × tasa × tiempo: $300.000 × 0,02 × 5 = $30.000.
 
-Pista: Calculá un mes y multiplicá por 5.
+Pista: El 2 % es 0,02.
 
 *Alternativo, elegir*
 
@@ -2242,7 +2285,7 @@ Explicación: Devolvés el capital más el interés: $80.000 + $16.000 = $96.000
 
 Pista: Sumá el interés al capital.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada caso con su interés simple.**
 
@@ -2277,15 +2320,17 @@ Explicación: Mes 1: $55.000. Mes 2: $55.000 + $5.500 = $60.500. Con interés si
 
 Pista: El segundo mes, el interés se calcula sobre $55.000.
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**7. Una tasa del 3 % mensual significa que por cada $100 pagás $3 por mes.**
+**7. Por el interés compuesto, ¿qué deuda conviene cancelar primero?**
 
-Respuesta: **Verdadero**
+- **[correcta]** El saldo impago de la tarjeta, que tiene una tasa alta.
+- Una deuda sin interés con un familiar.
+- Una compra en cuotas sin interés.
 
-Explicación: El 3 % de $100 es $3.
+Explicación: Una deuda con tasa alta crece sola si no la pagás: los intereses se suman a lo que debés.
 
-Pista: Por ciento es “por cada cien”.
+Pista: ¿Cuál tiene la tasa más alta?
 
 *Alternativo, ordenar*
 
@@ -2344,28 +2389,27 @@ Si pagás el mínimo, no te atrasás, pero el resto queda como deuda y genera in
 
 Ejemplo: tu resumen es de $400.000 y el mínimo, de $40.000. Si pagás solo el mínimo, financiás $360.000. Con una tasa del 6 % mensual, el mes que viene se suman $21.600 de intereses, más impuestos.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **3. Tu resumen es de $300.000 y pagás el mínimo de $30.000. ¿Cuánto queda financiado?**
 
-- **[correcta]** $270.000
-- $330.000
-- $30.000
-- $300.000
+Respuesta: **270000** $
 
-Explicación: Queda financiado lo que no pagaste: $300.000 − $30.000 = $270.000. Y eso genera intereses.
+Explicación: $300.000 − $30.000 = $270.000. Ese saldo genera intereses el mes siguiente.
 
 Pista: Restá lo que pagaste al total.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**4. Si pagás solo el mínimo, el resto de la deuda no genera intereses.**
+**4. Pagás solo el mínimo del resumen. ¿Qué pasa con el resto?**
 
-Respuesta: **Falso**
+- **[correcta]** Queda como deuda y genera intereses altos.
+- Se perdona.
+- Pasa al mes siguiente sin costo.
 
-Explicación: El resto queda financiado y genera intereses altos, que se suman al resumen siguiente.
+Explicación: Pagando el mínimo no te atrasás, pero el resto queda financiado y los intereses se suman al resumen siguiente.
 
-Pista: Revisá la tarjeta del pago mínimo.
+Pista: Nada es gratis en la tarjeta.
 
 #### Tarjeta: Cuotas
 
@@ -2421,15 +2465,17 @@ Explicación: El CFT suma la tasa, los impuestos y los demás cargos: es el cost
 
 Pista: Buscá el dato que suma todos los costos.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**8. El CFT incluye la tasa de interés, los impuestos y otros cargos.**
+**8. ¿Qué suma el costo financiero total (CFT)?**
 
-Respuesta: **Verdadero**
+- **[correcta]** La tasa de interés, los impuestos, los seguros y las comisiones.
+- Solo la tasa de interés.
+- Solo el valor de la cuota.
 
-Explicación: Por eso se llama costo financiero total: junta todos los costos de la financiación.
+Explicación: El CFT junta todos los costos de financiarte, no solo la tasa. Por eso sirve para comparar.
 
-Pista: Revisá la última tarjeta.
+Pista: Es el costo total.
 
 #### Ejercicios alternativos
 
@@ -2446,15 +2492,15 @@ Explicación: Pagando el total a tiempo, la tarjeta no te cobra intereses: es co
 
 Pista: Revisá la primera tarjeta.
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**2. Si financiás $200.000 al 6 % mensual, el mes siguiente se suman $12.000 de intereses, sin contar impuestos.**
+**2. Financiás $200.000 de la tarjeta al 6 % mensual. ¿Cuánto interés se suma el mes siguiente, sin contar impuestos?**
 
-Respuesta: **Verdadero**
+Respuesta: **12000** $
 
-Explicación: $200.000 × 6 ÷ 100 = $12.000.
+Explicación: $200.000 × 0,06 = $12.000 de intereses, y sobre eso se suman impuestos.
 
-Pista: Calculá el 6 %.
+Pista: El 6 % es 0,06.
 
 *Alternativo, completar*
 
@@ -2468,7 +2514,7 @@ Explicación: Lo que no pagaste queda financiado: $500.000 − $50.000 = $450.00
 
 Pista: Restá lo que pagaste al total.
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada parte del resumen con su significado.**
 
@@ -2573,15 +2619,17 @@ Si tenés $100.000 guardados y los precios suben un 25 % en un año, al final de
 
 Por eso, con inflación, guardar plata sin que rinda nada es perderla de a poco.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**3. Si tu plata está guardada sin rendir nada y hay inflación, pierde poder de compra.**
+**3. Tenés plata guardada que no rinde nada y hay inflación. ¿Qué le pasa?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Pierde poder de compra: alcanza para menos cosas.
+- Gana valor, porque los precios suben.
+- No le pasa nada, porque el billete dice lo mismo.
 
-Explicación: El billete dice lo mismo, pero los precios suben: con la misma plata comprás menos.
+Explicación: Con inflación, la misma plata compra menos. Aunque el billete diga lo mismo, perdés poder de compra.
 
-Pista: ¿Qué pasa con los precios mientras tu plata está quieta?
+Pista: Pensá en qué podés comprar con esa plata.
 
 *Ejercicio, elegir*
 
@@ -2607,28 +2655,27 @@ Una forma aproximada de verlo: **tasa real ≈ tasa de interés − inflación**
 
 La cuenta exacta da un poco distinto, pero para comparar alcanza.
 
-*Ejercicio, elegir*
+*Ejercicio, hacer la cuenta*
 
 **5. Tu ahorro rinde un 4 % mensual y la inflación del mes fue del 3 %. ¿Cuál es la tasa real aproximada?**
 
-- **[correcta]** 1 %
-- 7 %
-- 3 %
-- 4 %
+Respuesta: **1** %
 
-Explicación: Tasa real ≈ tasa de interés − inflación: 4 % − 3 % = 1 %. Le ganaste a la inflación por poco.
+Explicación: Tasa real ≈ tasa de interés − inflación: 4 % − 3 % = 1 %. Le ganás a la inflación por poco.
 
-Pista: Restá la inflación a la tasa.
+Pista: Restá la inflación a lo que rinde.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**6. Si la inflación es más alta que lo que rinde tu ahorro, la tasa real es negativa.**
+**6. La inflación es más alta que lo que rinde tu ahorro. ¿Cómo es la tasa real?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Negativa: perdés poder de compra.
+- Positiva: ganás poder de compra.
+- Cero: quedás igual.
 
-Explicación: Si los precios suben más de lo que crece tu ahorro, perdés poder de compra: la tasa real es negativa.
+Explicación: Si la inflación supera lo que rinde tu ahorro, la tasa real es negativa: tu plata compra cada vez menos.
 
-Pista: Revisá el primer ejemplo de la tarjeta.
+Pista: Restá la inflación a lo que rinde.
 
 #### Tarjeta: Cuidar tus ahorros
 
@@ -2654,27 +2701,29 @@ Explicación: La plata quieta pierde poder de compra. Que rinda algo, aunque sea
 
 Pista: Revisá la primera idea de la tarjeta.
 
-*Ejercicio, verdadero o falso*
+*Ejercicio, elegir*
 
-**8. Diversificar significa poner todos tus ahorros en un solo lugar.**
+**8. ¿Qué significa diversificar tus ahorros?**
 
-Respuesta: **Falso**
+- **[correcta]** No tener todo en un solo lugar.
+- Poner todo en lo que más rinde.
+- Gastar los ahorros en cosas distintas.
 
-Explicación: Es lo contrario: repartirlos en distintos lugares, para que un problema en uno no afecte todo.
+Explicación: Diversificar es repartir: si algo sale mal, no te afecta todo tu ahorro.
 
-Pista: Revisá la última idea de la tarjeta.
+Pista: Es lo contrario de poner todo junto.
 
 #### Ejercicios alternativos
 
-*Alternativo, verdadero o falso*
+*Alternativo, hacer la cuenta*
 
-**1. Con una inflación del 5 % mensual, algo de $40.000 pasa a costar $42.000.**
+**1. La inflación del mes fue del 5 %. Algo que costaba $40.000, ¿cuánto pasa a costar?**
 
-Respuesta: **Verdadero**
+Respuesta: **42000** $
 
-Explicación: El 5 % de $40.000 es $2.000: el nuevo precio es $42.000.
+Explicación: El 5 % de $40.000 es $2.000, así que pasa a costar $42.000.
 
-Pista: Calculá el 5 % y sumalo.
+Pista: Sumale el 5 % al precio.
 
 *Alternativo, elegir*
 
@@ -2701,7 +2750,7 @@ Explicación: Tasa real ≈ 2 % − 5 % = -3 %. Es negativa: tu ahorro pierde po
 
 Pista: Restá la inflación a la tasa. ¿Qué es más grande?
 
-*Alternativo, unir pares*
+*Alternativo, unir con flechas*
 
 **4. Uní cada caso con su tasa real aproximada.**
 
@@ -2713,15 +2762,17 @@ Explicación: En cada caso, restás la inflación a lo que rinde. Si da negativo
 
 Pista: Restá la inflación a lo que rinde.
 
-*Alternativo, verdadero o falso*
+*Alternativo, elegir*
 
-**5. La inflación es la suba general y sostenida de los precios.**
+**5. ¿Cuál de estas situaciones es inflación?**
 
-Respuesta: **Verdadero**
+- **[correcta]** Casi todos los precios suben mes a mes.
+- Sube el precio del tomate por una helada.
+- Un comercio aumenta un solo producto.
 
-Explicación: General, porque suben casi todos los precios; sostenida, porque pasa mes a mes.
+Explicación: La inflación es la suba general y sostenida de los precios. Que suba un solo producto no es inflación.
 
-Pista: Revisá la primera tarjeta.
+Pista: Fijate en las palabras general y sostenida.
 
 *Alternativo, elegir*
 

@@ -1,5 +1,5 @@
 window.V1 = (() => {
-  const { esc, num, plural, today, daysUntil, PHOTOS, photoOf, photoById, lenOf, levelSize, accOf, GRADE_WORDS, sessionsOf, walk, levelDone, stats, curLevel, nicheIcon, reviewCount, reviewTotal, reviewDue, questsOf, questMonth, Q_PTS, Q_BONUS, streakOf, weekOf, todayCount, longDate, pileOf, hoursLeft, wobbly, stonesOf, courseDone, WARDROBE, nameFull, nameFirst, avatarOf } = window.SD;
+  const { esc, num, plural, today, daysUntil, PHOTOS, photoOf, photoById, lenOf, levelSize, accOf, GRADE_WORDS, sessionsOf, walk, levelDone, stats, curLevel, nicheIcon, reviewCount, reviewTotal, reviewDue, questsOf, questMonth, Q_PTS, Q_BONUS, streakOf, weekOf, todayCount, longDate, pileOf, hoursLeft, wobbly, stonesOf, courseDone, certsOf, WARDROBE, nameFull, nameFirst, avatarOf } = window.SD;
   const { ic, flame, logo, lockup, trail, ring, phone, pic, legal } = window.IC;
   const H = window.HITO;
   const nichePhoto = id => PHOTOS.find(p => p.niche === id) || photoById('sendero');
@@ -39,7 +39,9 @@ window.V1 = (() => {
     if (S.view === 'boot') acct = `<button class="btn pri block" disabled>${S.own ? 'Cargando…' : 'Conectando tu cuenta…'}</button>`;
     else if (S.own) acct = S.acct
       ? `<div class="who"><img alt="" src="${avatarSrc(S)}"><div><b>${esc(nameFull(S.profile, S.me) || 'Tu cuenta')}</b><small>Sesión iniciada como ${esc(S.acct.email)}</small></div></div><button class="btn pri block" data-act="start">Empezar</button>`
-      : `<button class="btn pri block" data-act="start">Empezar</button><button class="btn line block" data-act="login">Ya tengo una cuenta</button><p class="mute" style="font-size:14px">No hace falta una cuenta para empezar. Cuando quieras, guardás tu progreso con tu correo.</p><p class="mute legalnote">Al tocar Empezar, aceptás los ${legal(S, 'terminos', 'Términos y condiciones')} y la ${legal(S, 'privacidad', 'Política de privacidad')}.</p>`;
+      /* lo que quedó de cuando se podía usar sin cuenta: se guarda en la cuenta nueva */
+      : S.courses.length ? `<div class="warn">Tenés progreso guardado solo en este ${S.native ? 'teléfono' : 'navegador'}. Creá tu cuenta para no perderlo: pasa a tu cuenta tal como está.</div><button class="btn pri block" data-act="signup">Crear mi cuenta</button><button class="btn line block" data-act="login">Ya tengo una cuenta</button>`
+      : `<button class="btn pri block" data-act="start">Empezar</button><button class="btn line block" data-act="login">Ya tengo una cuenta</button>`;
     else if (S.mode === 'cuenta') acct = `<div class="who"><img alt="" src="${avatarSrc(S)}"><div><b>${esc(nameFull(S.profile, S.me) || 'Tu cuenta de Claude')}</b><small>Sesión iniciada con tu cuenta de Claude</small></div></div>
 <button class="btn pri block" data-act="start">${first(S) ? 'Continuar como ' + esc(first(S)) : 'Continuar'}</button><button class="link" data-act="nickedit" style="justify-self:start;margin-top:-10px">${S.profile.nick ? 'Cambiar el nombre' : 'Usar otro nombre'}</button><p class="mute" style="font-size:14px">Tus cursos y tu progreso se guardan en tu cuenta. Nadie más los ve.</p>`;
     else acct = `<div class="warn">No hay una cuenta de Claude conectada en esta vista, así que tu progreso se va a guardar solo en este navegador. Para tenerlo en tu cuenta, abrí la página en claude.ai con tu sesión iniciada.</div><button class="btn dark block" data-act="start">Seguir en este navegador</button>`;
@@ -85,10 +87,10 @@ window.V1 = (() => {
     const l = k.levels.find(x => x.name === F.start);
     return !k.soon && !!(l && l.units) && (!F.examOn || (!!F.date && daysUntil(F.date) >= 1));
   }
-  const STARTS = { Principiante: ['bars1', 'Lo veo por primera vez'], Intermedio: ['bars2', 'Ya conozco lo básico'], Avanzado: ['bars3', 'Quiero profundizar'] };
+  const STARTS = { Principiante: ['bars1', 'Lo veo por primera vez'], Intermedio: ['bars2', 'Ya conozco lo básico'], Avanzado: ['bars3', 'Quiero profundizar'], Experto: ['bars4', 'Quiero dominarlo'] };
   function setup(S) {
     const F = S.form; const cat = S.cat; const k = setupCourse(S); const own = ownOf(S, k);
-    const head = `<header class="ftb">${S.courses.length ? `<button class="ib" data-act="tab" data-v="${S.tab || 'home'}" aria-label="Cancelar">${ic('close')}</button>` : `<div class="logo" style="padding:0 4px">${logo(34)}</div>`}<div class="ttl"><b>Nuevo curso</b><small>${S.courses.length ? plural(S.courses.length, 'curso activo', 'cursos activos') : 'Tu primer curso'}</small></div></header>`;
+    const head = `<header class="ftb">${S.courses.length ? `<button class="ib" data-act="tab" data-v="${S.tab || 'home'}" aria-label="Cancelar">${ic('close')}</button>` : `<div class="logo" style="padding:0 4px">${logo(34)}</div>`}<div class="ttl"><b>Nuevo curso</b><small>${S.courses.length ? plural(S.courses.length, 'curso activo', 'cursos activos') : 'Tu primer curso'}</small></div>${S.own && S.acct && !S.courses.length ? '<button class="link" data-act="logout" style="margin-left:auto">Cerrar sesión</button>' : ''}</header>`;
     const intro = `<div><h1>Elegí un curso</h1><p class="mute" style="margin-top:8px">Cada curso es un camino de lecciones cortas, nivel por nivel.</p></div>`;
     if (!cat || !k) return head + `<main class="setup">${intro}${S.catErr ? `<div class="warn">No pudimos cargar los cursos. Revisá tu conexión y probá de nuevo.</div><div><button class="btn pri" data-act="catretry">Probar de nuevo</button></div>`
       : `<div class="lwait" role="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="mute">Cargando los cursos…</p></div>`}</main>`;
@@ -106,13 +108,98 @@ window.V1 = (() => {
     let rest;
     if (own) rest = `<div class="calc">Ya tenés este curso: seguís desde donde lo dejaste.</div>`;
     else if (k.soon) rest = `<div class="calc">Estamos terminando de escribir este curso. Mientras tanto, podés empezar otro.</div>`;
-    else rest = `<fieldset class="fs"><legend>¿Desde qué nivel arrancás?</legend><div class="ogrid three">${k.levels.filter(l => STARTS[l.name]).map(l => opt('lvl', l.name, F.start === l.name, STARTS[l.name][0], l.name, l.units ? STARTS[l.name][1] : 'Próximamente', !l.units)).join('')}</div></fieldset>
+    else rest = `<fieldset class="fs"><legend>¿Desde qué nivel arrancás?</legend><div class="ogrid four">${k.levels.filter(l => STARTS[l.name]).map(l => opt('lvl', l.name, F.start === l.name, STARTS[l.name][0], l.name, l.units ? STARTS[l.name][1] : 'Próximamente', !l.units)).join('')}</div></fieldset>
 <fieldset class="fs"><legend>Tu meta diaria</legend><p class="hint">Lecciones por día, para todos tus cursos. Cada día que la cumplís, Hito suma una piedra a tu semana.</p><div class="seg" role="group" aria-label="Lecciones por día" style="justify-self:start">${[1, 2, 3, 5].map(v => `<button type="button" data-act="fgoal" data-v="${v}" aria-pressed="${(F.goal || 1) === v}">${v}</button>`).join('')}</div></fieldset>
 <fieldset class="fs"><legend>Examen</legend><button type="button" class="switch" data-act="exam" aria-pressed="${F.examOn}"><span><b>Es para un examen</b><small>Te mostramos la cuenta regresiva y el ritmo para llegar con todo hecho.</small></span><span class="tog"></span></button>
 ${F.examOn ? `<div class="exam"><div><label for="f-date">Fecha del examen</label><input class="inp" type="date" id="f-date" data-f="date" min="${today()}" value="${esc(F.date)}"></div>
 <div><label for="f-target">Nota que querés sacar</label><div class="grade"><strong id="gv">${F.target}</strong><span class="mute">de 10, <span id="gw">${GRADE_WORDS[F.target]}</span></span></div><input type="range" id="f-target" data-f="target" min="4" max="10" step="1" value="${F.target}"></div></div>${calcLine(S)}` : ''}</fieldset>`;
     return head + `<main class="setup">${intro}${areas}${courses}${rest}</main>
 <div class="sbar"><div class="in"><div class="txt" id="sum">${summaryHTML(S)}</div><button class="btn pri" data-act="create" id="createbtn" ${setupOk(S) ? '' : 'disabled'}>${own ? 'Ir a tu curso' : 'Empezar curso'}</button></div></div>`;
+  }
+
+  /* ---------- the first time: four questions, then the account ----------
+     Like the apps people know: one question per screen, a bar that shows how far you are, and the account at the end */
+  const OB_STEPS = ['course', 'level', 'goal', 'remind', 'signup'];
+  const courseLessons = k => k.levels.reduce((a, l) => a + (l.units ? levelSize(l) : Math.max(0, ...k.levels.map(levelSize)) || 12), 0);
+  function obHead(S, step) {
+    const n = OB_STEPS.indexOf(step) + 1;
+    return `<header class="obh"><button class="ib" data-act="obback" aria-label="Volver">${ic('back')}</button><div class="obbar" role="progressbar" aria-label="Paso ${n} de ${OB_STEPS.length}" aria-valuemin="1" aria-valuemax="${OB_STEPS.length}" aria-valuenow="${n}"><i style="width:${Math.round(n / OB_STEPS.length * 100)}%"></i></div></header>`;
+  }
+  const obAsk = (pose, title, sub) => `<div class="obq">${H.img(H.pose(pose), 76)}<div><h1>${title}</h1>${sub ? `<p class="mute">${sub}</p>` : ''}</div></div>`;
+  const obFoot = (act, ok, label) => `<div class="obf"><div class="in"><button class="btn pri block" data-act="${act}"${ok ? '' : ' disabled'}>${label}</button></div></div>`;
+  function onboard(S) {
+    const O = S.ob || { step: 'course' }; const F = S.form; const cat = S.cat; const k = setupCourse(S);
+    const head = obHead(S, O.step);
+    if (!cat || !k) return head + `<main class="ob">${obAsk('hola', '¿Qué querés aprender?')}${S.catErr ? `<div class="warn">No pudimos cargar los cursos. Revisá tu conexión y probá de nuevo.</div><div><button class="btn pri" data-act="catretry">Probar de nuevo</button></div>`
+      : `<div class="lwait" role="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="mute">Cargando los cursos…</p></div>`}</main>`;
+    if (O.step === 'course') {
+      const card = x => {
+        const on = x.id === k.id; const n = courseLessons(x);
+        const meta = x.soon ? `<span class="chip">${ic('clock', 14)}Próximamente</span>` : `<span class="chip">${plural(x.levels.length, 'nivel', 'niveles')}, ${n} lecciones</span><span class="chip">${ic('medal', 14)}Certificado</span>`;
+        return `<button type="button" class="copt" data-act="pickc" data-v="${esc(x.id)}" aria-pressed="${on}"${x.soon ? ' disabled' : ''}><span class="cph">${pic(photoById(x.photo) || nichePhoto(x.area), '96px')}</span><span class="ctx"><b>${esc(x.title)}</b><small>${esc(x.desc)}</small><span class="cm">${meta}</span></span>${on ? `<span class="nck">${ic('check', 14, 3)}</span>` : ''}</button>`;
+      };
+      return head + `<main class="ob">${obAsk('hola', '¿Qué querés aprender?', 'Elegí un curso para empezar. Después podés sumar otros.')}<div class="cgl">${cat.courses.map(card).join('')}</div></main>${obFoot('obnext', !k.soon, 'Seguir')}`;
+    }
+    if (O.step === 'level') {
+      const opt = l => `<button type="button" class="opt" data-act="lvl" data-v="${esc(l.name)}" aria-pressed="${F.start === l.name}"${l.units ? '' : ' disabled'}><span class="oi">${ic((STARTS[l.name] || ['bars1'])[0], 20)}</span><b>${esc(l.name)}</b><small>${l.units ? (STARTS[l.name] || ['', ''])[1] : 'Próximamente'}</small></button>`;
+      const l = k.levels.find(x => x.name === F.start);
+      return head + `<main class="ob">${obAsk('piensa', `¿Cuánto sabés de ${esc(k.title.replace(/ desde cero$/i, ''))}?`, 'Si no estás seguro, empezá por el principio: los primeros pasos se hacen rápido.')}<div class="ogrid">${k.levels.map(opt).join('')}</div>
+<p class="mute obn">${ic('medal', 16)}Al terminar las ${courseLessons(k)} lecciones del curso obtenés el certificado de ${esc(k.title)} en Sendero, y uno por cada nivel.</p></main>${obFoot('obnext', !!(l && l.units), 'Seguir')}`;
+    }
+    if (O.step === 'goal') {
+      const min = lenOf({ length: 'media' }).min;
+      const G = [[1, 'Tranquilo'], [2, 'Constante'], [3, 'En serio'], [5, 'A fondo']];
+      return head + `<main class="ob">${obAsk('saluda', '¿Cuánto querés estudiar por día?', 'Tu meta diaria. Cada día que la cumplís, Hito suma una piedra a tu semana. La cambiás cuando quieras.')}
+<div class="obg" role="group" aria-label="Lecciones por día">${G.map(([v, t]) => `<button type="button" class="obo" data-act="fgoal" data-v="${v}" aria-pressed="${(F.goal || 1) === v}"><b>${t}</b><span>${plural(v, 'lección', 'lecciones')} por día</span><small>unos ${v * min} min</small></button>`).join('')}</div></main>${obFoot('obnext', true, 'Seguir')}`;
+    }
+    if (O.step === 'remind') {
+      const hm = O.remind || '19:00';
+      const how = S.native ? 'Te mandamos una notificación por día, a la hora que elijas. El teléfono te va a pedir permiso.'
+        : 'Sumamos un evento a tu calendario que se repite todos los días, con aviso. En la app de Android te llega como notificación.';
+      const btn = S.native ? `${ic('bell', 18)}Activar el recordatorio` : `${ic('cal', 18)}Agregar a mi calendario`;
+      return head + `<main class="ob">${obAsk('hola', '¿A qué hora te recordamos?', how)}
+<label class="obt"><span>Hora del recordatorio</span><input class="inp" type="time" data-f="obremind" value="${esc(hm)}"></label>
+${O.denied ? `<p class="fnote" role="status">Sin permiso no podemos avisarte. Lo podés activar después en Perfil, o en los ajustes del teléfono.</p>` : ''}</main>
+<div class="obf"><div class="in"><button class="btn pri block" data-act="obremind"${O.busy ? ' disabled' : ''}>${btn}</button><button class="btn line block" data-act="obskip"${O.busy ? ' disabled' : ''}>Ahora no</button></div></div>`;
+    }
+    return head;
+  }
+
+  /* ---------- creating the account, entering, and a new password ---------- */
+  const pwField = (A, id, auto, label) => `<label class="fld"><span>${label}</span><span class="pww"><input class="inp" id="${id}" type="${A.show ? 'text' : 'password'}" autocomplete="${auto}" autocapitalize="off" spellcheck="false" maxlength="128" minlength="${auto === 'new-password' ? 8 : 1}" required${A.busy ? ' disabled' : ''}><button type="button" class="ib pwt" data-act="aushow" aria-pressed="${!!A.show}" aria-label="${A.show ? 'Ocultar la contraseña' : 'Mostrar la contraseña'}">${ic(A.show ? 'eyeoff' : 'eye', 20)}</button></span></label>`;
+  const mailField = (A, focus) => `<label class="fld"><span>Correo</span><input class="inp" id="aumail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" value="${esc(A.email || '')}" placeholder="tu@correo.com" required${focus ? ' data-autofocus' : ''}${A.busy ? ' disabled' : ''}></label>`;
+  function auth(S) {
+    const A = S.au || { mode: 'login' }; const off = A.busy ? ' disabled' : '';
+    const err = A.err ? `<p class="ferr" role="alert">${esc(A.err)}</p>` : '';
+    const note = A.note ? `<p class="fnote" role="status">${A.note}</p>` : '';
+    const head = A.mode === 'signup' && A.from === 'ob' ? obHead(S, 'signup')
+      : `<header class="obh"><button class="ib" data-act="auback" aria-label="Volver"${off}>${ic('back')}</button><div class="logo" style="padding:0">${lockup(26)}</div></header>`;
+    let body;
+    if (A.mode === 'signup') {
+      const k = setupCourse(S);
+      body = `${obAsk('festeja', 'Creá tu cuenta', A.from === 'ob' && k ? `Así guardás tu progreso en ${esc(k.title)} y lo seguís en cualquier dispositivo.` : A.from === 'legacy' ? 'Tu progreso de este dispositivo pasa a tu cuenta, tal como está.' : 'Así guardás tu progreso y lo seguís en cualquier dispositivo.')}
+<form data-act="auform" class="lform" novalidate>${mailField(A, true)}${pwField(A, 'aupw', 'new-password', 'Contraseña')}<p class="mute fh">Al menos 8 caracteres. Mejor si es una frase que recuerdes y no usás en otro lado.</p>
+<label class="chk"><input type="checkbox" id="aulegal" data-f="aulegal"${A.legal ? ' checked' : ''}${off}><span>Acepto los ${legal(S, 'terminos', 'Términos y condiciones')} y la ${legal(S, 'privacidad', 'Política de privacidad')}, y doy mi consentimiento para que mis datos se guarden en servidores de los Estados Unidos.</span></label>
+<button class="btn pri" type="submit"${off}>${A.busy ? 'Creando tu cuenta…' : 'Crear cuenta'}</button></form>${err}${note}
+<p class="auo">¿Ya tenés una cuenta? <button class="link" data-act="aumode" data-v="login"${off}>Entrá</button></p>`;
+    } else if (A.mode === 'login') {
+      body = `${obAsk('hola', 'Entrá a tu cuenta', 'Con tu correo y tu contraseña de Sendero.')}
+<form data-act="auform" class="lform" novalidate>${mailField(A, !A.email)}${pwField(A, 'aupw', 'current-password', 'Contraseña')}
+<button class="btn pri" type="submit"${off}>${A.busy ? 'Entrando…' : 'Entrar'}</button></form>${err}${note}
+<p class="auo"><button class="link" data-act="aumode" data-v="reset"${off}>¿Olvidaste tu contraseña?</button></p>
+<p class="auo">¿No tenés cuenta? <button class="link" data-act="aunew"${off}>Creá una</button></p>`;
+    } else if (A.mode === 'reset') {
+      body = `${obAsk('piensa', 'Recuperá tu contraseña', 'Te mandamos un código a tu correo para que elijas una nueva. Si tu cuenta es de antes, sin contraseña, también sirve para crearla.')}
+<form data-act="auform" class="lform" novalidate>${mailField(A, true)}<button class="btn pri" type="submit"${off}>${A.busy ? 'Enviando…' : 'Mandarme el código'}</button></form>${err}${note}
+<p class="auo"><button class="link" data-act="aumode" data-v="login"${off}>Volver a entrar</button></p>`;
+    } else {
+      body = `${obAsk('hola', 'Revisá tu correo', `Te mandamos un código de 6 números a <b>${esc(A.email)}</b>. Vence en 10 minutos.`)}
+<form data-act="auform" class="lform" novalidate><label class="fld"><span>Código</span><input class="inp code" id="aucode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000" data-autofocus${off}></label>${pwField(A, 'aupw', 'new-password', 'Contraseña nueva')}<p class="mute fh">Al menos 8 caracteres. Al guardarla, se cierran las sesiones abiertas en otros dispositivos.</p>
+<button class="btn pri" type="submit"${off}>${A.busy ? 'Guardando…' : 'Guardar y entrar'}</button></form>${err}${note}
+<div class="aul"><button class="link" data-act="auresend"${off}>Mandarme otro código</button><button class="link" data-act="aumode" data-v="reset"${off}>Usar otro correo</button></div>
+<p class="mute" style="font-size:14px">Si no lo ves, buscá en la carpeta de correo no deseado.</p>`;
+    }
+    return head + `<main class="ob au">${body}</main>`;
   }
 
   /* ---------- the week: one stone per day you meet your goal, seven make a cairn ---------- */
@@ -138,7 +225,7 @@ ${F.examOn ? `<div class="exam"><div><label for="f-date">Fecha del examen</label
   function weekCard(S) {
     const p = S.profile; const kinds = pileOf(p); const strk = streakOf(p); const goal = p.goal || 1; const tc = todayCount(p);
     const state = weekState(p); const left = Math.max(1, goal - tc); const cunas = p.cunas || 0;
-    const c = S.course; const nx = c ? walk(c).cur : null; const len = c ? lenOf(c) : null;
+    const c = S.course;
     /* a short practice needs exercises already done; otherwise the next lesson is the way to save the day */
     const canPractice = reviewTotal(S.courses) >= 3 || (!!c && stats(c).done > 0);
     const sleep = state === 'hoy' && !tc && !strk;
@@ -158,16 +245,14 @@ ${F.examOn ? `<div class="exam"><div><label for="f-date">Fecha del examen</label
     }[state];
     const pic = H.sceneLoop(state === 'cuna' ? 'hoy' : state, { kinds, sleep });
     const hrs = hoursLeft(); const hrsTxt = hrs < 1 ? 'Queda menos de una hora' : hrs === 1 ? 'Queda 1 hora' : `Quedan ${hrs} horas`;
-    const lessonLine = nx ? `<div class="wkl"><small>Lección ${nx.n} · ${len.min} min</small><b>${esc(nx.title)}</b></div>`
-      : canPractice ? `<div class="wkl"><small>Práctica corta · 3 min</small><b>Cinco ejercicios de lo que ya hiciste</b></div>` : '';
     const cunaBtn = cunas ? `<button class="btn line block" data-act="cuna">${H.img(H.wedge(), 33)}Usar una cuña · te ${cunas === 1 ? 'queda 1' : 'quedan ' + cunas}</button>` : '';
     let body;
     if (state === 'tambalea') body = `<div class="wkt"><h3>Tu pila se tambalea</h3><p class="mute">${hrsTxt} para sumar la de hoy. ${cunas ? 'Si hoy no podés, una cuña la sostiene hasta mañana.' : canPractice ? 'Una práctica corta también cuenta para tu meta.' : 'Con una lección alcanza.'}</p></div>
-<div class="wkb">${canPractice ? `<button class="btn pri block" data-act="practice">Práctica corta · 3 min</button>` : nx ? `<button class="btn pri block" data-act="sumar">Lección ${nx.n} · ${len.min} min</button>` : ''}${cunaBtn}</div>`;
-    else if (state === 'completa') body = `${weekDots(p)}<div class="wkt"><h3>Plantaste un hito en tu sendero</h3><p class="mute">Queda ahí aunque después se corte la racha.</p></div><div class="wkb"><button class="btn pri block" data-act="trail">Ver tu sendero</button></div>`;
-    else if (state === 'hecha') body = `${weekDots(p)}<p class="mute wkn">${tc > goal ? `Hoy hiciste ${plural(tc, 'lección', 'lecciones')} y la piedra es una por día.` : 'Una piedra por día.'}${kinds.length < 7 ? ` Con ${plural(7 - kinds.length, 'más', 'más')}, la semana queda plantada en tu sendero.` : ''}</p>${nx ? `<div class="wkb"><button class="btn line block" data-act="sumar">Seguir con ${esc(nx.title)}</button></div>` : ''}`;
-    else if (state === 'cuna') body = `${weekDots(p)}<p class="mute wkn">Tu pila aguanta hasta mañana. Si estudiás hoy igual, la cuña vuelve.</p>${lessonLine}<div class="wkb"><button class="btn pri block" data-act="sumar">Sumar la de hoy</button></div>`;
-    else body = `${weekDots(p)}${lessonLine}${nx || canPractice ? `<div class="wkb"><button class="btn pri block" data-act="sumar">Sumar la de hoy</button></div>` : `<div class="wkb"><button class="btn pri block" data-act="tab" data-v="course">Ver el camino</button></div>`}`;
+${canPractice || cunaBtn ? `<div class="wkb">${canPractice ? `<button class="btn pri block" data-act="practice">Práctica corta · 3 min</button>` : ''}${cunaBtn}</div>` : ''}`;
+    else if (state === 'completa') body = `${weekDots(p)}<div class="wkt"><h3>Plantaste un hito en tu sendero</h3><p class="mute">Queda ahí aunque después se corte la racha.</p></div>`;
+    else if (state === 'hecha') body = `${weekDots(p)}<p class="mute wkn">${tc > goal ? `Hoy hiciste ${plural(tc, 'lección', 'lecciones')} y la piedra es una por día.` : 'Una piedra por día.'}${kinds.length < 7 ? ` Con ${plural(7 - kinds.length, 'más', 'más')}, la semana queda plantada en tu sendero.` : ''}</p>`;
+    else if (state === 'cuna') body = `${weekDots(p)}<p class="mute wkn">Tu pila aguanta hasta mañana. Si estudiás hoy igual, la cuña vuelve.</p>`;
+    else body = `${weekDots(p)}${c ? '' : `<div class="wkb"><button class="btn pri block" data-act="new">Elegí un curso</button></div>`}`;
     return `<section class="card wk"><div class="wkh"><h2>Tu semana</h2>${strk ? `<span class="chip brand fire">${flame(16)}${daysTxt(strk)}</span>` : ''}</div>
 <div class="wks${state === 'tambalea' ? ' night' : ''}"><p class="say">${say}</p>${H.loop(pic, 300, alt, 'wkp', '', S.visit)}</div>${body}
 <div class="wkf"><span class="mute">${H.img(H.wedge(), 27)}${cunas ? plural(cunas, 'cuña', 'cuñas') : 'Sin cuñas'}</span><button class="link" data-act="trail">Tu sendero</button></div></section>`;
@@ -178,18 +263,17 @@ ${F.examOn ? `<div class="exam"><div><label for="f-date">Fecha del examen</label
     if (N.type === 'held') return `<section class="note">${H.img(H.wedge(), 42)}<div><b>${N.n === 1 ? 'Una cuña sostuvo tu pila' : N.n + ' cuñas sostuvieron tu pila'}</b><small>${N.n === 1 ? 'Ayer no hubo lección' : `Hubo ${N.n} días sin lección`} y tu racha sigue. Hoy, otra piedra.</small></div>${x}</section>`;
     if (N.type === 'planted') return `<section class="note">${H.img(H.pose('festeja'), 44)}<div><b>Plantaste un hito en tu sendero</b><small>Una semana completa. Queda ahí aunque después se corte la racha.</small></div><button class="btn sm line" data-act="trail">Ver</button>${x}</section>`;
     if (N.type === 'news') return `<section class="note news">${H.img(H.pose('hola'), 44)}<div><b>Nuevo en Sendero: cursos listos</b><small>Las lecciones ahora vienen escritas de antemano y abren al instante. Lo que hiciste en la versión de prueba queda guardado.</small></div><button class="btn sm line" data-act="news">Ver</button>${x}</section>`;
-    if (N.type === 'acct') return `<section class="note">${H.img(H.pose('hola'), 44)}<div><b>Guardá tu progreso</b><small>Con una cuenta no lo perdés si cambiás de ${S.native ? 'teléfono' : 'navegador'}, y lo seguís en otros dispositivos.</small></div><button class="btn sm line" data-act="login">Crear cuenta</button><button class="ib" data-act="acctlater" aria-label="Ahora no">${ic('close', 20)}</button></section>`;
     if (N.type === 'items') { const names = N.ids.map(id => (WARDROBE.find(w => w.id === id) || {}).name).filter(Boolean); return `<section class="note">${H.img(H.pose('hola', { head: N.ids.find(id => (WARDROBE.find(w => w.id === id) || {}).slot === 'head') || null }), 44)}<div><b>Nuevo en el armario</b><small>${esc(names.join(', '))}.</small></div><button class="btn sm line" data-act="armario">Ver</button>${x}</section>`; }
     return '';
   }
 
-  /* ---------- the day's three challenges: on the home screen, and after a lesson with the ones it completed ---------- */
+  /* ---------- the day's three challenges, on the home screen ---------- */
   const QICON = { lessons: 'book', ok: 'note', xp: 'spark', run: 'target', perfect: 'check', rev: 'review' };
-  function quests(S, now, all) {
+  function quests(S) {
     const p = S.profile; const qs = questsOf(p, reviewCount(S.courses)); const done = qs.filter(q => q.ok).length; const m = questMonth(p);
-    const row = q => `<li class="qi${q.ok ? ' ok' : ''}${now && now.includes(q.t) ? ' now' : ''}"><span class="qk">${q.ok ? ic('check', 16, 3) : ic(QICON[q.k] || 'target', 16)}</span><div><b>${esc(q.t)}</b><div class="pbar brandbar" aria-hidden="true"><i style="width:${Math.round(q.a / q.n * 100)}%"></i></div></div><small>${q.ok ? `<span class="sr">Hecho, </span>+${Q_PTS}` : `${q.a} de ${q.n}`}</small></li>`;
-    const sub = all ? `Completaste los tres: +${Q_BONUS} puntos extra.` : done === 3 ? 'Completaste los tres. Mañana hay otros.' : `+${Q_PTS} puntos cada uno y +${Q_BONUS} si hacés los tres.`;
-    return `<section class="card qc"><div class="qch"><h2>Desafíos de hoy</h2><span class="chip${done === 3 ? ' ok' : ''}">${done} de 3</span></div><p class="mute qs">${sub}</p><ul class="ql">${qs.map(row).join('')}</ul>${m && !now ? `<p class="mute qm">${m === 1 ? 'Este mes completaste los tres un día.' : `Este mes completaste los tres en ${m} días.`}</p>` : ''}</section>`;
+    const row = q => `<li class="qi${q.ok ? ' ok' : ''}"><span class="qk">${q.ok ? ic('check', 16, 3) : ic(QICON[q.k] || 'target', 16)}</span><div><b>${esc(q.t)}</b><div class="pbar brandbar" aria-hidden="true"><i style="width:${Math.round(q.a / q.n * 100)}%"></i></div></div><small>${q.ok ? `<span class="sr">Hecho, </span>+${Q_PTS}` : `${q.a} de ${q.n}`}</small></li>`;
+    const sub = done === 3 ? 'Completaste los tres. Mañana hay otros.' : `+${Q_PTS} puntos cada uno y +${Q_BONUS} si hacés los tres.`;
+    return `<section class="card qc"><div class="qch"><h2>Desafíos de hoy</h2><span class="chip${done === 3 ? ' ok' : ''}">${done} de 3</span></div><p class="mute qs">${sub}</p><ul class="ql">${qs.map(row).join('')}</ul>${m ? `<p class="mute qm">${m === 1 ? 'Este mes completaste los tres un día.' : `Este mes completaste los tres en ${m} días.`}</p>` : ''}</section>`;
   }
 
   /* ---------- home ---------- */
@@ -197,17 +281,19 @@ ${F.examOn ? `<div class="exam"><div><label for="f-date">Fecha del examen</label
     const c = S.course; const nx = c ? walk(c).cur : null; const st = c ? stats(c) : null; const rl = c ? readyLv(c) : -1; const rp = c ? photoOf(c) : null;
     const resume = c ? `<section class="resume h${c.color}${rp ? ' ph' : ''}">${pic(rp, '(max-width:600px) 100vw, 560px', 'rimg', true)}<div class="rt"><div><small>Seguí con ${esc(c.topic)}</small><h2 style="margin-top:6px">${nx ? esc(nx.title) : rl >= 0 ? soonTitle(c, rl) : 'Completaste el camino'}</h2>${nx ? `<p style="margin-top:6px">${esc(c.levels[nx.li].name)}, unidad ${nx.ui + 1}: ${esc(nx.unit)}</p>` : ''}</div>
 <div style="display:grid;gap:8px"><div class="pbar"><i style="width:${pct(c)}%"></i></div><small>${st.done} de ${st.total} lecciones</small></div>
-<div>${nx ? `<button class="btn white" data-act="open" data-cid="${esc(c.id)}" data-sid="${esc(nx.id)}">${ic('play', 18)}${st.done ? 'Continuar' : 'Empezar'}</button>` : rl >= 0 && st.done ? `<button class="btn white" data-act="practice">Práctica corta</button>` : rl >= 0 ? `<button class="btn white" data-act="new">Ver los cursos</button>` : `<button class="btn white" data-act="new">Nuevo curso</button>`}</div></div>${rp ? '' : trail(pct(c) / 100, 190, 'rs')}</section>` : '';
-    const cards = S.courses.map(k => { const kn = walk(k).cur; const ks = stats(k); const kp = photoOf(k); return `<article class="cc h${k.color}"><button class="cov${kp ? ' ph' : ''}" data-act="switch" data-cid="${esc(k.id)}" tabindex="-1" aria-hidden="true">${kp ? pic(kp, '(max-width:600px) 100vw, 380px') : trail(pct(k) / 100, 104)}<span class="ct">${ic(nicheIcon(k), 22)}</span></button><div class="cb"><button class="top" data-act="switch" data-cid="${esc(k.id)}"><span><b>${esc(k.topic)}</b><small>${esc(k.nicheName)}, ${esc(lvName(k))}</small></span></button>
+<div>${nx ? `<button class="btn white" data-act="open" data-cid="${esc(c.id)}" data-sid="${esc(nx.id)}">${ic('play', 18)}${st.done ? 'Continuar' : 'Empezar'}</button>` : rl >= 0 && st.done ? `<button class="btn white" data-act="practice">Práctica corta</button>` : certsOf([c]).some(x => x.course) ? `<button class="btn white" data-act="cert" data-cid="${esc(c.id)}" data-li="-1">${ic('medal', 18)}Ver tu certificado</button>` : `<button class="btn white" data-act="tab" data-v="course">Ver el camino</button>`}</div></div>${rp ? '' : trail(pct(c) / 100, 190, 'rs')}</section>` : '';
+    /* the course of the hero is not repeated below: the others, each with its own way to go on */
+    const cards = S.courses.filter(k => !c || k.id !== c.id).map(k => { const kn = walk(k).cur; const ks = stats(k); const kp = photoOf(k); return `<article class="cc h${k.color}"><button class="cov${kp ? ' ph' : ''}" data-act="switch" data-cid="${esc(k.id)}" tabindex="-1" aria-hidden="true">${kp ? pic(kp, '(max-width:600px) 100vw, 380px') : trail(pct(k) / 100, 104)}<span class="ct">${ic(nicheIcon(k), 22)}</span></button><div class="cb"><button class="top" data-act="switch" data-cid="${esc(k.id)}"><span><b>${esc(k.topic)}</b><small>${esc(k.nicheName)}, ${esc(lvName(k))}</small></span></button>
 <div class="pbar"><i style="width:${pct(k)}%"></i></div><p class="nx">${kn ? `Sigue: <b>${esc(kn.title)}</b>` : readyLv(k) >= 0 ? `<b>${soonTitle(k, readyLv(k))}</b>` : '<b>Camino completo</b>'}<br>${ks.done} de ${ks.total} lecciones${k.exam ? ', examen en ' + plural(Math.max(0, daysUntil(k.exam.date)), 'día', 'días') : ''}</p>
-<div class="act">${kn ? `<button class="btn hue sm" data-act="open" data-cid="${esc(k.id)}" data-sid="${esc(kn.id)}">Continuar</button>` : ''}<button class="btn sm" data-act="switch" data-cid="${esc(k.id)}">Ver camino</button></div></div></article>`; }).join('');
+${kn ? `<div class="act"><button class="btn hue sm" data-act="open" data-cid="${esc(k.id)}" data-sid="${esc(kn.id)}" aria-label="Continuar ${esc(k.topic)}">Continuar</button></div>` : ''}</div></article>`; }).join('');
     const exams = S.courses.filter(k => k.exam && daysUntil(k.exam.date) >= 0).sort((a, b) => daysUntil(a.exam.date) - daysUntil(b.exam.date));
     const rc = reviewCount(S.courses);
-    return `<section class="hello"><div><h1>Hola${first(S) ? ', ' + esc(first(S)) : ''}</h1><p>${esc(cap(longDate()))}</p></div><button class="btn line sm" data-act="new">${ic('plus', 18)}Nuevo curso</button></section>
+    return `<section class="hello"><div><h1>Hola${first(S) ? ', ' + esc(first(S)) : ''}</h1><p>${esc(cap(longDate()))}</p></div></section>
 ${notice(S)}<div class="hgrid"${c ? '' : ' style="grid-template-columns:minmax(0,1fr)"'}>${resume}${weekCard(S)}</div>
 ${S.courses.length ? quests(S) : ''}
 ${rc ? `<section class="cnext" style="background:var(--brandsoft)"><span class="tile" style="background:var(--brand)">${ic('review', 20)}</span><div><b>${plural(rc, 'ejercicio para repasar hoy', 'ejercicios para repasar hoy')}</b><small>Los que fallaste, justo antes de que se te olviden.</small></div><button class="btn pri sm" data-act="tab" data-v="review">Repasar</button></section>` : ''}
-<section class="sec"><div class="sech"><h2>Tus cursos</h2><span class="mute">${plural(S.courses.length, 'curso', 'cursos')}</span></div><div class="cgridh">${cards}<button class="cc new" data-act="new"><span class="tile">${ic('plus', 22)}</span><b>Nuevo curso</b><span>Elegí otro del catálogo</span></button></div></section>
+${cards ? `<section class="sec"><div class="sech"><h2>Tus otros cursos</h2></div><div class="cgridh">${cards}</div></section>` : ''}
+<section class="cnext hnew"><span class="tile">${ic('plus', 20)}</span><div><b>Sumá otro curso</b><small>Todos son gratis y dan certificado.</small></div><button class="btn line sm" data-act="new">Ver los cursos</button></section>
 ${exams.length ? `<section class="sec"><div class="sech"><h2>Exámenes</h2></div><div class="exl">${exams.map(k => { const ks = stats(k); const d = daysUntil(k.exam.date); return `<div class="exr h${k.color}"><div class="d">${d}<small>${d === 1 ? 'día' : 'días'}</small></div><div><b class="one">${esc(k.topic)}</b><small class="mute">${esc(k.exam.date.split('-').reverse().join('/'))}, meta ${k.exam.target}/10${ks.grade != null ? ', vas en ' + num(ks.grade) : ''}${ks.pace ? ', ' + plural(ks.pace, 'lección', 'lecciones') + ' por día' : ''}</small></div><button class="btn sm line" data-act="switch" data-cid="${esc(k.id)}">Ver</button></div>`; }).join('')}</div></section>` : ''}`;
   }
 
@@ -271,12 +357,15 @@ ${exams.length ? `<section class="sec"><div class="sech"><h2>Exámenes</h2></div
     const cl = curLevel(c); const hs = stonesOf(c, cl); const nextLv = c.levels[cl + 1];
     const hcard = `<div class="card hlv">${H.img(H.pose(courseDone(c) ? 'cumbre' : 'hola', { stones: hs }), 78, courseDone(c) ? H.LABEL.cumbre : `Hito con ${plural(hs, 'piedra', 'piedras')} arriba de la cabeza`)}<div><small class="kick2">Hito crece con vos</small><b>${courseDone(c) ? 'En la cumbre' : 'Nivel ' + esc(c.levels[cl].name)}</b><span class="mute">${courseDone(c) ? 'Terminaste el camino: Hito plantó la bandera.' : nextLv ? 'Al completarlo suma otra piedra.' : 'Al completarlo llega a la cumbre.'}</span></div></div>`;
     const rail = `${cur ? `<div class="card h${c.color}"><h3>Siguiente lección</h3><p><b>${esc(cur.title)}</b></p><p class="mute" style="font-size:14px">${esc(cur.desc)}</p><button class="btn hue" data-act="open" data-sid="${esc(cur.id)}">${ic('play', 18)}${st.done ? 'Continuar' : 'Empezar'}</button></div>` : ''}
-${hcard}${examCard(c, st)}<div class="card"><div class="kv"><div><b>${st.done}</b><span>lecciones completadas</span></div><div><b>${st.acc == null ? '-' : Math.round(st.acc * 100) + '%'}</b><span>de aciertos</span></div><div><b>${rv}</b><span>para repasar hoy</span></div></div>${rv ? `<button class="btn line sm" data-act="rvgo" data-cid="${esc(c.id)}">${ic('review', 18)}Repasar este curso</button>` : ''}</div>`;
+${hcard}${examCard(c, st)}${isPy(S, c) ? `<div class="card pyc"><h3>${ic('code', 18)}Editor de Python</h3><p class="mute" style="font-size:14px">Probá código cuando quieras, aparte de las lecciones.</p><button class="btn line sm" data-act="play">${ic('play', 16)}Abrir el editor</button></div>` : ''}<div class="card"><div class="kv"><div><b>${st.done}</b><span>lecciones completadas</span></div><div><b>${st.acc == null ? '-' : Math.round(st.acc * 100) + '%'}</b><span>de aciertos</span></div><div><b>${rv}</b><span>para repasar hoy</span></div></div>${rv ? `<button class="btn line sm" data-act="rvgo" data-cid="${esc(c.id)}">${ic('review', 18)}Repasar este curso</button>` : ''}</div>`;
     return `<section class="ctop h${c.color}"><div class="ccov${cp ? ' ph' : ''}">${cp ? pic(cp, '(max-width:1280px) 100vw, 980px', 'ph', true) : trail(pct(c) / 100, 150)}</div><span class="tile xl">${ic(nicheIcon(c), 34)}</span><div class="chead"><div><h1>${esc(c.topic)}</h1><p>${esc(c.nicheName)}, nivel ${esc(lvName(c))}</p></div><button class="btn line sm" data-act="csettings">${ic('sliders', 18)}Ajustes</button></div></section>
 <section class="cbar h${c.color}"><div class="pw"><div class="pbar"><i style="width:${pct(c)}%"></i></div><span>${st.done} de ${st.total} lecciones${st.acc != null ? ', ' + Math.round(st.acc * 100) + '% de aciertos' : ''}${c.exam && st.days >= 0 ? ', examen en ' + plural(st.days, 'día', 'días') : ''}</span></div>
 <div class="seg" role="group" aria-label="Vista"><button data-act="mode" data-v="map" aria-pressed="${S.cmode !== 'list'}">${ic('map', 16)} Mapa</button><button data-act="mode" data-v="list" aria-pressed="${S.cmode === 'list'}">${ic('list', 16)} Lista</button></div></section>
 ${old}${next}<div class="cgrid h${c.color}"><div>${S.cmode === 'list' ? listView(S, c, list) : mapView(S, c, list)}</div><aside class="rail">${rail}</aside></div>`;
   }
 
-  return { shell, welcome, setup, home, course, setupCourse, setupSummary, calcLine, summaryHTML, setupOk, weekDots, quests };
+  /* a course of the catalog that teaches Python: it has an editor to try code */
+  function isPy(S, c) { const k = c && c.cat && S.cat ? S.cat.courses.find(x => x.id === c.cat) : null; return !!(k && k.py); }
+
+  return { shell, welcome, setup, onboard, auth, home, course, setupCourse, setupSummary, calcLine, summaryHTML, setupOk, weekDots, quests, isPy, OB_STEPS };
 })();
