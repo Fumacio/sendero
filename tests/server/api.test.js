@@ -4,6 +4,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -19,6 +20,19 @@ const mailDir = path.join(tmp, 'mail');
 const webDir = path.join(tmp, 'web');
 
 let server, base, pool, app;
+
+/* Entrar con Google, sin Google: un par de claves propio hace de Google, y estos tokens se firman con él */
+const GID = '123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com';
+const gKeys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+const otherKeys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+const googleKey = async kid => (kid === 'k1' ? gKeys.publicKey : null);
+function gToken(claims = {}, { kid = 'k1', key = gKeys.privateKey, alg = 'RS256' } = {}) {
+  const now = Math.floor(Date.now() / 1000);
+  const body = { iss: 'https://accounts.google.com', aud: GID, azp: GID, sub: '1100220033004400', email: 'gente@gmail.com', email_verified: true, iat: now, exp: now + 3600, ...claims };
+  const enc = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const data = enc({ alg, kid, typ: 'JWT' }) + '.' + enc(body);
+  return data + '.' + crypto.sign('RSA-SHA256', Buffer.from(data), key).toString('base64url');
+}
 
 function mkWeb() {
   fs.mkdirSync(path.join(webDir, 'fotos'), { recursive: true });
@@ -62,13 +76,13 @@ async function login(email, device = 'web') {
 
 test.before(async () => {
   mkWeb();
-  const cfg = config.load({ DATABASE_URL: DB, MAIL_PROVIDER: 'file', MAIL_DIR: mailDir, STATIC_DIR: webDir, PUBLIC_URL: 'https://sendero.example', REVIEW_LOGIN: 'revision@sendero.example:Cumbre-4182' });
+  const cfg = config.load({ DATABASE_URL: DB, MAIL_PROVIDER: 'file', MAIL_DIR: mailDir, STATIC_DIR: webDir, PUBLIC_URL: 'https://sendero.example', REVIEW_LOGIN: 'revision@sendero.example:Cumbre-4182', GOOGLE_CLIENT_IDS: GID, LEGAL_VERSION: '1' });
   assert.deepEqual(cfg.problems, []);
   pool = db.connect(cfg.databaseUrl);
   await pool.query('drop table if exists kv, sessions, login_codes, users cascade; drop sequence if exists kv_rev');
   await db.migrate(pool);
   await db.migrate(pool); /* se puede aplicar dos veces */
-  app = createApp(cfg, pool, mailer(cfg));
+  app = createApp(cfg, pool, mailer(cfg), { googleKey });
   server = http.createServer(app.handle);
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   base = `http://127.0.0.1:${server.address().port}`;
@@ -409,6 +423,7 @@ test('crear una cuenta con correo y contraseña, y entrar', async () => {
   assert.equal(s.status, 200, s.text);
   assert.equal(s.json.created, true);
   assert.equal(s.json.user.email, email);
+  assert.equal(s.json.user.pw, true); assert.equal(s.json.user.google, false);
   assert.equal((await req('GET', '/api/me', { token: s.json.token })).status, 200);
   /* la contraseña no se guarda en texto */
   const row = (await pool.query('select pw, legal_version from users where email = $1', [email])).rows[0];
@@ -428,6 +443,111 @@ test('crear una cuenta con correo y contraseña, y entrar', async () => {
   assert.equal(l.status, 200, l.text);
   assert.equal(l.json.created, false);
   assert.notEqual(l.json.token, s.json.token);
+});
+
+test('entrar con Google: crea la cuenta, vuelve a entrar y rechaza tokens que no son para Sendero', async () => {
+  app.limits.clear();
+  assert.deepEqual((await req('GET', '/api/auth/options')).json, { google: GID });
+  const post = body => req('POST', '/api/auth/google', { body });
+  /* tokens que no sirven */
+  const now = Math.floor(Date.now() / 1000);
+  for (const [name, credential, error] of [
+    ['vacío', '', 'google'],
+    ['no es un token', 'a.b', 'google'],
+    ['otra firma', gToken({}, { key: otherKeys.privateKey }), 'google'],
+    ['clave desconocida', gToken({}, { kid: 'k9' }), 'google'],
+    ['otro algoritmo', gToken({}, { alg: 'HS256' }), 'google'],
+    ['para otra app', gToken({ aud: '999999999999-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz.apps.googleusercontent.com' }), 'google'],
+    ['otro emisor', gToken({ iss: 'https://evil.example' }), 'google'],
+    ['vencido', gToken({ exp: now - 3600, iat: now - 7200 }), 'google_expired'],
+    ['del futuro', gToken({ iat: now + 3600 }), 'google'],
+    ['correo sin verificar', gToken({ email_verified: false }), 'google_unverified']
+  ]) {
+    const r = await post({ credential, legal: 1 });
+    assert.equal(r.status, 400, name); assert.equal(r.json.error, error, name);
+  }
+  assert.equal((await pool.query(`select count(*)::int as n from users where email = 'gente@gmail.com'`)).rows[0].n, 0);
+
+  /* una cuenta nueva necesita la aceptación de los términos */
+  assert.equal((await post({ credential: gToken() })).json.error, 'legal');
+  const a = await post({ credential: gToken({ email: 'Gente@Gmail.com' }), legal: 1, device: 'android' });
+  assert.equal(a.status, 200, a.text);
+  assert.equal(a.json.created, true);
+  assert.equal(a.json.user.email, 'gente@gmail.com');
+  assert.equal(a.json.user.legal, 1);
+  const row = (await pool.query(`select google_sub, pw, verified_at, legal_version from users where email = 'gente@gmail.com'`)).rows[0];
+  assert.equal(row.google_sub, '1100220033004400');
+  assert.equal(row.pw, null);
+  assert.ok(row.verified_at);
+  assert.equal((await req('GET', '/api/me', { token: a.json.token })).json.user.email, 'gente@gmail.com');
+  /* la app sabe que esta cuenta entra solo con Google; puede elegir una contraseña sin escribir una actual */
+  assert.equal(a.json.user.pw, false); assert.equal(a.json.user.google, true);
+  const setPw = await req('POST', '/api/account/password', { token: a.json.token, body: { password: 'Cerro-San-Javier-9' } });
+  assert.equal(setPw.status, 200, setPw.text);
+  const withPw = await req('POST', '/api/auth/login', { body: { email: 'gente@gmail.com', password: 'Cerro-San-Javier-9' } });
+  assert.equal(withPw.status, 200, withPw.text);
+  assert.equal(withPw.json.user.pw, true); assert.equal(withPw.json.user.google, true);
+  /* la próxima vez entra a la misma cuenta, aunque el correo de Google haya cambiado */
+  const b = await post({ credential: gToken({ email: 'otro.correo@gmail.com' }) });
+  assert.equal(b.status, 200, b.text);
+  assert.equal(b.json.created, false);
+  assert.equal(b.json.user.email, 'gente@gmail.com');
+  assert.equal(b.json.user.pw, true);
+  /* la cuenta de revisión de las tiendas no entra con Google */
+  assert.equal((await post({ credential: gToken({ sub: '77', email: 'revision@sendero.example' }), legal: 1 })).json.error, 'google_other');
+  /* borrar la cuenta borra también la unión con Google */
+  assert.equal((await req('DELETE', '/api/account', { token: b.json.token })).status, 200);
+  assert.equal((await post({ credential: gToken() })).json.error, 'legal');
+});
+
+test('entrar con Google une la cuenta del mismo correo; si nunca demostró ser de ese correo, su contraseña deja de valer', async () => {
+  app.limits.clear();
+  const post = body => req('POST', '/api/auth/google', { body });
+  /* alguien creó una cuenta con el correo de otra persona, sin código: al entrar la dueña con Google, queda afuera */
+  const intruso = await req('POST', '/api/auth/signup', { body: { email: 'duena@gmail.com', password: 'Clave-del-intruso-1', legal: 1 } });
+  assert.equal(intruso.status, 200, intruso.text);
+  const d = await post({ credential: gToken({ sub: '5001', email: 'duena@gmail.com' }) });
+  assert.equal(d.status, 200, d.text);
+  assert.equal(d.json.created, false);
+  assert.equal(d.json.pwOff, true);
+  assert.equal(d.json.user.pw, false); assert.equal(d.json.user.google, true);
+  assert.equal((await req('GET', '/api/me', { token: intruso.json.token })).status, 401);
+  assert.equal((await req('POST', '/api/auth/login', { body: { email: 'duena@gmail.com', password: 'Clave-del-intruso-1' } })).json.error, 'wrong');
+  assert.equal((await req('GET', '/api/me', { token: d.json.token })).status, 200);
+
+  /* una cuenta que sí demostró su correo (con un código) se une y conserva su contraseña y sus sesiones */
+  app.limits.clear();
+  const email = 'probada@gmail.com';
+  const s = await req('POST', '/api/auth/signup', { body: { email, password: 'Montaña-alta-7', legal: 1 } });
+  assert.equal(s.status, 200, s.text);
+  await req('POST', '/api/auth/start', { body: { email } });
+  const v = await req('POST', '/api/auth/verify', { body: { email, code: lastCode(email).code, password: 'Montaña-alta-8' } });
+  assert.equal(v.status, 200, v.text);
+  const g = await post({ credential: gToken({ sub: '5002', email }) });
+  assert.equal(g.status, 200, g.text);
+  assert.equal(g.json.pwOff, undefined);
+  assert.equal((await req('GET', '/api/me', { token: v.json.token })).status, 200);
+  assert.equal((await req('POST', '/api/auth/login', { body: { email, password: 'Montaña-alta-8' } })).status, 200);
+
+  /* una cuenta ya unida a otra cuenta de Google no se une a una segunda */
+  const other = await post({ credential: gToken({ sub: '5003', email }) });
+  assert.equal(other.status, 409); assert.equal(other.json.error, 'google_other');
+});
+
+test('sin GOOGLE_CLIENT_IDS no se puede entrar con Google', async () => {
+  const cfg = config.load({ DATABASE_URL: DB, MAIL_PROVIDER: 'file', MAIL_DIR: mailDir, STATIC_DIR: webDir, LEGAL_VERSION: '1' });
+  const app2 = createApp(cfg, pool, mailer(cfg), { googleKey });
+  const s2 = http.createServer(app2.handle);
+  await new Promise(r => s2.listen(0, '127.0.0.1', r));
+  const b2 = `http://127.0.0.1:${s2.address().port}`;
+  try {
+    assert.deepEqual(await (await fetch(b2 + '/api/auth/options')).json(), { google: null });
+    const r = await fetch(b2 + '/api/auth/google', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ credential: gToken(), legal: 1 }) });
+    assert.equal(r.status, 404); assert.equal((await r.json()).error, 'google_off');
+  } finally {
+    await new Promise(r => s2.close(r));
+    app2.limits.stop();
+  }
 });
 
 test('muchos intentos de contraseña se frenan', async () => {

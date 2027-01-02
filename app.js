@@ -129,6 +129,8 @@
   }
   function patchNode(a, b) {
     if (a.nodeType !== 1) { if (a.nodeValue !== b.nodeValue) a.nodeValue = b.nodeValue; return; }
+    /* what is inside is drawn by someone else (Google's button): only these two switch */
+    if (a.hasAttribute('data-keep')) { for (const k of ['inert', 'hidden']) if (a.hasAttribute(k) !== b.hasAttribute(k)) a.toggleAttribute(k, b.hasAttribute(k)); return; }
     patchAttrs(a, b);
     const tag = a.nodeName;
     if (tag === 'TEXTAREA') { if (a !== document.activeElement && a.value !== b.value) a.value = b.value; return; }
@@ -204,6 +206,7 @@
     /* a trail starts at its newest end; once there, it stays where you scrolled it */
     app.querySelectorAll('.trail').forEach(tr => { if (!tr._end) { tr.scrollLeft = tr.scrollWidth; tr._end = true; } });
     lookOut(); markLang();
+    if (S.view === 'auth') gPaint();
     shType = S.sheet ? S.sheet.type : null;
     document.body.style.overflow = S.sheet ? 'hidden' : '';
     if (S.view === 'lesson') afterLesson();
@@ -225,6 +228,7 @@
     else if (L.cur && L.cur.checked) app.querySelector('.fb [data-act="lnext"]')?.focus({ preventScroll: true });
     /* an answer to write: the box is ready to type in as soon as the exercise appears */
     else if (L.cur && !L.cur.fx && app.querySelector('.lsn input[data-f="typed"]')) { L.cur.fx = true; app.querySelector('.lsn input[data-f="typed"]').focus({ preventScroll: true }); }
+    else if (L.cur && !L.cur.fx && $('xfx') && matchMedia('(hover:hover) and (pointer:fine)').matches) { L.cur.fx = true; const x = $('xfx'); x.focus({ preventScroll: true }); x.setSelectionRange(x.value.length, x.value.length); }
   }
   function go(view) {
     if ((S.view === 'lesson' || S.view === 'read') && view !== S.view) stopTTS();
@@ -421,6 +425,12 @@
     if (st.type === 'classify') { U.cls = st.items.map(() => null); U.order = perm(st.items.length); }
     /* a code exercise you get back to starts with what you wrote last time */
     if (st.type === 'code') { const L = S.ls; const kept = L && L.mem && L.k != null ? L.mem[L.k] : null; Object.assign(U, { code: kept != null ? kept : st.code, out: null, running: false, verdict: null }); }
+    /* a formula starts with its = already written; one you get back to, with what you wrote last time */
+    if (st.type === 'formula') {
+      const L = S.ls; const kept = L && L.mem && L.k != null ? L.mem[L.k] : null;
+      U.val = kept != null ? kept : '='; U.caret = U.val.length; U.verdict = null; U.syn = null;
+      U.pv = kept != null && window.XL ? window.XL.preview(st, U.val) : null;
+    }
     if (st.say) U.sayAuto = true;
     return U;
   }
@@ -463,7 +473,38 @@
     const [L, st, U] = curStep();
     if (!st || st.type === 'learn' || st.type === 'match' || U.checked || !V2.ready(st, U)) return;
     if (st.type === 'code') { checkCode(L, st, U); return; }
+    if (st.type === 'formula') { checkFormula(L, st, U); return; }
     U.checked = true; U.ok = judge(st, U); score(L, U.ok, U.ok); feel(U.ok); render();
+  }
+  /* ---------- a formula: the sheet calculates it and compares it with the solution ---------- */
+  function checkFormula(L, st, U) {
+    const X = window.XL;
+    /* without the sheet the exercise can't be checked: it is shown solved and does not count against you */
+    if (!X) { U.checked = true; U.ok = true; U.verdict = { ok: true, kind: 'nosheet', msg: '' }; score(L, true, true); render(); return; }
+    const v = X.check(st, U.val);
+    /* a formula the sheet can't read is not an answer yet: the sheet says what to fix, like Excel does */
+    if (v.kind === 'syntax') { U.syn = v.msg; render(); return; }
+    U.checked = true; U.ok = v.ok || v.kind === 'bad'; U.verdict = v;
+    U.res = X.preview(st, U.val).vals;
+    if (!U.ok) { L.mem = L.mem || {}; L.mem[L.k] = U.val; } else if (L.mem) delete L.mem[L.k];
+    score(L, U.ok, U.ok); feel(U.ok); render();
+  }
+  /* writing in the formula: a symbol, a cell address or the name of a function, where the caret is */
+  function fxInsert(text, back) {
+    const el = $('xfx'); if (!el || el.readOnly) return;
+    const [, st, U] = curStep(); if (!st || !U || U.checked) return;
+    if (document.activeElement !== el) { el.focus({ preventScroll: true }); const c = U.caret == null ? el.value.length : U.caret; el.setSelectionRange(c, c); }
+    /* nothing goes before the = that starts the formula */
+    const lo = el.value.startsWith('=') ? 1 : 0;
+    const a = Math.max(lo, el.selectionStart == null ? el.value.length : el.selectionStart), b = Math.max(a, el.selectionEnd == null ? a : el.selectionEnd);
+    el.setRangeText(text, Math.max(lo, a - (back || 0)), b, 'end');
+    fxTyped(el);
+  }
+  function fxTyped(el) {
+    const [, st, U] = curStep(); if (!st || !U || U.checked || st.type !== 'formula') return;
+    U.val = el.value; U.caret = el.selectionStart; U.syn = null;
+    U.pv = window.XL ? window.XL.preview(st, U.val) : null;
+    render();
   }
   /* ---------- code: run it, and check it against what the exercise asks ---------- */
   async function runCode(L, st, U) {
@@ -1086,6 +1127,7 @@
     else if (f === 'edate' && S.edit) S.edit.date = el.value;
     else if (f === 'etarget' && S.edit) { S.edit.target = +el.value; const g = $('egv'); if (g) g.textContent = el.value; }
     else if (f === 'remind' && /^([01]\d|2[0-3]):[0-5]\d$/.test(el.value)) { S.profile.remind = el.value; saveProfileSoon(); }
+    else if (f === 'fx') fxTyped(el);
     else if (f === 'typed' || f === 'code') {
       const [, st, U] = curStep(); if (!st || !U || U.checked) return;
       if (f === 'code') { U.code = el.value; paintEditor(el); } else U.val = el.value;
@@ -1102,6 +1144,8 @@
       /* without drawing the screen again, so what is being typed stays */
       S.au.legal = el.checked;
       if (el.checked && S.au.err === LEGAL_ERR) { S.au.err = ''; const fe = app.querySelector('.au .ferr'); if (fe) fe.remove(); }
+      const cv = app.querySelector('.gcover'); if (cv) cv.hidden = el.checked;
+      const gb = $('gbtn'); if (gb && S.au.mode === 'signup') gb.toggleAttribute('inert', !el.checked);
     }
     else if (f === 'obremind' && S.ob && /^([01]\d|2[0-3]):[0-5]\d$/.test(el.value)) S.ob.remind = el.value;
   });
@@ -1121,6 +1165,8 @@
     obremind: () => obRemind(),
     obskip: () => { S.ob.remindOn = false; obNext(); },
     aumode: b => { const A = S.au; if (!A || A.busy) return; keepTyped(); A.mode = b.dataset.v; A.err = ''; A.note = ''; render(); },
+    gnative: () => gNative(),
+    gneed: () => { const A = S.au; if (A && !A.busy) fail(A, LEGAL_ERR, 'aulegal'); },
     aunew: () => { if (S.au && S.au.busy) return; keepTyped(); if (S.courses.length) openAuth('signup', 'legacy'); else startOb(); },
     aushow: () => { const A = S.au; if (!A) return; keepTyped(); A.show = !A.show; render(); const p = $('aupw'); if (p) p.focus(); },
     auback: () => authBack(),
@@ -1132,7 +1178,8 @@
     switcher: () => { S.swq = ''; openSheet({ type: 'switcher' }); },
     new: () => newCourse(),
     area: b => { S.form.niche = b.dataset.v; S.form.course = ''; fixForm(); render(); },
-    pickc: b => { S.form.course = b.dataset.v; fixForm(); render(); },
+    /* the first screen lists every course, so choosing one also chooses its area */
+    pickc: b => { const k = S.cat && S.cat.courses.find(x => x.id === b.dataset.v); if (k) S.form.niche = k.area; S.form.course = b.dataset.v; fixForm(); render(); },
     lvl: b => { const k = V1.setupCourse(S); const l = k && k.levels.find(x => x.name === b.dataset.v); if (l && l.units) { S.form.start = l.name; render(); } },
     fgoal: b => { S.form.goal = +b.dataset.v; render(); },
     exam: () => { S.form.examOn = !S.form.examOn; render(); },
@@ -1173,6 +1220,11 @@
     lcls: b => { const [, st, U] = curStep(); if (!st || st.type !== 'classify' || U.checked) return; const i = +b.dataset.k, v = +b.dataset.v; if (st.items[i] && st.cats[v] != null) { U.cls[i] = U.cls[i] === v ? null : v; render(); } },
     crun: () => { const [L, st, U] = curStep(); if (st && st.type === 'code' && !U.checked) runCode(L, st, U); },
     creset: () => { const [, st, U] = curStep(); if (!st || st.type !== 'code' || U.checked) return; U.code = st.code; U.out = null; const ta = app.querySelector('.lsn .edta'); if (ta) { ta.value = st.code; paintEditor(ta); } render(); },
+    xkey: b => fxInsert(b.dataset.v),
+    xcell: b => fxInsert(b.dataset.a),
+    xfn: b => fxInsert(b.dataset.v + '(', +b.dataset.n || 0),
+    /* a cell of a card or an exercise tapped: the formula bar shows what it has */
+    xsel: b => { const [L, st, , e] = shown(); if (!L || !st) return; const k = e ? e.k : L.k; L.xsel = L.xsel && L.xsel.k === k && L.xsel.a === b.dataset.a ? null : { k, a: b.dataset.a }; render(); },
     ckey: b => { const ta = app.querySelector('.edta:not([readonly])'); if (!ta) return; if (document.activeElement !== ta) { ta.focus({ preventScroll: true }); } editorInsert(ta, b.dataset.v); },
     ltok: b => fillTok(+b.dataset.k),
     lslot: b => fillSlot(+b.dataset.k),
@@ -1268,13 +1320,25 @@
     }
   });
   app.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' || !(e.target.matches && e.target.matches('input[data-f="typed"]'))) return;
+    if (e.key !== 'Enter' || !(e.target.matches && e.target.matches('input[data-f="typed"], input[data-f="fx"]'))) return;
     e.preventDefault(); const [, st, U] = curStep(); if (!st) return;
     if (U.checked) next(); else check();
   });
   app.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('edta')) syncScroll(e.target); }, true);
   /* the symbols under the editor write without taking the focus away from it, so the phone keyboard stays open */
-  app.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.edkb')) e.preventDefault(); });
+  app.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.edkb, .xsug, [data-act="xcell"]')) e.preventDefault(); });
+  /* moving the caret in the formula changes which functions are suggested */
+  const caretMoved = e => { if (e.target.id !== 'xfx') return; const [, st, U] = curStep(); if (!U || U.checked || U.caret === e.target.selectionStart) return; U.caret = e.target.selectionStart; render(); };
+  app.addEventListener('keyup', caretMoved);
+  app.addEventListener('click', caretMoved);
+  /* entering the formula with the caret before its = puts the caret at the end; a selection is left as it is */
+  app.addEventListener('focusin', e => {
+    const el = e.target; if (el.id !== 'xfx') return;
+    setTimeout(() => {
+      if (document.activeElement !== el || !el.value.startsWith('=') || el.selectionStart !== 0 || el.selectionEnd !== 0) return;
+      el.setSelectionRange(el.value.length, el.value.length); caretMoved({ target: el });
+    }, 0);
+  });
   window.addEventListener('resize', () => { if (S.view === 'lesson') drawLines(); });
   /* keys in a lesson: 1 to 9 (or a to d) pick, Backspace takes back a piece, Enter checks and continues */
   document.addEventListener('keydown', e => {
@@ -1376,6 +1440,9 @@
     await load();
     PL.ready();
     if (S.acct) PL.flush().catch(() => {});
+    /* without an account: ask the server now whether Google is on (it also wakes it up). Google's own library loads
+       only with the screens to enter or create the account */
+    else PL.googleId().catch(() => {});
   }
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const LEGAL_ERR = 'Para crear tu cuenta, marcá la casilla: aceptás los términos y la política de privacidad.';
@@ -1425,6 +1492,69 @@
     const prev = S.au || {};
     S.au = { mode, from: from || (prev.mode === 'signup' ? prev.from : ''), email: email != null ? email : prev.email || S.loginEmail || '', legal: !!prev.legal, busy: false, err: '', note: '', show: false };
     go('auth');
+    gPrep();
+  }
+  /* ---------- entrar con Google ----------
+     S.g: whether the server has it on, and its Google client. On the web, Google's library draws the button and hands
+     over a token; on Android, the app's own plugin asks the system for it. Either way the token goes to the server */
+  let gLib = null, pwOffNote = false;
+  async function gPrep() {
+    if (!S.own || (S.g && (S.g.ready || S.g.busy))) return;
+    S.g = { busy: true, ready: false };
+    let id = null, ready = false;
+    try { id = await PL.googleId(); } catch {}
+    if (id && S.native) ready = PL.googleNativeOk();
+    else if (id) {
+      gLib = await PL.gsiLoad();
+      if (gLib) { try { gLib.initialize({ client_id: id, callback: r => gSend(r && r.credential), ux_mode: 'popup', auto_select: false }); ready = true; } catch {} }
+    }
+    S.g = { id, ready, busy: false };
+    if (ready && S.view === 'auth') render();
+  }
+  /* Google's button, drawn again only when the screen is new, the theme changed or it has another width */
+  function gPaint() {
+    const el = $('gbtn'); if (!el || !gLib || !S.g || !S.g.ready) return;
+    const w = Math.max(200, Math.min(400, Math.round(el.getBoundingClientRect().width || 320)));
+    const theme = S.dark ? 'filled_black' : 'outline', k = theme + '|' + w;
+    if (el._gk === k && el.firstChild) return;
+    el._gk = k; el.textContent = '';
+    try { gLib.renderButton(el, { type: 'standard', theme, size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', width: w, locale: 'es-419' }); } catch {}
+  }
+  async function gNative() {
+    const A = S.au; if (!A || A.busy || !S.g || !S.g.ready) return;
+    if (A.mode === 'signup' && !A.legal) { fail(A, LEGAL_ERR, 'aulegal'); return; }
+    keepTyped();
+    A.busy = true; A.err = ''; A.note = ''; A.errAt = ''; render();
+    let tok;
+    try { tok = await PL.googleNative(S.g.id); }
+    catch (err) { if (S.au === A) fail(A, err.message, null, 'g'); return; }
+    if (S.au !== A) return;
+    A.busy = false;
+    if (tok) gSend(tok); else render();
+  }
+  async function gSend(cred) {
+    const A = S.au; if (!A || A.busy || !cred || S.view !== 'auth') return;
+    /* the box is ticked by the person: without it there is no new account, with Google either */
+    if (A.mode === 'signup' && !A.legal) { fail(A, LEGAL_ERR, 'aulegal'); return; }
+    A.busy = true; A.err = ''; A.note = ''; A.errAt = ''; render();
+    clearTimeout(profT);
+    try { if (S.loaded && S.courses.length) await S.store.set('profile', S.profile); } catch {}
+    let r;
+    try { r = await PL.google(cred, A.legal ? PL.legal : 0); }
+    catch (err) {
+      if (S.au !== A) return;
+      if (err.code === 'legal') {
+        A.mode = 'signup'; A.busy = false; A.err = ''; A.errAt = 'g';
+        A.note = 'Todavía no tenés una cuenta en Sendero. Para crearla con Google, marcá la casilla y tocá de nuevo Continuar con Google.';
+        render(); return;
+      }
+      fail(A, err.message, null, 'g');
+      return;
+    }
+    if (S.au !== A) return;
+    pwOffNote = !!r.pwOff;
+    if (r.choose) { openSheet({ type: 'keep', mine: sumUp(r.choose.mine), theirs: sumUp(r.choose.theirs), email: r.email }); return; }
+    await entered(r);
   }
   /* what is typed survives the screen being drawn again */
   function keepTyped() { const A = S.au; if (!A) return; const m = $('aumail'); if (m) A.email = m.value.trim(); }
@@ -1436,11 +1566,12 @@
     S.au = null; go('welcome');
   }
   const pwErr = p => (p.length < 8 ? 'La contraseña tiene que tener al menos 8 caracteres.' : p.length > 128 ? 'La contraseña puede tener hasta 128 caracteres.' : '');
-  function fail(A, msg, focusId) { A.busy = false; A.err = msg; render(); const n = focusId && $(focusId); if (n) n.focus(); }
+  /* at: where the message goes when Google is on the screen too ('g': next to Google's button) */
+  function fail(A, msg, focusId, at) { A.busy = false; A.err = msg; A.errAt = at || (focusId === 'aulegal' ? 'aulegal' : ''); render(); const n = focusId && $(focusId); if (n) n.focus(); }
   const helpLine = () => (PL.contact ? ` Si no te llega, escribinos a <a href="mailto:${esc(PL.contact)}">${esc(PL.contact)}</a> desde ese correo y te ayudamos.` : '');
   async function sendCode(email, again) {
     const A = S.au; if (!A) return;
-    A.busy = true; A.err = ''; A.note = ''; render();
+    A.busy = true; A.err = ''; A.note = ''; A.errAt = ''; render();
     try { await PL.start(email); if (S.au !== A) return; A.mode = 'code'; A.busy = false; A.note = again ? 'Te mandamos un código nuevo.' : ''; render(); }
     catch (err) {
       if (S.au !== A) return;
@@ -1462,7 +1593,7 @@
     if (A.mode !== 'login') { const e = pwErr(pw); if (e) { fail(A, e, 'aupw'); return; } }
     /* the box is ticked by the person, never by the app: it is their consent */
     if (A.mode === 'signup' && !A.legal) { fail(A, LEGAL_ERR, 'aulegal'); return; }
-    A.busy = true; A.err = ''; A.note = ''; render();
+    A.busy = true; A.err = ''; A.note = ''; A.errAt = ''; render();
     clearTimeout(profT);
     try { if (S.loaded && S.courses.length) await S.store.set('profile', S.profile); } catch {}
     let r;
@@ -1487,7 +1618,9 @@
     H.busy = true; H.err = ''; render();
     try { await PL.changePassword(cur, nw); }
     catch (err) { if (S.sheet === H) { H.busy = false; H.err = err.message; render(); } return; }
-    closeSheet(); toast('Cambiaste tu contraseña.');
+    const had = !S.acct || S.acct.pw !== false;
+    S.acct = PL.account();
+    closeSheet(); toast(had ? 'Cambiaste tu contraseña.' : 'Listo: ahora también podés entrar con tu correo y esa contraseña.');
   }
   /* what each side has, for choosing which one stays */
   function sumUp(side) {
@@ -1509,6 +1642,8 @@
     S.profile = newProfile(); S.courses = []; S.course = null;
     await load(fromOb ? obFinish : null);
     S.au = null;
+    /* an account that never proved its address: entering with Google left its password and other sessions behind */
+    if (pwOffNote) { pwOffNote = false; toast('Entraste con Google. Por seguridad, la contraseña que tenía esta cuenta dejó de valer y se cerraron las otras sesiones. Si querés una, elegila en Perfil.', 10000); return; }
     toast(r.created ? (fromOb ? 'Listo: tu cuenta está creada. Empezá por la primera lección.' : 'Listo: tu cuenta está creada y tu progreso quedó guardado.')
       : r.kept === 'mine' ? 'Listo: tu cuenta ahora tiene el progreso de este dispositivo.' : 'Listo: entraste a tu cuenta.', 5200);
   }
@@ -1536,6 +1671,7 @@
     try { await S.store.set('profile', S.profile); } catch {}
     const r = await PL.signOut(force);
     if (r.pending) { if (S.sheet === H) { H.busy = false; H.pending = r.pending; render(); } return; }
+    if (PL.googleOut) PL.googleOut();
     await resetAll('Cerraste sesión. Tu progreso quedó guardado en tu cuenta.');
   }
   async function deleteAccount() {
@@ -1543,6 +1679,7 @@
     H.busy = true; H.err = ''; render();
     try { await PL.removeAccount(); }
     catch (err) { if (S.sheet === H) { H.busy = false; H.err = err.message; render(); } return; }
+    if (PL.googleOut) PL.googleOut();
     await resetAll('Borramos tu cuenta y todo tu progreso.');
   }
 

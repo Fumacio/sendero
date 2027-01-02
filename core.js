@@ -654,6 +654,29 @@ window.SD = (() => {
   /* ---------- lesson steps: each one checked before it is shown, so a broken step is left out instead of breaking the lesson ---------- */
   const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
   const BLANK = /_{3,}/;
+  /* a small sheet to show with a card or an exercise: up to 14 rows and 8 columns (A to H) of numbers, texts, dates ({d:'2027-03-15'}),
+     logicals and formulas ('=SUMA(B2:B5)'), with the format of some columns, named ranges and the date that counts as today */
+  const CELL = /^[A-H](?:1[0-4]|[1-9])$/;
+  const SHEET_FMTS = ['$', '%', 'fecha', '0,00', '0'];
+  const cleanCell = x => (typeof x === 'number' ? (Number.isFinite(x) ? x : null) : typeof x === 'boolean' ? x
+    : typeof x === 'string' ? x.slice(0, 120) || null : x && typeof x === 'object' && typeof x.d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.d) ? { d: x.d } : null);
+  function cleanSheet(r) {
+    if (!Array.isArray(r.grid)) return {};
+    const grid = r.grid.slice(0, 14).map(row => (Array.isArray(row) ? row.slice(0, 8) : []).map(cleanCell));
+    if (!grid.some(row => row.some(x => x !== null))) return {};
+    const out = { grid };
+    const fmt = {};
+    if (r.fmt && typeof r.fmt === 'object') for (const [k, v] of Object.entries(r.fmt)) if (/^[A-H]$/.test(k) && SHEET_FMTS.includes(v)) fmt[k] = v;
+    if (Object.keys(fmt).length) out.fmt = fmt;
+    const names = {};
+    if (r.names && typeof r.names === 'object') for (const [k, v] of Object.entries(r.names).slice(0, 6)) {
+      if (/^[A-Za-zÁÉÍÓÚÑáéíóúñ_][\wÁÉÍÓÚÑáéíóúñ.]{0,30}$/.test(k) && !/^[A-Za-z]{1,3}\d+$/.test(k) && typeof v === 'string' && /^\$?[A-H]\$?\d{1,2}(:\$?[A-H]\$?\d{1,2})?$/.test(v)) names[k] = v;
+    }
+    if (Object.keys(names).length) out.names = names;
+    if (typeof r.hoy === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.hoy)) out.hoy = r.hoy;
+    for (const k of ['sel', 'ask']) if (typeof r[k] === 'string' && CELL.test(r[k])) out[k] = r[k];
+    return out;
+  }
   const holes = s => String(s || '').split(BLANK).length - 1;
   function cleanStep(r, code) {
     if (!r || typeof r !== 'object') return null;
@@ -661,10 +684,10 @@ window.SD = (() => {
     const snippet = typeof r.code === 'string' ? r.code.replace(/\r/g, '').replace(/^\n+|\s+$/g, '').slice(0, 1400) : '';
     if (type === 'learn') {
       const text = str(r.text, 900); if (!text) return null;
-      return { type, title: str(r.title, 90), text, ...(snippet ? { code: snippet } : {}) };
+      return { type, title: str(r.title, 90), text, ...(snippet ? { code: snippet } : {}), ...cleanSheet(r) };
     }
     const q = str(r.q || r.question, 320); if (!q) return null;
-    const base = { why: str(r.why, 500), hint: str(r.hint, 240), topic: str(r.topic, 60) };
+    const base = { why: str(r.why, 500), hint: str(r.hint, 240), topic: str(r.topic, 60), ...cleanSheet(r) };
     if (type === 'choice') {
       const options = (Array.isArray(r.options) ? r.options : []).map(o => str(o, 200)).filter(Boolean).slice(0, 4);
       const a = +r.answer;
@@ -712,6 +735,17 @@ window.SD = (() => {
         if (nf < 3 && /^[\w-]{1,30}\.(txt|csv)$/.test(k) && typeof v === 'string' && v.length <= 3000) { files[k] = v.replace(/\r/g, ''); nf++; }
       }
       return { type, q, code: snippet, solution, ...(expect != null ? { expect } : {}), ...(tests ? { tests } : {}), ...(stdin.length ? { stdin } : {}), ...(nf ? { files } : {}), ...(must.length ? { must } : {}), ...base };
+    }
+    /* write a formula in a sheet: it is right when it gives what the solution gives, also with other data and when it is copied */
+    if (type === 'formula') {
+      if (!base.grid) return null;
+      const cell = typeof r.cell === 'string' && CELL.test(r.cell) ? r.cell : '';
+      const solution = str(r.solution, 300);
+      if (!cell || !/^=/.test(solution)) return null;
+      const fill = typeof r.fill === 'string' && /^[A-H](?:1[0-4]|[1-9]):[A-H](?:1[0-4]|[1-9])$/.test(r.fill) ? r.fill : '';
+      const must = (Array.isArray(r.must) ? r.must : []).filter(m => m && typeof m.re === 'string' && m.re.length <= 120 && reOk(m.re))
+        .map(m => ({ re: m.re, msg: str(m.msg, 160) || 'Seguí lo que pide la consigna.' })).slice(0, 4);
+      return { type, q, cell, ...(fill ? { fill } : {}), solution, ...(must.length ? { must } : {}), ...(r.noref === true ? { noref: true } : {}), ...(r.vary === false ? { vary: false } : {}), ...base };
     }
     /* hear a phrase and pick what it says or means */
     if (type === 'listen') {
@@ -796,6 +830,7 @@ window.SD = (() => {
   const TF = b => (b ? 'Verdadero' : 'Falso');
   /* ---------- code: a light highlighter for the editor blocks (keywords, strings, numbers, comments, calls) ---------- */
   const KW = new Set(('def return if else elif for while in import from as class function const let var new try except catch finally with lambda async await yield break continue pass raise throw switch case default do of not and or is del global True False None true false null undefined this self print len range input int str float bool list dict set tuple type echo public private static void ' +
+    /* Blood */ 'fn pub priv namespace struct enum match test assert loop needs fails fail mut move u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 Vec Option Result Map ' +
     'SELECT FROM WHERE JOIN LEFT RIGHT INNER OUTER ON GROUP BY ORDER INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE AND OR NOT AS LIMIT HAVING DISTINCT COUNT SUM AVG MAX MIN NULL IS IN LIKE BETWEEN').split(' '));
   function hl(src) {
     const s = String(src || ''); const re = /(^|[ \t])((?:#|\/\/|--) [^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/gm;

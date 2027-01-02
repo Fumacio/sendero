@@ -298,8 +298,9 @@ button.orow:active:not([disabled]){transform:translateY(2px);box-shadow:0 1px 0 
 .orow.bad{border-color:var(--bad);box-shadow:0 3px 0 var(--bad);background:var(--badsoft)}
 .orow.bad>i{background:var(--bad)}
 .orow[disabled]{cursor:default;color:inherit}
-.mono .orow{font:500 14.5px/1.5 var(--mono);background:#16181d;color:#e9e7e4;border-color:#2c2f37;box-shadow:0 3px 0 #2c2f37}
-.mono .orow>span{white-space:pre;overflow-x:auto}
+.mono .orow{font:500 14px/1.5 var(--mono);background:#16181d;color:#e9e7e4;border-color:#2c2f37;box-shadow:0 3px 0 #2c2f37}
+/* a long line wraps, with the rest of it indented, instead of hiding past the edge: a row is a button, and swiping it sideways to read is awkward */
+.mono .orow>span{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:calc(var(--ind,0ch) + 2ch);text-indent:-2ch}
 .mono .orow code{background:none;padding:0;font:inherit;color:inherit}
 .mono .orow.hole{background:transparent;border-color:var(--line);box-shadow:none}
 .mono .orow.ghost{background:var(--bg3);border-color:var(--bg3);box-shadow:none}
@@ -354,7 +355,7 @@ button.orow:active:not([disabled]){transform:translateY(2px);box-shadow:0 1px 0 
 .fillok{color:var(--ok)}
 .fol{margin:2px 0 0;padding-left:1.5em;display:grid;gap:2px}
 .fol.mono{font:14.5px/1.5 var(--mono);padding-left:2.7em;overflow-x:auto}
-.fol.mono code{background:none;padding:0;white-space:pre;font:inherit}
+.fol.mono code{display:block;background:none;padding:0 0 0 calc(var(--ind,0ch) + 2ch);text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 .fbn{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2)}
 .fbr{display:flex;gap:10px;margin-top:2px}
 .fbr .btn{flex:1}
@@ -504,6 +505,19 @@ button.orow:active:not([disabled]){transform:translateY(2px);box-shadow:0 1px 0 
 .legalnote{font-size:13px;margin:0}
 .legalnote a{color:inherit;text-underline-offset:2px}
 .ferr{margin:0;color:var(--bad);font-weight:600;font-size:15px}
+/* Continuar con Google. On the web Google draws its button inside .gsi; in the app it is ours, following Google's guidelines
+   (white with a grey border, or near-black in the dark theme, and the G in its colours) */
+.gwrap{position:relative;min-height:44px}
+.gsi{display:flex;justify-content:center;min-height:44px;width:100%}
+.gcover{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;border-radius:999px}
+.gcover:focus-visible{outline:3px solid var(--brandink);outline-offset:2px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:0 16px;border-radius:999px;border:1px solid light-dark(#747775,#8e918f);background:light-dark(#fff,#131314);color:light-dark(#1f1f1f,#e3e3e3);font:500 15px/20px Roboto,system-ui,sans-serif;cursor:pointer}
+.gbtn:disabled{opacity:.6;cursor:default}
+.gbtn:focus-visible{outline:3px solid var(--brandink);outline-offset:2px}
+.glogo{flex:none}
+.fbflag{display:block;margin-top:10px;text-align:center;font-size:13.5px;color:inherit;opacity:.8;text-underline-offset:2px}
+.ordiv{display:flex;align-items:center;gap:12px;margin:4px 0;color:var(--ink2);font-size:14px}
+.ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:var(--line)}
 .fnote{margin:0;color:var(--ink2);font-size:15px}
 .inp.code{font-size:24px;letter-spacing:.3em;font-variant-numeric:tabular-nums;text-align:center}
 .btn.dangerline{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
@@ -596,6 +610,48 @@ button.orow:active:not([disabled]){transform:translateY(2px);box-shadow:0 1px 0 
 .nu{font-weight:800;color:var(--ink2);font-size:18px}
 .tin.ok,.nin.ok{border-color:var(--ok);box-shadow:0 3px 0 var(--ok);background:var(--oksoft)}
 .tin.bad,.nin.bad{border-color:var(--bad);box-shadow:0 3px 0 var(--bad);background:var(--badsoft)}
+
+/* ---------- a sheet: a table with columns A, B, C and rows 1, 2, 3, and the formula to write ---------- */
+.xg{display:grid;gap:8px;min-width:0}
+.lcard .xg{margin-top:2px}
+.xfb{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);font-size:15px;min-width:0}
+.xfb code{font:600 15px var(--mono);overflow-wrap:anywhere;min-width:0}
+.xfa{flex:none;font:800 13px var(--mono);color:var(--ink2);min-width:2.4em}
+.xfx{flex:none;font:italic 700 13px Georgia,serif;color:var(--ink2)}
+.xsc{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:2px solid var(--line);max-width:100%}
+.xt{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;background:var(--bg);min-width:100%}
+.xt th{background:var(--bg2);color:var(--ink2);font-weight:700;font-size:12px;text-align:center;padding:4px 6px;border:1px solid var(--line);min-width:28px}
+.xt thead th{height:26px}
+.xt tr>th:first-child{width:30px}
+.xt td{border:1px solid var(--line);padding:0;height:36px;min-width:60px;position:relative}
+.xc{display:block;box-sizing:border-box;width:100%;height:100%;min-height:36px;padding:7px 8px;border:0;background:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px;line-height:1.4}
+td.n .xc,td.l .xc,td.e .xc{text-align:right}
+td.l .xc,td.e .xc{text-align:center;font-size:13px;font-weight:700}
+td.e .xc{color:var(--bad)}
+button.xc:focus-visible{outline:3px solid var(--h);outline-offset:-3px}
+td.f{background-image:linear-gradient(225deg,color-mix(in srgb,var(--h) 70%,transparent) 6px,transparent 6px)}
+td.x{background:color-mix(in srgb,var(--h) 10%,var(--bg));box-shadow:inset 0 0 0 2px var(--h)}
+td.x .xc{font-weight:750}
+td.q .xc{text-align:center;color:var(--ink2);font-weight:800}
+td.sp{background:color-mix(in srgb,var(--h) 5%,var(--bg))}
+td.on{box-shadow:inset 0 0 0 2px var(--h)}
+.xfin{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);box-shadow:0 3px 0 var(--line)}
+.xfin:focus-within{border-color:var(--h);box-shadow:0 3px 0 var(--h)}
+.xfin input{flex:1;min-width:0;border:0;background:none;font:600 17px var(--mono);color:inherit;padding:12px 0;outline:none}
+.xfin.ok{border-color:var(--ok);box-shadow:0 3px 0 var(--ok);background:var(--oksoft)}
+.xfin.bad{border-color:var(--bad);box-shadow:0 3px 0 var(--bad);background:var(--badsoft)}
+.ia>.xg+.xfin{margin-top:12px}
+.xsugs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.xsug{min-height:38px;padding:0 12px;border-radius:999px;border:2px solid color-mix(in srgb,var(--h) 45%,var(--line));background:color-mix(in srgb,var(--h) 8%,var(--bg));font:700 14.5px var(--mono);color:var(--ink)}
+.xsug:active{transform:translateY(1px)}
+.ia>.xk{margin-top:10px}
+.xlive{margin:10px 0 0;min-height:1.45em;font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.xlive b{color:var(--ink);font-variant-numeric:tabular-nums}
+.xlive .e{color:var(--bad);font-weight:600}
+.xtip{margin:6px 0 0;font-size:13.5px}
+@media(hover:hover) and (pointer:fine){.xtip:last-child{display:none}}
+.xsol{font:600 15px var(--mono);overflow-wrap:anywhere}
+.lsn>.xg{margin:4px 0 14px}
 
 /* ---------- put each thing in its group ---------- */
 .cls{display:grid;gap:10px}

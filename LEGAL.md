@@ -127,7 +127,7 @@ La definición viene de la ley europea: es comerciante quien actúa con fines de
 
 - Política de privacidad: `https://TU-SITIO/privacidad`.
 - Dirección para borrar la cuenta: `https://TU-SITIO/borrar-cuenta`.
-- Seguridad de los datos: correo, apodo y progreso. Van cifrados en tránsito, no se comparten con terceros y se pueden borrar.
+- Seguridad de los datos: correo, apodo, progreso y, si entran con Google, el identificador de la cuenta de Google (en el formulario es un «ID de usuario»). Van cifrados en tránsito, no se comparten con terceros y se pueden borrar.
 - Público objetivo: 13 años o más. No marques que la app está pensada para chicos: eso la mete en las reglas de Familias, que piden mucho más.
 - Anuncios: no tiene. Funciones financieras: no ofrece (enseña finanzas, que es otra cosa).
 - Países: empezá **solo con Argentina**. Los textos están escritos para la ley argentina. Para la Unión Europea, por ejemplo, harían falta cambios (sus reglas de datos personales son otras).
@@ -160,7 +160,12 @@ Cada vez que cambies los términos o la política:
 
 **Si solo cambian tus datos de contacto** (`contact` o `address`), no hace falta todo eso: cambialos en `app.config.json` y publicá, sin subir `legalVersion`. Los términos (cláusula 16) y la política ya dicen que actualizar esos datos no cambia lo acordado. Si cambia el domicilio, actualizalo también en la AAIP y en Google Play.
 
-**Falta construir, antes del primer cambio:**
+**Historial:**
+
+- Versión 1 (28 de diciembre de 2026): la primera.
+- Versión 2 (2 de enero de 2027): se sumó Entrar con Google (qué datos da Google, el botón de Google en la web, la unión de cuentas con el mismo correo) en la política y en los términos. Se publicó en la etapa de prueba, sin usuarios reales, así que no hizo falta el aviso de 15 días. Las cuentas de prueba que aceptaron la versión 1 la conservan hasta aceptar la 2.
+
+**Falta construir, antes del primer cambio con usuarios reales:**
 
 - la pantalla que le pide a cada cuenta aceptar la versión nueva (el servidor ya guarda qué versión aceptó cada una y solo deja subirla);
 - el envío del aviso por correo a todas las cuentas.

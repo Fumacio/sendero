@@ -10,7 +10,8 @@ window.V2 = (() => {
 
   /* ---------- lesson player: one step per screen, the answer checked at once ---------- */
   const KIND = { learn: ['bulb', 'Concepto'], choice: ['target', 'Elegí la respuesta'], fill: ['note', 'Completá'], order: ['sort', 'Ordená'], tf: ['check', 'Verdadero o falso'], match: ['link', 'Uní con flechas'],
-    code: ['code', 'Escribí código'], listen: ['audio', 'Escuchá'], dialog: ['chat', 'Completá el diálogo'], type: ['keyboard', 'Escribí la respuesta'], number: ['sigma', 'Hacé la cuenta'], classify: ['columns', 'Clasificá'] };
+    code: ['code', 'Escribí código'], listen: ['audio', 'Escuchá'], dialog: ['chat', 'Completá el diálogo'], type: ['keyboard', 'Escribí la respuesta'], number: ['sigma', 'Hacé la cuenta'], classify: ['columns', 'Clasificá'],
+    formula: ['sheet', 'Escribí la fórmula'] };
   /* Hito's voice: short, with facts, no exclamation marks */
   const PRAISE = ['Bien.', 'Eso es.', 'Correcto.', 'Muy bien.'];
   function lessonPct(L) {
@@ -25,11 +26,14 @@ window.V2 = (() => {
     if (t === 'type' || t === 'number') return !!String(U.val || '').trim();
     if (t === 'classify') return U.cls.every(x => x != null);
     if (t === 'code') return !U.running && !!String(U.code || '').trim();
+    if (t === 'formula') return !!String(U.val || '').replace(/^\s*=/, '').trim();
     return false;
   };
   const money = (st, n) => (st.unit === '%' ? num(n, 2) + ' %' : st.unit ? st.unit + ' ' + num(n, 2) : num(n, 2));
   const codeBlock = src => `<pre class="lcode"><code>${hl(src)}</code></pre>`;
   const shortItems = st => !st.mono && st.items.every(x => x.length <= 26);
+  /* the leading spaces of a line of code, as a width the styles turn into a margin */
+  const indent = s => { const n = s.length - s.trimStart().length; return n ? ` style="--ind:${n}ch"` : ''; };
   function answerHTML(st) {
     if (st.type === 'choice') return inline(st.options[st.answer]);
     if (st.type === 'tf') return TF(st.answer);
@@ -38,13 +42,14 @@ window.V2 = (() => {
       const parts = st.text.split(BLANK);
       return parts.map((p, i) => inline(p) + (i < parts.length - 1 ? `<b class="fillok">${esc(st.blanks[i])}</b>` : '')).join('');
     }
-    if (st.type === 'order') return `<ol class="fol${st.mono ? ' mono' : ''}">${st.items.map(x => `<li>${st.mono ? `<code>${esc(x)}</code>` : inline(x)}</li>`).join('')}</ol>`;
+    if (st.type === 'order') return `<ol class="fol${st.mono ? ' mono' : ''}">${st.items.map(x => `<li>${st.mono ? `<code${indent(x)}>${esc(x.trimStart())}</code>` : inline(x)}</li>`).join('')}</ol>`;
     if (st.type === 'code') return `<pre class="lcode sol"><code>${hl(st.solution)}</code></pre>`;
     if (st.type === 'listen') return `${inline(st.options[st.answer])}<span class="heard">Dice: <em>${esc(st.say)}</em></span>`;
     if (st.type === 'dialog') return inline(st.options[st.answer]);
     if (st.type === 'type') return st.exact ? `<code>${esc(st.accept[0])}</code>` : `<em>${esc(st.accept[0])}</em>`;
     if (st.type === 'number') return `<b>${esc(money(st, st.answer))}</b>`;
     if (st.type === 'classify') return `<ul class="clsans">${st.items.map(x => `<li>${esc(x[0])}: <b>${esc(st.cats[x[1]])}</b></li>`).join('')}</ul>`;
+    if (st.type === 'formula') return `<code class="xsol">${esc(st.solution)}</code>`;
     return '';
   }
   /* the right answer in one line, for the lists on the end screens */
@@ -57,8 +62,10 @@ window.V2 = (() => {
     if (st.type === 'code') { const ls = st.solution.split('\n'); return `<code>${esc(ls[0])}</code>${ls.length > 1 ? ' …' : ''}`; }
     if (st.type === 'listen' || st.type === 'dialog') return inline(st.options[st.answer]);
     if (st.type === 'type') return esc(st.accept[0]);
+    if (st.type === 'formula') return `<code>${esc(st.solution)}</code>`;
     if (st.type === 'number') return esc(money(st, st.answer));
     if (st.type === 'classify') return esc(st.items.map(x => x[0] + ': ' + st.cats[x[1]]).join('; '));
+    if (st.type === 'formula') return esc(st.solution);
     return '';
   }
   function lhead(S, L) {
@@ -84,7 +91,7 @@ ${L.run >= 2 ? `<span class="hot" data-key="hot${L.run}" aria-label="${L.run} re
     const tts = S.voice ? `<button class="chipb" data-act="lspeak" aria-pressed="${!!S.ttsState}">${ic('audio', 16)}<span class="t">${S.ttsState ? 'Detener' : 'Escuchar'}</span></button>` : '';
     const tryIt = L.py && cardCode(st) ? `<button class="chipb" data-act="ltry">${ic('code', 16)}<span>Probalo</span></button>` : '';
     return `<main class="lsn h${L.color}${L.anim ? ' enter' : ''}"><div class="lk"><span class="kick">${ic('bulb', 16)}Concepto</span><span class="lkb">${tryIt}${tts}</span></div>
-<article class="lcard">${st.title ? `<h1>${inline(st.title)}</h1>` : ''}<div class="ltext">${md(st.text)}</div>${st.code ? codeBlock(st.code) : ''}</article></main>
+<article class="lcard">${st.title ? `<h1>${inline(st.title)}</h1>` : ''}<div class="ltext">${md(st.text)}</div>${sheetOf(st, L, e ? e.k : L.k, true)}${st.code ? codeBlock(st.code) : ''}</article></main>
 <div class="fb"><div class="in">${e ? navRow(L) : `<button class="btn block hue h${L.color}" data-act="lnext">Continuar</button>`}</div></div>`;
   }
   function choiceIA(st, U) {
@@ -118,12 +125,13 @@ ${L.run >= 2 ? `<span class="hot" data-key="hot${L.run}" aria-label="${L.run} re
   }
   function orderIA(st, U) {
     const chips = shortItems(st); const lay = chips ? ' wrap' : st.mono ? ' mono' : '';
-    const txt = s => (st.mono ? `<code>${hl(s)}</code>` : inline(s));
-    const seq = U.seq.map((v, p) => `<button class="orow${U.checked ? (st.items[v] === st.items[p] ? ' ok' : ' bad') : ''}" data-act="lunseq" data-k="${p}" aria-label="${p + 1}: ${esc(st.items[v].trim())}. Sacar" ${U.checked ? 'disabled' : ''}>${chips ? '' : `<i>${p + 1}</i>`}<span>${txt(st.items[v])}</span></button>`).join('');
+    /* code keeps its indentation as a margin, so a long line wraps under itself instead of leaving the spaces alone on its first row */
+    const txt = s => (st.mono ? `<span${indent(s)}><code>${hl(s.trimStart())}</code></span>` : `<span>${inline(s)}</span>`);
+    const seq = U.seq.map((v, p) => `<button class="orow${U.checked ? (st.items[v] === st.items[p] ? ' ok' : ' bad') : ''}" data-act="lunseq" data-k="${p}" aria-label="${p + 1}: ${esc(st.items[v].trim())}. Sacar" ${U.checked ? 'disabled' : ''}>${chips ? '' : `<i>${p + 1}</i>`}${txt(st.items[v])}</button>`).join('');
     const holes = chips ? '' : Array.from({ length: st.items.length - U.seq.length }, (_, i) => `<span class="orow hole" aria-hidden="true"><i>${U.seq.length + i + 1}</i></span>`).join('');
     const pool = U.checked ? '' : U.pool.map(v => (U.seq.includes(v)
-      ? `<span class="orow ghost" aria-hidden="true"><span>${txt(st.items[v])}</span></span>`
-      : `<button class="orow" data-act="lseq" data-k="${v}"><span>${txt(st.items[v])}</span></button>`)).join('');
+      ? `<span class="orow ghost" aria-hidden="true">${txt(st.items[v])}</span>`
+      : `<button class="orow" data-act="lseq" data-k="${v}">${txt(st.items[v])}</button>`)).join('');
     return `<div class="oseq${lay}" aria-label="Tu orden">${seq}${holes}</div>${pool ? `<div class="opool${lay}">${pool}</div>` : ''}`;
   }
   function matchIA(st, U) {
@@ -188,6 +196,42 @@ ${o.ro ? '' : `<div class="edk" role="toolbar" aria-label="Símbolos para escrib
     const post = st.unit === '%' ? '<span class="nu">%</span>' : '';
     return ctx + `<label class="nin${ok}">${pre}<input data-f="typed" value="${esc(U.val || '')}" inputmode="decimal" autocomplete="off" enterkeyhint="done" ${U.checked ? 'readonly' : ''} aria-label="Tu resultado${st.unit ? ', en ' + (st.unit === '%' ? 'por ciento' : st.unit) : ''}" placeholder="0">${post}</label>`;
   }
+  /* ---------- a sheet: the table of a card or an exercise, and the formula to write in it ---------- */
+  /* a cell tapped shows its formula; in an exercise, the cell asked about shows a ? until the answer is checked */
+  function sheetOf(st, L, k, done, U) {
+    if (!st.grid || !window.XL) return '';
+    const sel = L && L.xsel && L.xsel.k === k ? L.xsel.a : null;
+    return window.XL.html(st, { tap: true, sel, done: U ? U.checked : done });
+  }
+  const FXK = ['=', '(', ')', ';', ':', '$', '"', '&', '+', '-', '*', '/', '>', '<', ','];
+  /* the name being typed at the caret, for the suggestions */
+  const typingName = U => { const m = /(?:^|[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9_.$"])([A-Za-zÁÉÍÓÚÑáéíóúñ][A-Za-zÁÉÍÓÚÑáéíóúñ.]*)$/.exec(String(U.val || '').slice(0, U.caret == null ? undefined : U.caret)); return m ? m[1] : ''; };
+  function formulaIA(st, U) {
+    const X = window.XL; if (!X) return '<div class="warn">No se pudo abrir la planilla. Probá cerrar y volver a abrir la lección.</div>';
+    /* while a name is half written, its error is not shown yet: the person is still typing */
+    const name = U.checked ? '' : typingName(U);
+    const sug = name ? X.suggest(name, 4) : [];
+    const midway = !!(sug.length && U.pv && U.pv.msg && !U.syn);
+    const vals = U.checked ? U.res : midway ? null : U.pv && U.pv.vals;
+    const grid = X.html(st, { vals, cells: true, done: U.checked });
+    const ok = U.checked ? (U.ok ? ' ok' : ' bad') : '';
+    const bar = `<label class="xfin${ok}"><span class="xfa">${esc(st.cell)}</span><input id="xfx" data-f="fx" value="${esc(U.val || '')}" ${U.checked ? 'readonly' : ''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Fórmula para la celda ${esc(st.cell)}" aria-describedby="xlive"></label>`;
+    if (U.checked) return grid + bar;
+    const sugs = sug.length ? `<div class="xsugs" role="toolbar" aria-label="Funciones que empiezan con ${esc(name.toUpperCase())}">${sug.map(n => `<button class="xsug" data-act="xfn" data-v="${esc(n)}" data-n="${name.length}" tabindex="-1">${esc(n)}(</button>`).join('')}</div>` : '';
+    const keys = `<div class="edk xk" role="toolbar" aria-label="Signos para la fórmula">${FXK.map(k => `<button class="edkb" data-act="xkey" data-v="${esc(k)}" tabindex="-1" aria-label="Escribir ${esc(k)}">${esc(k)}</button>`).join('')}</div>`;
+    const ts = X.targets(st);
+    let live = '';
+    if (U.syn) live = `<span class="e">${esc(U.syn)}</span>`;
+    else if (midway) live = 'Seguí escribiendo, o elegí una función de la lista.';
+    else if (U.pv && U.pv.msg && U.pv.vals) live = `<span class="e">${esc(U.pv.msg)}</span>`;
+    else if (U.pv && U.pv.vals && U.pv.vals.length) {
+      const v = U.pv.vals[0]; const fmt = (st.fmt || {})[X.colName(ts[0].c)] || '';
+      const shown = X.isArr(v) ? (v.h > 1 || v.w > 1 ? 'varios valores, que ocupan las celdas de al lado' : X.show(v.v[0][0], fmt)) : X.show(v, fmt);
+      live = `${esc(st.cell)} da <b>${esc(shown || 'una celda vacía')}</b>${ts.length > 1 ? ', y la fórmula se copia hasta ' + esc(st.fill.split(':')[1]) : ''}.`;
+    }
+    const tip = `<p class="mute xtip">Tocá una celda para escribir su dirección en la fórmula.</p>`;
+    return grid + bar + sugs + keys + `<p class="xlive" id="xlive" aria-live="polite">${live}</p>` + (st.fill && !(U.pv && U.pv.vals) ? `<p class="mute xtip">La fórmula de ${esc(st.cell)} se copia hacia ${esc(st.fill.split(':')[1])}: pensá qué tiene que quedar fijo con $.</p>` : '') + tip;
+  }
   function classifyIA(st, U) {
     return `<div class="cls">${U.order.map(i => {
       const it = st.items[i]; const got = U.cls[i];
@@ -197,23 +241,24 @@ ${o.ro ? '' : `<div class="edk" role="toolbar" aria-label="Símbolos para escrib
   }
   const KEYS = { choice: 'Atajos: teclas 1 a 4 para elegir y Enter para comprobar.', tf: 'Atajos: V o F para elegir y Enter para comprobar.', fill: 'Atajos: números para poner las piezas, Borrar para sacar la última y Enter para comprobar.', order: 'Atajos: números para elegir, Borrar para sacar el último y Enter para comprobar.',
     listen: 'Atajos: teclas 1 a 4 para elegir, E para escuchar y Enter para comprobar.', dialog: 'Atajos: teclas 1 a 4 para elegir y Enter para comprobar.',
-    code: 'En el editor: Tab agrega sangría, Ctrl + Enter ejecuta y Esc sale del editor.', type: 'Atajo: Enter para comprobar.', number: 'Atajo: Enter para comprobar.' };
+    code: 'En el editor: Tab agrega sangría, Ctrl + Enter ejecuta y Esc sale del editor.', type: 'Atajo: Enter para comprobar.', number: 'Atajo: Enter para comprobar.', formula: 'Atajo: Enter para comprobar.' };
   function fbar(S, L, st, U, e) {
     if (!U.checked) {
       if (st.type === 'match') return `<div class="fb"><div class="in"><p class="fbt">Tocá un elemento de cada columna para unirlos.</p></div></div>`;
       return `<div class="fb"><div class="in"><button class="btn block hue h${L.color}" data-act="lcheck" ${ready(st, U) ? '' : 'disabled'}>Comprobar</button></div></div>`;
     }
     const ok = U.ok; const clean = st.type === 'match' ? U.miss === 0 : ok;
+    const flag = flagLink(S, L, st);
     const h = e ? (clean ? `${ic('check', 22, 3)}La respondiste bien` : ok ? `${ic('check', 22, 3)}Resuelta, con ${plural(U.miss, 'error', 'errores')}` : `${ic('close', 22, 3)}No era así`)
       : clean ? (L.run >= 3 ? `Bien. ${L.run} seguidas.` : PRAISE[L.k % PRAISE.length])
       : ok ? `Listo, con ${plural(U.miss, 'error', 'errores')}.`
       : 'No es así.';
     const block = st.type === 'order' || st.type === 'code' || st.type === 'classify';
-    const what = st.type === 'code' && !ok && U.verdict ? `<p class="cwhy">${esc(U.verdict.msg)}${U.verdict.line ? ` <code>${esc(U.verdict.line)}</code>` : ''}</p>${U.verdict.kind === 'output' && st.expect != null ? `<div class="cmp"><div><small>Tenía que mostrar</small><pre>${esc(st.expect.replace(/\n$/, ''))}</pre></div><div><small>Tu programa mostró</small><pre>${esc(((U.out && U.out.out) || '').replace(/\n$/, '')) || '<i>nada</i>'}</pre></div></div>` : ''}` : '';
-    const fix = ok ? '' : `${what}<div class="fans"><b>${st.type === 'code' ? 'Una solución' : 'Respuesta correcta'}</b>${block ? answerHTML(st) : `<span>${answerHTML(st)}</span>`}</div>`;
+    const what = st.type === 'formula' && !ok && U.verdict ? `<p class="cwhy">${esc(U.verdict.msg)}</p>` : st.type === 'code' && !ok && U.verdict ? `<p class="cwhy">${esc(U.verdict.msg)}${U.verdict.line ? ` <code>${esc(U.verdict.line)}</code>` : ''}</p>${U.verdict.kind === 'output' && st.expect != null ? `<div class="cmp"><div><small>Tenía que mostrar</small><pre>${esc(st.expect.replace(/\n$/, ''))}</pre></div><div><small>Tu programa mostró</small><pre>${esc(((U.out && U.out.out) || '').replace(/\n$/, '')) || '<i>nada</i>'}</pre></div></div>` : ''}` : '';
+    const fix = ok ? '' : `${what}<div class="fans"><b>${st.type === 'code' || st.type === 'formula' ? 'Una solución' : 'Respuesta correcta'}</b>${block ? answerHTML(st) : `<span>${answerHTML(st)}</span>`}</div>`;
     const why = st.why ? `<p class="why">${inline(st.why)}</p>` : '';
     const again = ok || (e && !L.retry.includes(e.k)) ? '' : `<p class="fbn">${ic('review', 15)}Te la volvemos a preguntar antes de terminar.</p>`;
-    if (e) return `<div class="fb ${ok ? 'ok' : 'no'}"><div class="in"><h3>${h}</h3>${fix}${why}${again}${navRow(L)}</div></div>`;
+    if (e) return `<div class="fb ${ok ? 'ok' : 'no'}"><div class="in"><h3>${h}</h3>${fix}${why}${again}${navRow(L)}${flag}</div></div>`;
     const fresh = !U.seen;
     const offer = !ok && (L.miss || 0) >= 2 && (L.review ? !!(st.rc && st.rs) : cardBefore(L, L.k));
     const mini = offer ? H.img(H.pose('tarjeta', { stones: L.stones }), 64, H.LABEL.tarjeta)
@@ -221,7 +266,15 @@ ${o.ro ? '' : `<div class="edk" role="toolbar" aria-label="Símbolos para escrib
       : H.play(H.frames('tambalea', { stones: L.stones }), 64, 'A Hito se le corre la piedra de arriba y la vuelve a acomodar', '', fresh, 200);
     const tip = offer ? `<p class="fbn">${ic('book', 15)}Dos seguidas que no salen: releer la tarjeta suele ayudar.</p>` : '';
     const btns = `<div class="fbr">${offer ? `<button class="btn line" data-act="lread">${ic('book', 18)}Releer</button>` : ''}<button class="btn ${ok ? 'okb' : 'badb'}" data-act="lnext">Seguir</button></div>`;
-    return `<div class="fb ${ok ? 'ok' : 'no'}${fresh ? ' pop' : ''}"><div class="in" role="status"><div class="fbh">${mini}<div><h3>${h}</h3>${ok ? why : ''}</div></div>${ok ? '' : fix + why}${again}${tip}${btns}</div></div>`;
+    return `<div class="fb ${ok ? 'ok' : 'no'}${fresh ? ' pop' : ''}"><div class="in" role="status"><div class="fbh">${mini}<div><h3>${h}</h3>${ok ? why : ''}</div></div>${ok ? '' : fix + why}${again}${tip}${btns}${flag}</div></div>`;
+  }
+  /* a mistake in an exercise goes straight to us by email, saying where it is: the lesson, the step and the question */
+  function flagLink(S, L, st) {
+    const to = window.PLAT && window.PLAT.contact; if (!to) return '';
+    const where = [st.rs || (L.s && L.s.id) || '', L.set ? 'ejercicios alternativos' : '', 'paso ' + ((L.k | 0) + 1)].filter(Boolean).join(' · ');
+    const q = String(st.q || '').replace(/[*`]/g, '').replace(/\s+/g, ' ').slice(0, 300);
+    const body = `Contanos qué está mal:\n\n\n---\n${where}\n${q}\nSendero ${S.version || ''} · ${S.native ? 'app de Android' : 'web'}`;
+    return `<a class="fbflag" href="mailto:${esc(to)}?subject=${encodeURIComponent('Un error en una lección')}&amp;body=${encodeURIComponent(body)}">¿Ves un error en este ejercicio? Avisanos</a>`;
   }
   const cardBefore = (L, k) => { for (let j = k - 1; j >= 0; j--) if (L.steps[j].type === 'learn') return true; return false; };
   function exView(S, L, st, U, e) {
@@ -232,9 +285,10 @@ ${o.ro ? '' : `<div class="edk" role="toolbar" aria-label="Símbolos para escrib
     const again = (from === 'retry' ? `<span class="chip bad">${ic('review', 14)}Otra vez</span>` : '')
       + (canRead ? `<button class="chipb" data-act="lread" aria-label="Releer el concepto">${ic('book', 16)}<span>Releer</span></button>` : '');
     const code = st.code && st.type !== 'fill' && st.type !== 'code' ? codeBlock(st.code) : '';
-    const ia = { choice: choiceIA, tf: tfIA, fill: fillIA, order: orderIA, match: matchIA, code: codeIA, listen: listenIA, dialog: dialogIA, type: typeIA, number: numberIA, classify: classifyIA }[st.type](st, U, L);
+    const grid = st.type !== 'formula' ? sheetOf(st, L, k, false, U) : '';
+    const ia = { choice: choiceIA, tf: tfIA, fill: fillIA, order: orderIA, match: matchIA, code: codeIA, listen: listenIA, dialog: dialogIA, type: typeIA, number: numberIA, classify: classifyIA, formula: formulaIA }[st.type](st, U, L);
     const hint = st.hint && !U.checked ? (U.hint ? `<p class="hintt">${ic('bulb', 18)}<span>${inline(st.hint)}</span></p>` : `<button class="link hintb" data-act="lhint">${ic('bulb', 16)}Ver una pista</button>`) : '';
-    return `<main class="lsn h${L.color}${L.anim ? ' enter' : ''}">${ctx}<div class="lk"><span class="kick">${ic(icn, 16)}${label}</span>${again ? `<span class="lkr">${again}</span>` : ''}</div><h1 class="qq">${inline(st.q)}</h1>${code}<div class="ia is-${st.type}">${ia}</div>${hint}${KEYS[st.type] && !U.checked ? `<p class="keys">${KEYS[st.type]}</p>` : ''}</main>${fbar(S, L, st, U, e)}`;
+    return `<main class="lsn h${L.color}${L.anim ? ' enter' : ''}">${ctx}<div class="lk"><span class="kick">${ic(icn, 16)}${label}</span>${again ? `<span class="lkr">${again}</span>` : ''}</div><h1 class="qq">${inline(st.q)}</h1>${code}${grid}<div class="ia is-${st.type}">${ia}</div>${hint}${KEYS[st.type] && !U.checked ? `<p class="keys">${KEYS[st.type]}</p>` : ''}</main>${fbar(S, L, st, U, e)}`;
   }
   function lesson(S) {
     const L = S.ls; if (!L) return '<main class="lsn"></main>';
@@ -344,7 +398,7 @@ ${weak.length ? `<div class="sec"><h3 style="font-size:18px">Para reforzar</h3><
   }
 
   /* ---------- reading: every concept card of a lesson, or the reading of a lesson done before the change ---------- */
-  const cardHTML = (cd, label) => `<article class="lcard">${label ? `<small class="rdn">${label}</small>` : ''}${cd.title ? `<h2>${inline(cd.title)}</h2>` : ''}<div class="ltext">${md(cd.text)}</div>${cd.code ? codeBlock(cd.code) : ''}</article>`;
+  const cardHTML = (cd, label) => `<article class="lcard">${label ? `<small class="rdn">${label}</small>` : ''}${cd.title ? `<h2>${inline(cd.title)}</h2>` : ''}<div class="ltext">${md(cd.text)}</div>${sheetOf(cd, null, -1, true)}${cd.code ? codeBlock(cd.code) : ''}</article>`;
   function read(S) {
     const R = S.rd; if (!R) return '';
     const c = S.courses.find(k => k.id === R.cid); if (!c) return '';
@@ -390,11 +444,17 @@ ${weak.length ? `<div class="sec"><h3 style="font-size:18px">Para reforzar</h3><
     const pend = window.PLAT && window.PLAT.pending ? window.PLAT.pending() : 0;
     const box = S.acct
       ? `<div class="card set"><div class="setr"><div><b class="one">${esc(S.acct.email)}</b><small>${pend ? 'Hay cambios que todavía no se guardaron en tu cuenta. Se guardan solos cuando haya conexión.' : 'Tu progreso se guarda en tu cuenta y lo seguís en cualquier dispositivo.'}</small></div>${pend ? '<button class="btn sm line" data-act="syncnow">Guardar ahora</button>' : ''}</div>
-<div class="setr"><div><b>Contraseña</b><small>Para entrar desde otros dispositivos.</small></div><button class="btn sm line" data-act="pwedit">Cambiar</button></div>
+${S.acct.pw === false
+    ? `<div class="setr"><div><b>Contraseña</b><small>Tu cuenta entra con Google. Si querés, elegí una contraseña para entrar también con tu correo.</small></div><button class="btn sm line" data-act="pwedit">Elegir</button></div>`
+    : `<div class="setr"><div><b>Contraseña</b><small>${S.acct.google ? 'Para entrar con tu correo. También podés entrar con Google.' : 'Para entrar desde otros dispositivos.'}</small></div><button class="btn sm line" data-act="pwedit">Cambiar</button></div>`}
 <div class="setr"><div><b>Cerrar sesión</b><small>Tu progreso queda en tu cuenta. En este ${S.native ? 'dispositivo' : 'navegador'} se borra.</small></div><button class="btn sm line" data-act="logout">Cerrar sesión</button></div>
 <div class="setr"><div><b>Borrar mi cuenta</b><small>Se borran tu cuenta y todo tu progreso, en todos tus dispositivos.</small></div><button class="btn sm line dangerline" data-act="delacct">Borrar</button></div></div>`
       : `<div class="card acctc"><div><b>Tu sesión terminó</b><p class="mute">Entrá de nuevo para guardar en tu cuenta lo que hiciste en este ${where}.</p></div><button class="btn pri" data-act="login">Entrar</button></div>`;
-    return `<section class="sec" id="cuenta"><div class="sech"><h2>Cuenta</h2></div>${box}</section>
+    /* comments by email, with the version and where the app runs; nothing else of the person goes in it */
+    const to = window.PLAT && window.PLAT.contact;
+    const fbBody = `\n\n\n---\nSendero ${S.version || ''} · ${S.native ? 'app de Android' : 'web'}`;
+    const talk = to ? `<section class="sec" id="comentarios"><div class="sech"><h2>Comentarios</h2></div><div class="card set"><div class="setr"><div><b>Escribinos</b><small>Algo que no anda, un error en una lección o una idea para mejorar: lo leemos todo.</small></div><a class="btn sm line" href="mailto:${esc(to)}?subject=${encodeURIComponent('Comentarios sobre Sendero')}&amp;body=${encodeURIComponent(fbBody)}">Escribir</a></div></div></section>` : '';
+    return `<section class="sec" id="cuenta"><div class="sech"><h2>Cuenta</h2></div>${box}</section>${talk}
 <p class="mute foot">${legal(S, 'terminos', 'Términos y condiciones')} · ${legal(S, 'privacidad', 'Privacidad')} · ${legal(S, 'licencias', 'Licencias y créditos')}${S.version ? ` · Versión ${esc(S.version)}` : ''}<br>Las fotos de las portadas son de Unsplash.</p>`;
   }
   function profile(S) {
@@ -537,7 +597,9 @@ ${who ? `<div class="row">${S.dl ? `<button class="btn pri" data-act="certdl"${H
     if (H.type === 'pw') {
       const off = H.busy ? ' disabled' : '';
       const fld = (id, label, auto) => `<label class="fld"><span>${label}</span><input class="inp" id="${id}" type="password" autocomplete="${auto}" autocapitalize="off" spellcheck="false" maxlength="128"${off}></label>`;
-      body = `${head('Cambiar la contraseña', 'Se cierran las sesiones abiertas en tus otros dispositivos.')}<form data-act="pwform" class="lform" novalidate>${fld('pwcur', 'Contraseña actual', 'current-password')}${fld('pwnew', 'Contraseña nueva', 'new-password')}<p class="mute fh">Al menos 8 caracteres.</p>
+      /* an account that enters only with Google has no current password to ask for */
+      const none = S.acct && S.acct.pw === false;
+      body = `${head(none ? 'Elegir una contraseña' : 'Cambiar la contraseña', none ? 'Así también podés entrar con tu correo. Se cierran las sesiones abiertas en tus otros dispositivos.' : 'Se cierran las sesiones abiertas en tus otros dispositivos.')}<form data-act="pwform" class="lform" novalidate>${none ? '' : fld('pwcur', 'Contraseña actual', 'current-password')}${fld('pwnew', none ? 'Contraseña' : 'Contraseña nueva', 'new-password')}<p class="mute fh">Al menos 8 caracteres.</p>
 <button class="btn pri" type="submit"${off}>${H.busy ? 'Guardando…' : 'Guardar'}</button></form>${H.err ? `<p class="ferr" role="alert">${esc(H.err)}</p>` : ''}`;
     }
     if (H.type === 'logout') {

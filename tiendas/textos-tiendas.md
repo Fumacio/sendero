@@ -76,8 +76,10 @@ Más niveles y cursos, en camino.
 |---|---|
 | Información personal: Dirección de correo electrónico | Funcionalidad de la app, Administración de la cuenta |
 | Información personal: Nombre (el apodo, si la persona elige uno) | Funcionalidad de la app |
+| Información personal: ID de usuario (el identificador de la cuenta de Google, solo si la persona entra con Google) | Administración de la cuenta |
 | Actividad en la app: Otro contenido generado por el usuario (progreso y respuestas) | Funcionalidad de la app |
 
+- Entrar con Google: Google nos manda también el nombre y la foto de perfil de la cuenta de Google, pero no se guardan ni se usan, así que no se declaran.
 - Con la cuenta también se guardan la contraseña (solo su hash, con scrypt), la versión y la fecha de los términos que la persona aceptó, y el tipo de dispositivo de cada sesión (Android o web). Son parte de la administración de la cuenta.
 - No se recopilan: ubicación, contactos, fotos, audio, datos financieros, identificadores del dispositivo, historial web, diagnósticos.
 

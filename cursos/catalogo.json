@@ -1953,6 +1953,535 @@
      ]
     }
    ]
+  },
+  {
+   "id": "excel",
+   "area": "negocios",
+   "title": "Excel y planillas",
+   "photo": "tablero",
+   "desc": "Del primer cálculo a un tablero completo: fórmulas, funciones, tablas dinámicas y gráficos, para Excel y Google Sheets. Escribís cada fórmula en una planilla de la app y la ves calcular.",
+   "levels": [
+    {
+     "name": "Principiante",
+     "goal": "Cargar datos, escribir tus primeras fórmulas con SUMA y PROMEDIO, fijar celdas con $ y armar un presupuesto.",
+     "file": "cursos/excel/principiante.json",
+     "units": [
+      {
+       "title": "Tu primera planilla",
+       "sessions": [
+        {
+         "id": "ex1-01",
+         "title": "La planilla por dentro",
+         "desc": "Conocés las partes de una planilla: filas, columnas, celdas y la dirección de cada celda, como B3. Y escribís tu primera fórmula.",
+         "points": [
+          "Filas, columnas y celdas",
+          "La dirección de cada celda",
+          "La barra de fórmulas",
+          "Hojas y libros"
+         ]
+        },
+        {
+         "id": "ex1-02",
+         "title": "Cargar datos",
+         "desc": "Escribís números, textos y fechas, y ves cómo los reconoce la planilla: los números a la derecha y los textos a la izquierda.",
+         "points": [
+          "Números y textos",
+          "Decimales con coma",
+          "Fechas",
+          "Una fila por registro"
+         ]
+        },
+        {
+         "id": "ex1-03",
+         "title": "Tu primera fórmula",
+         "desc": "Escribís fórmulas que calculan solas: empiezan con =, usan los signos + - * / y siguen el orden de las cuentas de la escuela.",
+         "points": [
+          "Toda fórmula empieza con =",
+          "Los signos de las cuentas",
+          "Primero multiplicar y dividir",
+          "Los paréntesis cambian el orden"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Fórmulas que trabajan solas",
+       "sessions": [
+        {
+         "id": "ex1-04",
+         "title": "Fórmulas con celdas",
+         "desc": "Escribís fórmulas con las direcciones de las celdas, para que el resultado cambie solo cuando cambian los datos, y las copiás hacia abajo.",
+         "points": [
+          "Fórmulas con referencias",
+          "Copiar una fórmula hacia abajo",
+          "Las referencias se mueven",
+          "Revisar una fórmula"
+         ]
+        },
+        {
+         "id": "ex1-05",
+         "title": "SUMA y los rangos",
+         "desc": "Usás tu primera función, SUMA, y aprendés a escribir rangos: todas las celdas de B2 a B5 en una sola referencia.",
+         "points": [
+          "Qué es un rango",
+          "La función SUMA",
+          "Sumar partes de una tabla",
+          "Autosuma"
+         ]
+        },
+        {
+         "id": "ex1-06",
+         "title": "PROMEDIO, MIN y MAX",
+         "desc": "Calculás el promedio, el valor más alto y el más bajo de una lista, y combinás funciones en una misma fórmula.",
+         "points": [
+          "PROMEDIO",
+          "MIN y MAX",
+          "Celdas vacías y ceros",
+          "Combinar funciones"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Contar, fijar y mostrar",
+       "sessions": [
+        {
+         "id": "ex1-07",
+         "title": "CONTAR y CONTARA",
+         "desc": "Contás celdas: cuántas tienen números, cuántas tienen algo escrito y cuántas están vacías. Sirve para controlar que no falte nada.",
+         "points": [
+          "CONTAR",
+          "CONTARA",
+          "CONTAR.BLANCO",
+          "Contar para controlar"
+         ]
+        },
+        {
+         "id": "ex1-08",
+         "title": "Referencias fijas con $",
+         "desc": "Usás el signo $ para que una referencia no se mueva al copiar la fórmula, como la celda del dólar o de un porcentaje que usan todas las filas.",
+         "points": [
+          "El problema al copiar",
+          "El signo $",
+          "La tecla F4",
+          "Fijar solo la fila o la columna"
+         ]
+        },
+        {
+         "id": "ex1-09",
+         "title": "El formato no cambia el valor",
+         "desc": "Le das formato de moneda, porcentaje, decimales y fecha a las celdas, y entendés que el formato cambia cómo se ve el número, no el número.",
+         "points": [
+          "Formato de moneda",
+          "Porcentajes",
+          "Decimales a la vista",
+          "Fechas con formato"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Ordenar, calcular y presupuestar",
+       "sessions": [
+        {
+         "id": "ex1-10",
+         "title": "Ordenar y filtrar",
+         "desc": "Ordenás una tabla de muchas maneras y filtrás para ver solo las filas que te interesan, sin romper los datos.",
+         "points": [
+          "Ordenar una tabla",
+          "Ordenar por varias columnas",
+          "Filtrar",
+          "Tablas listas para ordenar"
+         ]
+        },
+        {
+         "id": "ex1-11",
+         "title": "Porcentajes",
+         "desc": "Calculás porcentajes, aumentos y descuentos, qué parte del total es cada cosa y cuánto cambió un valor de un mes a otro.",
+         "points": [
+          "Calcular un porcentaje",
+          "Aumentos y descuentos",
+          "Qué parte del total",
+          "La variación entre dos valores"
+         ]
+        },
+        {
+         "id": "ex1-12",
+         "title": "Proyecto: tu presupuesto del mes",
+         "desc": "Armás un presupuesto completo: ingresos, gastos, totales, saldo, qué parte de la plata se va en cada cosa y cómo comparar con lo que gastaste de verdad.",
+         "points": [
+          "Ingresos y gastos",
+          "Totales y saldo",
+          "Cuánto se va en cada cosa",
+          "Comparar con lo real"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Intermedio",
+     "goal": "Tomar decisiones con SI, contar y sumar con condiciones, y arreglar textos, fechas y errores."
+    },
+    {
+     "name": "Avanzado",
+     "goal": "Buscar datos con BUSCARV y BUSCARX, resumir con tablas dinámicas y mostrar resultados en gráficos."
+    },
+    {
+     "name": "Experto",
+     "goal": "Armar tableros y planillas que otros puedan usar, automatizar tareas y revisar fórmulas ajenas."
+    }
+   ]
+  },
+  {
+   "id": "ingles-trabajo",
+   "area": "idiomas",
+   "title": "Inglés para el trabajo",
+   "photo": "laptop",
+   "lang": "en",
+   "desc": "El inglés de todos los días en un trabajo: emails, reuniones, videollamadas y entrevistas. Escuchás, completás conversaciones de oficina y escribís tus propias frases.",
+   "levels": [
+    {
+     "name": "Principiante",
+     "goal": "Presentarte, hablar de tu puesto y tu rutina, escribir un primer email y agendar una reunión.",
+     "file": "cursos/ingles-trabajo/principiante.json",
+     "units": [
+      {
+       "title": "Tu lugar en el trabajo",
+       "sessions": [
+        {
+         "id": "ew1-01",
+         "title": "Presentarte en el trabajo",
+         "desc": "Decís tu nombre, tu puesto y a qué te dedicás, presentás a un colega y respondés cuando te presentan a alguien.",
+         "points": [
+          "Tu nombre y tu puesto",
+          "A qué te dedicás",
+          "Presentar a un colega",
+          "Mucho gusto"
+         ]
+        },
+        {
+         "id": "ew1-02",
+         "title": "Puestos y áreas de una empresa",
+         "desc": "Nombrás los puestos y las áreas más comunes de una empresa, decís quién hace qué y hablás de tu jefe y tu equipo.",
+         "points": [
+          "Puestos comunes",
+          "Áreas de una empresa",
+          "Quién hace qué",
+          "Tu jefe y tu equipo"
+         ]
+        },
+        {
+         "id": "ew1-03",
+         "title": "Tu rutina laboral",
+         "desc": "Contás tu día de trabajo con el presente simple: a qué hora empezás y terminás, qué hacés y cada cuánto.",
+         "points": [
+          "La rutina con el presente simple",
+          "Horarios y días",
+          "Cada cuánto",
+          "Preguntar por la rutina"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Comunicarte en el día a día",
+       "sessions": [
+        {
+         "id": "ew1-04",
+         "title": "Atender el teléfono",
+         "desc": "Atendés una llamada de trabajo, preguntás por alguien, dejás y tomás un mensaje, y pedís que te deletreen o repitan algo.",
+         "points": [
+          "Atender y decir quién sos",
+          "Preguntar por alguien",
+          "Dejar un mensaje",
+          "Deletrear y pedir que repitan"
+         ]
+        },
+        {
+         "id": "ew1-05",
+         "title": "Números, horarios y fechas",
+         "desc": "Decís y entendés números grandes, precios, horarios, fechas y plazos, y evitás las confusiones más comunes entre el inglés y el castellano.",
+         "points": [
+          "Números grandes y precios",
+          "La hora",
+          "Fechas",
+          "Plazos"
+         ]
+        },
+        {
+         "id": "ew1-06",
+         "title": "Tu primer email de trabajo",
+         "desc": "Escribís un correo de trabajo corto y correcto: el saludo, para qué escribís, un pedido amable y el cierre.",
+         "points": [
+          "El saludo",
+          "Para qué escribís",
+          "Pedir con cortesía",
+          "El cierre"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Trabajar con otros",
+       "sessions": [
+        {
+         "id": "ew1-07",
+         "title": "Pedir y ofrecer ayuda",
+         "desc": "Pedís ayuda a un colega de forma amable, ofrecés una mano, aceptás o rechazás con cortesía y agradecés.",
+         "points": [
+          "Pedir ayuda",
+          "Ofrecer ayuda",
+          "Aceptar y rechazar",
+          "Agradecer"
+         ]
+        },
+        {
+         "id": "ew1-08",
+         "title": "La oficina y las herramientas",
+         "desc": "Nombrás los lugares y los objetos de una oficina, las herramientas de la computadora, y contás un problema técnico simple.",
+         "points": [
+          "Lugares de la oficina",
+          "Objetos del escritorio",
+          "La computadora",
+          "Contar un problema"
+         ]
+        },
+        {
+         "id": "ew1-09",
+         "title": "Agendar y cambiar reuniones",
+         "desc": "Proponés un día y una hora para una reunión, aceptás o proponés otro horario, y avisás si tenés que cambiarla o cancelarla.",
+         "points": [
+          "Proponer una reunión",
+          "Aceptar o proponer otro horario",
+          "Cambiar y cancelar",
+          "Confirmar"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Hablar con soltura",
+       "sessions": [
+        {
+         "id": "ew1-10",
+         "title": "Charla informal con colegas",
+         "desc": "Hacés charla informal con tus colegas: el fin de semana, el tiempo, los planes, y cerrás la conversación sin que quede incómodo.",
+         "points": [
+          "Cómo te fue el fin de semana",
+          "El tiempo y cómo va la semana",
+          "Planes y gustos",
+          "Cerrar la charla"
+         ]
+        },
+        {
+         "id": "ew1-11",
+         "title": "Videollamadas sin problemas",
+         "desc": "Empezás y terminás una videollamada, resolvés los problemas de conexión y de audio, y pedís la palabra de forma amable.",
+         "points": [
+          "Empezar la llamada",
+          "Problemas de audio y conexión",
+          "Pedir la palabra",
+          "Terminar la llamada"
+         ]
+        },
+        {
+         "id": "ew1-12",
+         "title": "Repaso: una primera entrevista corta",
+         "desc": "Usás todo lo del nivel en una entrevista corta: te presentás, contás tu experiencia y tus puntos fuertes, y hacés tus preguntas.",
+         "points": [
+          "Saludar y presentarte",
+          "Tu experiencia",
+          "Tus puntos fuertes",
+          "Tus preguntas y el cierre"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Intermedio",
+     "goal": "Preparar tu CV y una entrevista, escribir emails formales y opinar en una reunión."
+    },
+    {
+     "name": "Avanzado",
+     "goal": "Presentar, negociar, dar feedback con tacto y contar logros con números."
+    },
+    {
+     "name": "Experto",
+     "goal": "Dirigir reuniones, resolver conflictos y escribir propuestas con el tono justo."
+    }
+   ]
+  },
+  {
+   "id": "blood",
+   "area": "prog",
+   "title": "Blood desde cero",
+   "photo": "codigo",
+   "desc": "Blood es un lenguaje de programación nuevo, todavía en prueba. Aprendé a leerlo y a escribir tus primeros programas: tipos, funciones, decisiones, listas y errores, con ejemplos comprobados con su compilador.",
+   "levels": [
+    {
+     "name": "Principiante",
+     "goal": "Leer y escribir programas cortos en Blood: variables, funciones, if, bucles, listas, tipos propios y errores.",
+     "file": "cursos/blood/principiante.json",
+     "units": [
+      {
+       "title": "Primeros pasos",
+       "sessions": [
+        {
+         "id": "bl1-01",
+         "title": "Qué es Blood y tu primer programa",
+         "desc": "Conocés Blood, un lenguaje nuevo en pre-alfa, y leés tu primer programa: el molde de main, write_out y los comentarios.",
+         "points": [
+          "Qué es Blood y en qué estado está",
+          "El molde de un programa",
+          "Comentarios y líneas",
+          "Los comandos para probarlo"
+         ]
+        },
+        {
+         "id": "bl1-02",
+         "title": "Valores, variables y tipos",
+         "desc": "Guardás valores en variables con let, elegís el tipo justo para cada número, hacés cuentas y sabés qué pasa cuando una cuenta no se puede hacer.",
+         "points": [
+          "Variables con let",
+          "Los tipos básicos",
+          "Cuentas con números",
+          "Cuentas que cortan el programa"
+         ]
+        },
+        {
+         "id": "bl1-03",
+         "title": "Texto e interpolación",
+         "desc": "Armás textos con str, metés valores adentro con $ y ${}, los juntás con push y les hacés preguntas como su largo o si contienen algo.",
+         "points": [
+          "El tipo str",
+          "Meter valores en el texto",
+          "Juntar textos",
+          "Preguntas al texto"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Funciones, decisiones y bucles",
+       "sessions": [
+        {
+         "id": "bl1-04",
+         "title": "Funciones",
+         "desc": "Escribís tus propias funciones con parámetros y tipo de resultado, las llamás, usás return y sabés por qué un parámetro no se puede cambiar.",
+         "points": [
+          "Tu propia función",
+          "Varios parámetros y return",
+          "Funciones que escriben",
+          "Los parámetros son de solo lectura"
+         ]
+        },
+        {
+         "id": "bl1-05",
+         "title": "Decisiones: if y comparaciones",
+         "desc": "Hacés que el programa elija con if y else, comparás valores, combinás condiciones con && y || y usás un if que da un valor.",
+         "points": [
+          "if y else",
+          "Comparaciones",
+          "else if, && y ||",
+          "Un if que da un valor"
+         ]
+        },
+        {
+         "id": "bl1-06",
+         "title": "Bucles: for, while y loop",
+         "desc": "Repetís tareas con for sobre rangos, acumulás resultados, usás while y break, y conocés loop, el bucle con estado propio de Blood.",
+         "points": [
+          "for con rangos",
+          "Acumular en una variable",
+          "while y break",
+          "loop con estado"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Listas, Option y tipos propios",
+       "sessions": [
+        {
+         "id": "bl1-07",
+         "title": "Listas con Vec",
+         "desc": "Guardás varios valores en una lista Vec, los leés por posición, agregás, cambiás y sacás elementos, los recorrés con for y evitás posiciones que no existen.",
+         "points": [
+          "Una lista: Vec",
+          "Agregar, cambiar y sacar",
+          "Recorrer una lista",
+          "Posiciones que no existen"
+         ]
+        },
+        {
+         "id": "bl1-08",
+         "title": "Option: cuando puede no haber valor",
+         "desc": "Usás Option para los resultados que pueden faltar: devolvés .Some o .None, das un valor por si no hay, preguntás con is y cubrís los dos casos con match.",
+         "points": [
+          "Option: algo o nada",
+          "Un valor por si no hay",
+          "Preguntar con is",
+          "match para los dos casos"
+         ]
+        },
+        {
+         "id": "bl1-09",
+         "title": "Structs y métodos",
+         "desc": "Creás tus propios tipos con struct, usás valores por defecto, escribís métodos que leen y cambian sus datos, y los mostrás y comparás con @derive.",
+         "points": [
+          "Tu propio tipo con struct",
+          "Valores por defecto",
+          "Métodos",
+          "Mostrar y comparar"
+         ]
+        }
+       ]
+      },
+      {
+       "title": "Enums, pruebas y errores",
+       "sessions": [
+        {
+         "id": "bl1-10",
+         "title": "Enums y match",
+         "desc": "Definís tipos con opciones fijas con enum, cubrís cada opción con match, guardás datos dentro de una opción y sabés cuándo conviene el comodín.",
+         "points": [
+          "Un tipo con opciones: enum",
+          "match con enums",
+          "Opciones con datos",
+          "El comodín _"
+         ]
+        },
+        {
+         "id": "bl1-11",
+         "title": "Pruebas con test y assert",
+         "desc": "Escribís pruebas con test y assert, las corrés con blood test, entendés lo que muestra cuando una falla y elegís qué casos conviene probar.",
+         "points": [
+          "Qué es una prueba",
+          "assert",
+          "Correr las pruebas",
+          "Qué probar"
+         ]
+        },
+        {
+         "id": "bl1-12",
+         "title": "Errores con fails y cómo seguir",
+         "desc": "Declarás con fails lo que puede salir mal, cortás con fail, pasás la falla a quien llama o la manejás con un valor o con try, y sabés cómo seguir con Blood.",
+         "points": [
+          "Funciones que pueden fallar",
+          "Pasar la falla",
+          "Manejar la falla con try",
+          "Cómo seguir"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

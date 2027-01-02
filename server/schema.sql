@@ -13,6 +13,13 @@ alter table users add column if not exists legal_version int;
 alter table users add column if not exists legal_at timestamptz;
 -- la contraseña, como s1$sal$hash (scrypt); vacía en las cuentas viejas que entraban solo con un código por correo
 alter table users add column if not exists pw text;
+-- la cuenta de Google unida (su identificador, sub), si la persona entró con Google
+alter table users add column if not exists google_sub text;
+create unique index if not exists users_google_sub on users (google_sub) where google_sub is not null;
+-- cuándo la persona demostró que el correo es suyo (con un código por correo o entrando con Google).
+-- Una cuenta creada con contraseña y sin código no lo demostró: si después alguien entra con Google con ese correo,
+-- la contraseña deja de valer, así nadie puede crear una cuenta con el correo de otra persona y quedarse adentro
+alter table users add column if not exists verified_at timestamptz;
 
 -- una fila por dispositivo con la sesión iniciada; se guarda el hash del token, nunca el token
 create table if not exists sessions (

@@ -14,7 +14,7 @@ L10 = L('fi3-10', 'Cómo empezar a invertir',
   C('La ALyC',
     'Para comprar bonos, acciones o CEDEARs necesitás un intermediario: un **ALyC**, un agente de liquidación y compensación. Algunos bancos también lo son.\n\n'
     'El ALyC recibe tus órdenes de compra y venta y las lleva al mercado.\n\n'
-    'Antes de abrir una cuenta, verificá que esté **registrado en la CNV**: en cnv.gob.ar está la lista de agentes registrados.'),
+    'Antes de abrir una cuenta, verificá que esté **registrado en la CNV**: en cnv.gov.ar está la lista de agentes registrados.'),
   CH('¿Qué hace un ALyC?',
      ['Recibe tus órdenes de compra y venta y las lleva al mercado.', 'Te presta plata para tus gastos.', 'Cobra tus impuestos.'], 0,
      'El ALyC es el intermediario entre vos y el mercado.',
@@ -68,7 +68,7 @@ L10 = L('fi3-10', 'Cómo empezar a invertir',
   [
   CH('¿Dónde podés ver si un ALyC está registrado?',
      ['En la página de la CNV.', 'En la publicidad del mismo ALyC.', 'En un grupo de mensajes.'], 0,
-     'La CNV publica en cnv.gob.ar la lista de agentes registrados.',
+     'La CNV publica en cnv.gov.ar la lista de agentes registrados.',
      'Es el organismo que los controla.', 'ALyC'),
   CH('¿Para qué necesitás un ALyC?',
      ['Para comprar y vender bonos, acciones y CEDEARs.', 'Para pagar la luz.', 'Para sacar el DNI.'], 0,
@@ -143,7 +143,7 @@ L11 = L('fi3-11', 'Estafas de inversión',
      'Revisá la idea clave.', 'Presión para decidir'),
 
   C('Verificar en la CNV',
-    'Antes de invertir, verificá en **cnv.gob.ar** que la entidad esté registrada. La CNV también publica alertas sobre entidades que ofrecen inversiones sin estar autorizadas.\n\n'
+    'Antes de invertir, verificá en **cnv.gov.ar** que la entidad esté registrada. La CNV también publica alertas sobre entidades que ofrecen inversiones sin estar autorizadas.\n\n'
     'Si te estafaron:\n\n'
     '- Dejá de mandar plata y juntá las pruebas: mensajes, comprobantes y nombres.\n'
     '- Hacé la denuncia en la policía o en la fiscalía.\n'

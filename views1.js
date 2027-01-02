@@ -168,6 +168,21 @@ ${O.denied ? `<p class="fnote" role="status">Sin permiso no podemos avisarte. Lo
   /* ---------- creating the account, entering, and a new password ---------- */
   const pwField = (A, id, auto, label) => `<label class="fld"><span>${label}</span><span class="pww"><input class="inp" id="${id}" type="${A.show ? 'text' : 'password'}" autocomplete="${auto}" autocapitalize="off" spellcheck="false" maxlength="128" minlength="${auto === 'new-password' ? 8 : 1}" required${A.busy ? ' disabled' : ''}><button type="button" class="ib pwt" data-act="aushow" aria-pressed="${!!A.show}" aria-label="${A.show ? 'Ocultar la contraseña' : 'Mostrar la contraseña'}">${ic(A.show ? 'eyeoff' : 'eye', 20)}</button></span></label>`;
   const mailField = (A, focus) => `<label class="fld"><span>Correo</span><input class="inp" id="aumail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" value="${esc(A.email || '')}" placeholder="tu@correo.com" required${focus ? ' data-autofocus' : ''}${A.busy ? ' disabled' : ''}></label>`;
+  /* the Google G, as Google's sign-in button guidelines ask: on the web their library draws the whole button */
+  const gLogo = () => '<svg class="glogo" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+  /* Sign in with Google, above the form, when the server has it on */
+  const gOn = S => !!(S.own && S.g && S.g.ready);
+  function gBlock(S, A, off, err) {
+    /* on the web the button is Google's own (it fills #gbtn, which the app never redraws). To create an account the box
+       comes first: until it is ticked, a cover over Google's button says so instead */
+    const need = A.mode === 'signup' && !A.legal;
+    const btn = S.native
+      ? `<button type="button" class="gbtn" data-act="gnative"${off}>${gLogo()}<span>Continuar con Google</span></button>`
+      : `<div class="gwrap"><div class="gsi" id="gbtn" data-keep${need ? ' inert' : ''}></div>${A.mode === 'signup' ? `<button type="button" class="gcover" data-act="gneed" aria-label="Continuar con Google"${need ? '' : ' hidden'}></button>` : ''}</div>`;
+    return `${btn}${err}<p class="ordiv"><span>o con tu correo</span></p>`;
+  }
+  /* with Google on, an error about Google or about the consent box shows up there, the rest under the form */
+  const errTop = (S, A) => gOn(S) && (A.errAt === 'g' || A.errAt === 'aulegal');
   function auth(S) {
     const A = S.au || { mode: 'login' }; const off = A.busy ? ' disabled' : '';
     const err = A.err ? `<p class="ferr" role="alert">${esc(A.err)}</p>` : '';
@@ -177,15 +192,18 @@ ${O.denied ? `<p class="fnote" role="status">Sin permiso no podemos avisarte. Lo
     let body;
     if (A.mode === 'signup') {
       const k = setupCourse(S);
+      /* the consent is for the account, whichever way it is made: with Google on, it comes first */
+      const chk = `<label class="chk"><input type="checkbox" id="aulegal" data-f="aulegal"${A.legal ? ' checked' : ''}${off}><span>Acepto los ${legal(S, 'terminos', 'Términos y condiciones')} y la ${legal(S, 'privacidad', 'Política de privacidad')}, y doy mi consentimiento para que mis datos se guarden en servidores de los Estados Unidos.</span></label>`;
+      const g = gOn(S), top = errTop(S, A);
       body = `${obAsk('festeja', 'Creá tu cuenta', A.from === 'ob' && k ? `Así guardás tu progreso en ${esc(k.title)} y lo seguís en cualquier dispositivo.` : A.from === 'legacy' ? 'Tu progreso de este dispositivo pasa a tu cuenta, tal como está.' : 'Así guardás tu progreso y lo seguís en cualquier dispositivo.')}
-<form data-act="auform" class="lform" novalidate>${mailField(A, true)}${pwField(A, 'aupw', 'new-password', 'Contraseña')}<p class="mute fh">Al menos 8 caracteres. Mejor si es una frase que recuerdes y no usás en otro lado.</p>
-<label class="chk"><input type="checkbox" id="aulegal" data-f="aulegal"${A.legal ? ' checked' : ''}${off}><span>Acepto los ${legal(S, 'terminos', 'Términos y condiciones')} y la ${legal(S, 'privacidad', 'Política de privacidad')}, y doy mi consentimiento para que mis datos se guarden en servidores de los Estados Unidos.</span></label>
-<button class="btn pri" type="submit"${off}>${A.busy ? 'Creando tu cuenta…' : 'Crear cuenta'}</button></form>${err}${note}
+${g ? `<div class="lform">${chk}</div>${gBlock(S, A, off, top ? err + note : '')}` : ''}<form data-act="auform" class="lform" novalidate>${mailField(A, !g)}${pwField(A, 'aupw', 'new-password', 'Contraseña')}<p class="mute fh">Al menos 8 caracteres. Mejor si es una frase que recuerdes y no usás en otro lado.</p>
+${g ? '' : chk}<button class="btn pri" type="submit"${off}>${A.busy ? 'Creando tu cuenta…' : 'Crear cuenta'}</button></form>${top ? '' : err + note}
 <p class="auo">¿Ya tenés una cuenta? <button class="link" data-act="aumode" data-v="login"${off}>Entrá</button></p>`;
     } else if (A.mode === 'login') {
-      body = `${obAsk('hola', 'Entrá a tu cuenta', 'Con tu correo y tu contraseña de Sendero.')}
-<form data-act="auform" class="lform" novalidate>${mailField(A, !A.email)}${pwField(A, 'aupw', 'current-password', 'Contraseña')}
-<button class="btn pri" type="submit"${off}>${A.busy ? 'Entrando…' : 'Entrar'}</button></form>${err}${note}
+      const g = gOn(S), top = errTop(S, A);
+      body = `${obAsk('hola', 'Entrá a tu cuenta', g ? 'Con Google, o con tu correo y tu contraseña de Sendero.' : 'Con tu correo y tu contraseña de Sendero.')}
+${g ? gBlock(S, A, off, top ? err + note : '') : ''}<form data-act="auform" class="lform" novalidate>${mailField(A, !A.email && !g)}${pwField(A, 'aupw', 'current-password', 'Contraseña')}
+<button class="btn pri" type="submit"${off}>${A.busy ? 'Entrando…' : 'Entrar'}</button></form>${top ? '' : err + note}
 <p class="auo"><button class="link" data-act="aumode" data-v="reset"${off}>¿Olvidaste tu contraseña?</button></p>
 <p class="auo">¿No tenés cuenta? <button class="link" data-act="aunew"${off}>Creá una</button></p>`;
     } else if (A.mode === 'reset') {

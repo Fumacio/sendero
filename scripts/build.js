@@ -48,7 +48,7 @@ if (problems.length) {
 }
 
 /* los archivos de la app */
-const SCRIPTS = ['theme.js', 'plat.js', 'core.js', 'icons.js', 'hito.js', 'pyrun.js', 'views1.js', 'views2.js', 'app.js'];
+const SCRIPTS = ['theme.js', 'plat.js', 'core.js', 'icons.js', 'hito.js', 'pyrun.js', 'planilla.js', 'views1.js', 'views2.js', 'app.js'];
 /* Python para los ejercicios de código (Pyodide, de node_modules): se descarga recién la primera vez que hace falta */
 const PYODIDE = ['pyodide.js', 'pyodide.asm.js', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json'];
 const STYLES = ['styles.css', 'screens.css', 'hito.css'];

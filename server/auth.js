@@ -1,10 +1,12 @@
 'use strict';
 /* Cuentas con correo y contraseña. La contraseña se guarda con scrypt y una sal propia, nunca en texto.
-   El código por correo sigue para recuperar la contraseña (y para las cuentas viejas, que entraban solo con código). */
+   El código por correo sigue para recuperar la contraseña (y para las cuentas viejas, que entraban solo con código).
+   También se puede entrar con Google (google.js comprueba el token). */
 const crypto = require('node:crypto');
 const { HttpError } = require('./http');
 const { codeMail } = require('./mail');
 const { tx } = require('./db');
+const { googleKeys, verifyIdToken } = require('./google');
 
 const CODE_MINUTES = 10;
 const COOLDOWN_S = 60;
@@ -15,6 +17,7 @@ const MAX_ATTEMPTS = 5;
 const LOGIN_PER_15MIN_IP = 40;
 const LOGIN_PER_15MIN_MAIL = 10;
 const SIGNUP_PER_HOUR_IP = 30;
+const GOOGLE_PER_15MIN_IP = 40;
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 function normEmail(v) {
@@ -56,6 +59,8 @@ async function samePw(pw, stored) {
 
 function auth(ctx) {
   const { pool, cfg, mail, limits } = ctx;
+  /* las claves públicas de Google; en las pruebas se usan otras */
+  const googleKey = ctx.googleKey || googleKeys();
 
   async function start(body, ip) {
     const email = normEmail(body.email);
@@ -117,7 +122,8 @@ function auth(ctx) {
       [sha(token), userId, cfg.sessionDays, device]);
     return token;
   }
-  const userOut = u => ({ email: u.email, createdAt: u.created_at, legal: u.legal_version || 0 });
+  /* pw y google: cómo puede entrar la cuenta. Sin contraseña (entró con Google), Perfil ofrece elegir una */
+  const userOut = u => ({ email: u.email, createdAt: u.created_at, legal: u.legal_version || 0, pw: !!(u.has_pw ?? u.pw), google: !!(u.has_google ?? u.google_sub) });
 
   /* crear una cuenta: correo, contraseña y la aceptación de los términos vigentes */
   async function signup(body, ip) {
@@ -132,7 +138,7 @@ function auth(ctx) {
     return tx(pool, async c => {
       const u = await c.query(
         `insert into users (email, last_login, legal_version, legal_at, pw) values ($1, now(), $2, now(), $3)
-         on conflict (email) do nothing returning id, email, created_at, legal_version`, [email, legal, hash]);
+         on conflict (email) do nothing returning id, email, created_at, legal_version, pw is not null as has_pw, google_sub is not null as has_google`, [email, legal, hash]);
       if (!u.rowCount) throw new HttpError(409, 'exists', 'Ya hay una cuenta con ese correo. Entrá con tu contraseña.');
       await c.query('delete from login_codes where email = $1', [email]);
       const token = await newSession(c, u.rows[0].id, deviceOf(body));
@@ -158,11 +164,11 @@ function auth(ctx) {
       return tx(pool, async c => {
         const u = await c.query(
           `insert into users (email, last_login, legal_version, legal_at) values ($1, now(), $2, now())
-           on conflict (email) do update set last_login = now() returning id, email, created_at, legal_version`, [email, cfg.legalVersion]);
+           on conflict (email) do update set last_login = now() returning id, email, created_at, legal_version, true as has_pw, false as has_google`, [email, cfg.legalVersion]);
         return { token: await newSession(c, u.rows[0].id, deviceOf(body)), created: false, user: userOut(u.rows[0]) };
       });
     }
-    const q = await pool.query('select id, email, created_at, legal_version, pw from users where email = $1', [email]);
+    const q = await pool.query('select id, email, created_at, legal_version, pw, google_sub from users where email = $1', [email]);
     const row = q.rows[0];
     const ok = await samePw(pw, row && row.pw);
     if (!row || !ok) throw wrong();
@@ -226,16 +232,75 @@ function auth(ctx) {
          on conflict (email) do update set last_login = now(),
            legal_version = case when excluded.legal_version > coalesce(users.legal_version, 0) then excluded.legal_version else users.legal_version end,
            legal_at = case when excluded.legal_version > coalesce(users.legal_version, 0) then now() else users.legal_at end
-         returning id, email, created_at, (xmax = 0) as created, legal_version`, [email, legal || null]);
+         returning id, email, created_at, (xmax = 0) as created, legal_version, pw is not null as has_pw, google_sub is not null as has_google`, [email, legal || null]);
       const user = u.rows[0];
+      /* con el código, la persona demostró que el correo es suyo */
+      await c.query('update users set verified_at = coalesce(verified_at, now()) where id = $1', [user.id]);
       /* contraseña nueva: las sesiones de antes se cierran */
       if (hash) {
         await c.query('update users set pw = $2 where id = $1', [user.id, hash]);
         await c.query('delete from sessions where user_id = $1', [user.id]);
+        user.has_pw = true;
       }
       const token = await newSession(c, user.id, device);
       return { token, created: user.created, user: userOut(user) };
     });
+  }
+
+  /* entrar con Google. Con una cuenta ya unida a esa cuenta de Google, entra. Si no, busca una cuenta con el mismo correo
+     (Google confirma que es de la persona) y la une. Si no hay ninguna, crea una, con la aceptación de los términos */
+  async function google(body, ip) {
+    if (!cfg.google.clientIds.length) throw new HttpError(404, 'google_off', 'Entrar con Google todavía no está disponible.');
+    const t = limits.take(`google:${ip}`, GOOGLE_PER_15MIN_IP, 15 * 60000);
+    if (!t.ok) throw new HttpError(429, 'busy', 'Probaste muchas veces. Esperá un rato y volvé a intentar.', { retryAfter: t.retryAfter });
+    const g = await verifyIdToken(body.credential, cfg.google.clientIds, googleKey);
+    let email;
+    try { email = normEmail(g.email); } catch { throw new HttpError(400, 'google', 'Tu cuenta de Google no tiene un correo que podamos usar.'); }
+    /* la cuenta de revisión de las tiendas entra solo con su contraseña */
+    if (cfg.review && email === cfg.review.email) throw new HttpError(409, 'google_other', 'Esta cuenta entra con su correo y su contraseña.');
+    const legal = legalOf(body);
+    const device = deviceOf(body);
+    try {
+      return await tx(pool, async c => {
+        const cols = 'id, email, created_at, legal_version, google_sub, verified_at, pw is not null as has_pw';
+        let row = (await c.query(`select ${cols} from users where google_sub = $1 for update`, [g.sub])).rows[0];
+        let created = false, pwOff = false;
+        if (!row) {
+          row = (await c.query(`select ${cols} from users where email = $1 for update`, [email])).rows[0];
+          if (row && row.google_sub) throw new HttpError(409, 'google_other', 'Tu cuenta de Sendero ya está unida a otra cuenta de Google. Entrá con tu correo y tu contraseña.');
+          if (row) {
+            /* una cuenta que nunca demostró ser de este correo: su contraseña y sus sesiones dejan de valer */
+            if (!row.verified_at) {
+              const r = await c.query('update users set pw = null where id = $1 and pw is not null', [row.id]);
+              pwOff = r.rowCount > 0;
+              row.has_pw = false;
+              await c.query('delete from sessions where user_id = $1', [row.id]);
+            }
+            await c.query('update users set google_sub = $2 where id = $1', [row.id, g.sub]);
+            row.google_sub = g.sub;
+          } else {
+            if (legal < cfg.legalVersion) throw new HttpError(400, 'legal', 'Para crear tu cuenta, aceptá los términos y condiciones y la política de privacidad.');
+            const u = await c.query(
+              `insert into users (email, last_login, legal_version, legal_at, google_sub, verified_at) values ($1, now(), $2, now(), $3, now())
+               returning ${cols}`, [email, legal, g.sub]);
+            row = u.rows[0]; created = true;
+          }
+        }
+        /* la aceptación de una versión más nueva de los términos reemplaza a la anterior, como al entrar con un código */
+        await c.query(
+          `update users set last_login = now(), verified_at = coalesce(verified_at, now()),
+             legal_version = case when $2::int > coalesce(legal_version, 0) then $2::int else legal_version end,
+             legal_at = case when $2::int > coalesce(legal_version, 0) then now() else legal_at end
+           where id = $1`, [row.id, legal]);
+        if (legal > (row.legal_version || 0)) row.legal_version = legal;
+        const token = await newSession(c, row.id, device);
+        return { token, created, user: userOut(row), ...(pwOff ? { pwOff: true } : {}) };
+      });
+    } catch (e) {
+      /* dos pedidos a la vez con la misma cuenta nueva: el segundo choca con el índice único */
+      if (e && e.code === '23505') throw new HttpError(409, 'busy', 'Probá de nuevo en un momento.');
+      throw e;
+    }
   }
 
   function tokenOf(req) {
@@ -282,7 +347,7 @@ function auth(ctx) {
     await pool.query('delete from sessions where expires_at < now()');
   }
 
-  return { start, verify, signup, login, changePassword, who, logout, removeAccount, cleanup };
+  return { start, verify, signup, login, google, changePassword, who, logout, removeAccount, cleanup };
 }
 
 module.exports = { auth, normEmail, checkPw, hashPw, samePw, CODE_MINUTES, COOLDOWN_S, MAX_ATTEMPTS };

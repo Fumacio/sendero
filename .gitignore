@@ -25,6 +25,8 @@ mobile/ios/DerivedData/
 !.env.example
 *.keystore
 *.jks
+# la excepción: la clave de depuración de las versiones de prueba (no sirve para Google Play). Ver PUBLICAR.md
+!mobile/android/prueba-debug.keystore
 *.p8
 *.p12
 *.mobileprovision

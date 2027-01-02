@@ -86,14 +86,16 @@ window.PLAT = (() => {
      Todo se lee y se escribe en el dispositivo, así la app anda sin conexión.
      Cada escritura anota su hora; con la sesión iniciada, los cambios suben al servidor
      y bajan los de otros dispositivos. Si dos chocan, gana el más reciente. */
-  const ACCT = { token: null, email: null };
+  /* pw / google: how the account enters (from the server at login); unknown on an older saved session, taken as a password */
+  const ACCT = { token: null, email: null, pw: true, google: false };
   let data = null, meta = { rev: 0, at: {}, dirty: {} };
   const hooks = { remote: () => {}, busy: () => false, state: () => {}, ended: () => {} };
   let flushing = null, again = false, timer = null, lastErr = null;
 
   async function saveMeta() { await data.set('_sync', meta); }
   /* owner: el correo de la cuenta a la que pertenece lo que hay en este dispositivo */
-  async function saveAcct() { if (ACCT.token) await data.set('_acct', { token: ACCT.token, email: ACCT.email }); else await data.del('_acct'); }
+  async function saveAcct() { if (ACCT.token) await data.set('_acct', { token: ACCT.token, email: ACCT.email, pw: ACCT.pw, google: ACCT.google }); else await data.del('_acct'); }
+  const how = u => { ACCT.pw = !(u && u.pw === false); ACCT.google = !!(u && u.google); };
   /* the server keeps up to 400 KB per value and turns the whole batch down for one larger: such a value stays on the device
      (and counts as not saved), so it does not stop the rest from syncing. It is measured again when it changes */
   const MAX_VALUE = 400 * 1024;
@@ -181,7 +183,60 @@ window.PLAT = (() => {
   async function signup(email, password, legal) { return enter(await auth('signup', { email, password, legal: legal || 0 })); }
   async function login(email, password) { return enter(await auth('login', { email, password })); }
   async function reset(email, code, password) { return enter(await auth('verify', { email, code, password })); }
-  async function changePassword(current, password) { return call('POST', '/api/account/password', { current, password }, ACCT.token, SLOW); }
+  async function changePassword(current, password) {
+    const r = await call('POST', '/api/account/password', { current, password }, ACCT.token, SLOW);
+    if (!ACCT.pw) { ACCT.pw = true; await saveAcct(); }
+    return r;
+  }
+
+  /* ---------- entrar con Google ----------
+     El servidor dice si está activo y con qué cliente de Google. En la web, la biblioteca de Google dibuja su botón
+     y entrega un token; en Android, el complemento propio GoogleLogin lo pide al sistema (Credential Manager).
+     El token va al servidor, que lo comprueba con Google */
+  let gId;
+  async function googleId() {
+    if (!own) return null;
+    if (gId !== undefined) return gId;
+    const r = await call('GET', '/api/auth/options', undefined, null, SLOW);
+    gId = r && typeof r.google === 'string' && /^[\w.-]+\.apps\.googleusercontent\.com$/.test(r.google) ? r.google : null;
+    return gId;
+  }
+  const gPlug = () => (native && platform === 'android' && typeof Cap.isPluginAvailable === 'function' && Cap.isPluginAvailable('GoogleLogin') ? plugin('GoogleLogin') : null);
+  let gsiP = null;
+  /* la biblioteca de Google para la web, cargada solo cuando hace falta */
+  function gsiLoad() {
+    if (native || !own) return Promise.resolve(null);
+    if (!gsiP) gsiP = new Promise(res => {
+      const s = document.createElement('script');
+      s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+      s.onload = () => res(window.google && window.google.accounts && window.google.accounts.id ? window.google.accounts.id : null);
+      s.onerror = () => { gsiP = null; s.remove(); res(null); };
+      document.head.appendChild(s);
+    });
+    return gsiP;
+  }
+  /* en Android: el token, o null si la persona cerró la ventana de Google */
+  async function googleNative(clientId) {
+    const p = gPlug();
+    if (!p) throw new ApiError(0, 'google_off', 'Entrar con Google no está disponible en esta versión de la app.');
+    try { const r = await p.signIn({ clientId }); return (r && r.idToken) || null; }
+    catch (e) {
+      const code = e && e.code;
+      if (code === 'canceled') return null;
+      if (code === 'none') throw new ApiError(0, 'google_none', 'No hay ninguna cuenta de Google en este teléfono. Agregá una en los ajustes del teléfono o entrá con tu correo.');
+      throw new ApiError(0, 'google_fail', 'No pudimos entrar con Google. Probá de nuevo o entrá con tu correo.');
+    }
+  }
+  async function google(credential, legal) {
+    const r = await auth('google', { credential, legal: legal || 0 });
+    const out = await enter(r);
+    return r.pwOff ? { ...out, pwOff: true } : out;
+  }
+  /* al cerrar sesión, el sistema olvida la cuenta de Google elegida, como pide Google */
+  function googleOut() {
+    const p = gPlug(); if (p) { p.signOut().catch(() => {}); return; }
+    try { const g = window.google && window.google.accounts && window.google.accounts.id; if (g) g.disableAutoSelect(); } catch {}
+  }
 
   /* después de entrar. Lo que hay en este dispositivo es de esta misma cuenta: se sincroniza como siempre.
      Si no, el lado que tiene progreso queda; si los dos tienen, la persona elige con cuál se queda (choose) */
@@ -190,7 +245,7 @@ window.PLAT = (() => {
   async function enter(r) {
     held = null;
     if (meta.owner && meta.owner === r.user.email) {
-      ACCT.token = r.token; ACCT.email = r.user.email; meta.rev = 0;
+      ACCT.token = r.token; ACCT.email = r.user.email; how(r.user); meta.rev = 0;
       await saveAcct(); await saveMeta();
       try { await flush(); } catch {}
       return { created: !!r.created, email: ACCT.email, kept: 'same' };
@@ -225,7 +280,7 @@ window.PLAT = (() => {
       for (const k of keys) mark(k);
     }
     meta.rev = which === 'theirs' ? rev : 0;
-    ACCT.token = r.token; ACCT.email = r.user.email;
+    ACCT.token = r.token; ACCT.email = r.user.email; how(r.user);
     await saveAcct(); await saveMeta();
     try { await flush(); } catch {}
     return { created: !!r.created, email: ACCT.email, kept: which };
@@ -372,7 +427,7 @@ window.PLAT = (() => {
     const m = await data.get('_sync');
     if (m && typeof m === 'object') meta = { rev: Number(m.rev) || 0, at: m.at || {}, dirty: m.dirty || {}, owner: typeof m.owner === 'string' ? m.owner : '' };
     const a = await data.get('_acct');
-    if (a && a.token) { ACCT.token = a.token; ACCT.email = a.email || ''; if (!meta.owner) meta.owner = ACCT.email; }
+    if (a && a.token) { ACCT.token = a.token; ACCT.email = a.email || ''; how(a); if (!meta.owner) meta.owner = ACCT.email; }
     if (native) {
       const App = plugin('App');
       if (App) App.addListener('backButton', () => { const handled = hooks.back && hooks.back(); if (!handled) App.minimizeApp().catch(() => {}); });
@@ -401,8 +456,9 @@ window.PLAT = (() => {
     /* la versión vigente de los términos y de la política de privacidad */
     legal: own ? Number(CFG.legal) || 1 : 0,
     init, ready, store: () => store, flush, pending, lastError: () => lastErr,
-    account: () => (ACCT.token ? { email: ACCT.email } : null),
+    account: () => (ACCT.token ? { email: ACCT.email, pw: ACCT.pw, google: ACCT.google } : null),
     start, signup, login, reset, choose, drop, changePassword, signOut, removeAccount,
+    googleId, gsiLoad, googleNative, google, googleOut, googleNativeOk: () => !!gPlug(),
     contact: own ? String(CFG.contact || '') : '',
     vox: native ? nativeVox() : null,
     buzz, files, reminder, bars,

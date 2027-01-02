@@ -48,6 +48,9 @@ function load(env = process.env) {
     /* una cuenta para quienes revisan la app en Google Play y en el App Store: entra con una contraseña fija.
        REVIEW_LOGIN=correo:contraseña; sin la variable, no existe */
     review: review(env.REVIEW_LOGIN),
+    /* Entrar con Google: GOOGLE_CLIENT_IDS, los identificadores de cliente de OAuth de Google separados por comas.
+       El primero es el cliente web: lo usan la web y la app de Android. Sin la variable, el botón no aparece */
+    google: { clientIds: list(env.GOOGLE_CLIENT_IDS) },
     /* NOINDEX=1 mientras el sitio está en prueba: los buscadores no lo muestran (las páginas legales tienen el domicilio del responsable) */
     noindex: /^(1|true)$/i.test(String(env.NOINDEX || '')),
     /* para crear una cuenta hay que aceptar esta versión de los términos (o una más nueva) */
@@ -69,6 +72,9 @@ function load(env = process.env) {
   if (mail === 'resend' && (!cfg.mail.resendKey || !cfg.mail.from)) problems.push('Para enviar correos con Resend faltan RESEND_API_KEY y MAIL_FROM.');
   if (mail === 'file' && !cfg.mail.dir) problems.push('MAIL_PROVIDER=file necesita MAIL_DIR.');
   if (!Number.isInteger(cfg.legalVersion) || cfg.legalVersion < 1) problems.push('Falta legalVersion en app.config.json (la versión de los términos, desde 1).');
+  const { CLIENT_ID } = require('./google');
+  const badIds = cfg.google.clientIds.filter(id => !CLIENT_ID.test(id));
+  if (badIds.length) problems.push(`GOOGLE_CLIENT_IDS tiene identificadores que no son de Google: ${badIds.join(', ')}. Cada uno termina en .apps.googleusercontent.com.`);
   if (env.REVIEW_LOGIN && !cfg.review) problems.push('REVIEW_LOGIN tiene que ser correo:contraseña, con una contraseña de 6 a 128 caracteres sin espacios (por ejemplo revision@tu-dominio.com:Cumbre-4182).');
   cfg.problems = problems;
   return cfg;

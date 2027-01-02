@@ -18,6 +18,10 @@ def keystorePropsFile = rootProject.file('keystore.properties')
 if (keystorePropsFile.exists()) { keystorePropsFile.withInputStream { keystoreProps.load(it) } }
 def signValue = { String prop, String env -> keystoreProps.getProperty(prop) ?: System.getenv(env) }
 def releaseStore = signValue('storeFile', 'SENDERO_KEYSTORE')
+/* la clave de las versiones de prueba (el APK): la misma en cualquier máquina, así cada APK nuevo se instala encima
+   del anterior y Google reconoce la app al entrar con Google (su huella SHA-1 está en Google Cloud).
+   Es una clave de depuración común, con la contraseña de siempre ("android"): no es la de Google Play */
+def testStore = rootProject.file('prueba-debug.keystore')
 
 android {
     namespace = "com.senderoestudio.app"
@@ -39,6 +43,14 @@ android {
         }
     }
     signingConfigs {
+        if (testStore.exists()) {
+            prueba {
+                storeFile testStore
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
         if (releaseStore) {
             release {
                 storeFile file(releaseStore)
@@ -49,6 +61,9 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (testStore.exists()) { signingConfig signingConfigs.prueba }
+        }
         release {
             if (releaseStore) { signingConfig signingConfigs.release }
             minifyEnabled true
@@ -63,6 +78,10 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    /* Entrar con Google: Credential Manager de Android y la opción de Google (GoogleLoginPlugin.java) */
+    implementation "androidx.credentials:credentials:1.6.0"
+    implementation "androidx.credentials:credentials-play-services-auth:1.6.0"
+    implementation "com.google.android.libraries.identity.googleid:googleid:1.2.1"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

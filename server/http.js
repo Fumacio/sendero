@@ -10,14 +10,18 @@ class HttpError extends Error {
 
 /* La política de contenido del sitio: solo archivos propios. Los estilos en línea hacen falta
    porque las pantallas se arman con atributos style; no hay scripts en línea. 'wasm-unsafe-eval' deja compilar
-   WebAssembly, que es como corre Python en los ejercicios de código (siempre desde archivos propios). */
+   WebAssembly, que es como corre Python en los ejercicios de código (siempre desde archivos propios).
+   La única excepción es Entrar con Google: en las pantallas de ingreso, la biblioteca de Google dibuja su botón
+   (un marco de accounts.google.com). Son las direcciones que indica Google para esa biblioteca. */
+const GSI = 'https://accounts.google.com/gsi/';
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'wasm-unsafe-eval'",
-  "style-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'wasm-unsafe-eval' ${GSI}client`,
+  `style-src 'self' 'unsafe-inline' ${GSI}style`,
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${GSI}`,
+  `frame-src ${GSI}`,
   "media-src 'self' blob:",
   "worker-src 'self'",
   "manifest-src 'self'",
@@ -31,7 +35,8 @@ function baseHeaders(res, secure) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
-  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+  /* same-origin-allow-popups: la ventana de Google para entrar (en los navegadores sin FedCM) puede avisarle a la página */
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   res.setHeader('X-Frame-Options', 'DENY');
   if (secure) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 }

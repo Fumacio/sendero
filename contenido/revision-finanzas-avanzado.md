@@ -2036,7 +2036,7 @@ Para comprar bonos, acciones o CEDEARs necesitás un intermediario: un **ALyC**,
 
 El ALyC recibe tus órdenes de compra y venta y las lleva al mercado.
 
-Antes de abrir una cuenta, verificá que esté **registrado en la CNV**: en cnv.gob.ar está la lista de agentes registrados.
+Antes de abrir una cuenta, verificá que esté **registrado en la CNV**: en cnv.gov.ar está la lista de agentes registrados.
 
 *Ejercicio, elegir*
 
@@ -2169,7 +2169,7 @@ Pista: Multiplicá por 12.
 - En la publicidad del mismo ALyC.
 - En un grupo de mensajes.
 
-Explicación: La CNV publica en cnv.gob.ar la lista de agentes registrados.
+Explicación: La CNV publica en cnv.gov.ar la lista de agentes registrados.
 
 Pista: Es el organismo que los controla.
 
@@ -2353,7 +2353,7 @@ Pista: Revisá la idea clave.
 
 #### Tarjeta: Verificar en la CNV
 
-Antes de invertir, verificá en **cnv.gob.ar** que la entidad esté registrada. La CNV también publica alertas sobre entidades que ofrecen inversiones sin estar autorizadas.
+Antes de invertir, verificá en **cnv.gov.ar** que la entidad esté registrada. La CNV también publica alertas sobre entidades que ofrecen inversiones sin estar autorizadas.
 
 Si te estafaron:
 

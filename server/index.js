@@ -14,9 +14,10 @@ const { HttpError, CSP, baseHeaders, sendJson, sendError, readJson, clientIp, is
 
 const VERSION = (() => { try { return require('../package.json').version; } catch { return '0'; } })();
 
-function createApp(cfg, pool, mail) {
+function createApp(cfg, pool, mail, opts = {}) {
   const limits = limiter();
-  const ctx = { pool, cfg, mail, limits };
+  /* opts.googleKey: las claves de Google, en las pruebas */
+  const ctx = { pool, cfg, mail, limits, googleKey: opts.googleKey };
   const A = auth(ctx);
   const S = sync(ctx);
   const files = fs.existsSync(cfg.staticDir) ? serveStatic(cfg.staticDir) : null;
@@ -28,6 +29,9 @@ function createApp(cfg, pool, mail) {
     'POST /api/auth/verify': async (req, ip) => A.verify(await readJson(req, 4096), ip),
     'POST /api/auth/signup': async (req, ip) => A.signup(await readJson(req, 4096), ip),
     'POST /api/auth/login': async (req, ip) => A.login(await readJson(req, 4096), ip),
+    'POST /api/auth/google': async (req, ip) => A.google(await readJson(req, 8192), ip),
+    /* cómo se puede entrar: la app muestra el botón de Google solo si hay un cliente configurado */
+    'GET /api/auth/options': async () => ({ google: cfg.google.clientIds[0] || null }),
     'POST /api/account/password': async req => { const u = await A.who(req); return A.changePassword(u, await readJson(req, 4096)); },
     'POST /api/auth/logout': async req => A.logout(req),
     'GET /api/me': async req => { const u = await A.who(req); return { user: { email: u.email, createdAt: u.createdAt } }; },

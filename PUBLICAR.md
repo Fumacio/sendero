@@ -127,6 +127,22 @@ Si no usás dominio propio, la dirección de Render (la que aparece arriba de to
 
 **Tu dominio:** en el servicio, **Settings**, **Custom Domains**, agregá `tu-dominio.com` y `www.tu-dominio.com` y cargá los registros DNS que te indica Render. El certificado (el candado) se hace solo. Después cambiá `PUBLIC_URL` en Render y `site` en `app.config.json` a `https://tu-dominio.com`, y subí el cambio a GitHub.
 
+### Entrar con Google
+
+Es opcional: sin esto la app funciona igual, con correo y contraseña, y el botón **Continuar con Google** no aparece. Se configura una sola vez y es gratis:
+
+1. Entrá a [console.cloud.google.com](https://console.cloud.google.com) con tu cuenta de Google y creá un proyecto llamado `Sendero`.
+2. Buscá **Google Auth Platform** y tocá **Comenzar**. Como nombre de la app poné `Sendero`, tu correo como correo de asistencia y de contacto, y en **Público** elegí **Externo**. No subas un logo mientras pruebes: con logo, Google pide verificar la marca. Sin esa verificación, la ventana de Google muestra la dirección del sitio en lugar del nombre; para el lanzamiento, con el dominio propio, hacé la verificación de la marca (en **Desarrollo de la marca**), que es gratis.
+3. En **Clientes**, tocá **Crear cliente**:
+   - Tipo **Aplicación web**, nombre `Sendero web`. En **Orígenes autorizados de JavaScript** agregá la dirección del sitio, sin barra al final: `https://sendero-2b70.onrender.com` (y después `https://tu-dominio.com`). Para probar en tu computadora, agregá también `http://localhost` y `http://localhost:8080`. No hace falta ninguna dirección de redireccionamiento. Copiá el **ID de cliente**: termina en `.apps.googleusercontent.com`.
+   - Otro cliente, tipo **Android**, nombre `Sendero Android (prueba)`: nombre del paquete `com.senderoestudio.app` y huella SHA-1 `C2:FC:5D:59:E4:E5:12:3B:C7:25:FA:EF:87:FF:04:CD:20:AF:51:94`. Es la de la clave de los APK de prueba (`mobile/android/prueba-debug.keystore`, ver el paso 6).
+   - Cuando la app esté en Google Play, otro cliente **Android** con la huella SHA-1 de la **clave de firma de apps** que muestra Play Console (en **Prueba y lanzamiento**, **Integridad de la app**). Si cambiás el identificador de la app, que todavía es provisorio, cambiá también el paquete en los clientes de Android.
+4. En **Público**: mientras la app esté **En prueba**, solo pueden entrar con Google las cuentas que agregues como usuarios de prueba (hasta 100). Agregá la tuya y las de quienes prueben la app. Para abrirla a todos, tocá **Publicar app**: Sendero solo pide el correo y el perfil básico, así que Google no exige verificar la app.
+5. En Render, en **Environment**, agregá `GOOGLE_CLIENT_IDS` con el ID del cliente web y guardá: Render vuelve a desplegar solo. Los cambios en Google Cloud pueden tardar de 5 minutos a unas horas en funcionar.
+6. Probalo: en el sitio y en el APK nuevo, tocá **Ya tengo una cuenta**: tiene que aparecer **Continuar con Google**. Si el botón no aparece en la web, revisá que la dirección del sitio esté en los orígenes autorizados, tal cual.
+
+Cómo funciona: la app recibe de Google un comprobante firmado y el servidor lo verifica con las claves públicas de Google. Guardamos solo el correo y el identificador de la cuenta de Google. Si ya había una cuenta con ese correo, se unen. Si esa cuenta se creó con contraseña y nunca confirmó el correo con un código, su contraseña deja de valer y se cierran sus sesiones: así nadie puede crear una cuenta con el correo de otra persona y quedarse adentro. La app se lo explica a la persona al entrar.
+
 **Sobre el plan gratis:** para probar alcanza. El servicio se duerme a los 15 minutos sin uso y el primer pedido después tarda hasta un minuto. La limpieza de códigos vencidos corre cada vez que el servidor arranca, así que también se hace aunque duerma. La app no se traba: guarda todo en el dispositivo y funciona sin conexión; solo entrar a la cuenta y sincronizar esperan (la app espera hasta 65 segundos y, si tarda más, lo avisa). Para el lanzamiento con gente de verdad conviene el plan Starter, que no se duerme.
 
 ## 6. Probar el sitio
@@ -148,7 +164,7 @@ El sitio también se puede instalar como app: en Chrome, con "Instalar app"; en 
 2. En **Actions**, elegí **APK de prueba** y tocá **Run workflow**. Tarda unos 10 minutos.
 3. En la página de la ejecución, en **Artifacts**, descargá el `.apk`, pasalo al teléfono y abrilo. Android te va a pedir permiso para instalar apps que no vienen de la tienda.
 
-Cada APK de prueba se firma con una llave distinta. Para instalar uno nuevo, primero desinstalá el anterior: se borra el progreso que no esté guardado en tu cuenta.
+Todos los APK de prueba se firman con la misma clave de depuración, `mobile/android/prueba-debug.keystore` (está en el repositorio a propósito: no sirve para Google Play), así que cada APK nuevo se instala encima del anterior sin borrar nada. Su huella SHA-1 es la que va en Google Cloud para Entrar con Google. La app de Google Play se firma con otra clave: para pasar del APK de prueba a la de Google Play, desinstalá primero el de prueba.
 
 ## 7. Android: Google Play
 
@@ -209,7 +225,7 @@ y corré `cd mobile && npm ci && npm run android:aab`. El paquete queda en `mobi
 ### 7.5 Pruebas y publicación
 
 1. **Prueba interna:** subí el `.aab`, agregate como tester y probá la app en tu teléfono desde el enlace que da Play Console.
-2. **Prueba cerrada:** creá una versión, agregá a tus 12 personas (por correo o con un grupo de Google) y mandales el enlace para que acepten. Tienen que quedar anotadas 14 días seguidos.
+2. **Prueba cerrada:** creá una versión, agregá a tus 12 personas (por correo o con un grupo de Google) y mandales el enlace para que acepten. Tienen que quedar anotadas 14 días seguidos. Los mensajes para invitarlas, qué pedirles que prueben y las preguntas para después están en `tiendas/kit-testers.md`.
 3. **Acceso a producción:** pasados los 14 días, en el Panel aparece "Solicitar acceso a producción". Google hace unas preguntas sobre la prueba y revisa en unos días.
 4. **Producción:** creá la versión de producción con el mismo `.aab` (o uno más nuevo). En países, elegí **solo Argentina**: los textos legales están escritos para la ley argentina (LEGAL.md, sección 3). Mandala a revisión.
 

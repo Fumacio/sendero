@@ -10,17 +10,30 @@ respuesta; en un verdadero o falso, (cuenta, número que afirma la consigna); en
 una cuenta por par que tiene que dar el número de la derecha.
 order_ok: en inglés, deja pasar un ordenar que a propósito no empieza con mayúscula o no
 termina con punto.
+Planillas: grid es una tabla chica (filas de celdas: números, textos, fórmulas como '=SUMA(B2:B4)' o fechas
+como {'d': '2027-03-15'}); fmt da el formato de columnas ('$', '%', 'fecha', '0,00', '0'); names, rangos con
+nombre; hoy, la fecha que cuenta como hoy; sel, la celda cuya fórmula se muestra; ask, la celda que se tapa
+con un ? hasta responder. xl: (fórmula, lo que muestra) que la planilla tiene que confirmar; xlpick: en una
+opción múltiple cuyas opciones son fórmulas, lo que tiene que mostrar solo la correcta; xlfill: en un completar
+cuyo code es una fórmula, lo que tiene que mostrar con las piezas correctas, y con ninguna otra combinación.
 """
 import contextlib, io, itertools, os, sys, tempfile, warnings
 
 BT = lambda s: s[1:-1] if len(s) > 1 and s[0] == '`' and s[-1] == '`' else s
 
 
-def C(title, text, code=None, run=True, out=None, inputs=None, facts=None, inf=False):
-    """tarjeta: una idea, con un ejemplo de código opcional. facts: cuentas que el texto afirma, como (expresión, resultado)"""
+SHEET = ('grid', 'fmt', 'names', 'hoy', 'sel', 'ask')
+
+
+def C(title, text, code=None, run=True, out=None, inputs=None, facts=None, inf=False, xl=None, bl=None, **sheet):
+    """tarjeta: una idea, con un ejemplo de código opcional. facts: cuentas que el texto afirma, como (expresión, resultado).
+    Con grid, una planilla que se muestra debajo del texto"""
     d = {'type': 'learn', 'title': title, 'text': text}
     if code: d['code'] = code.strip('\n')
-    d['_chk'] = {'run': run if code else False, 'out': out, 'inputs': inputs, 'facts': facts or [], 'inf': inf}
+    for k, v in sheet.items():
+        if k not in SHEET: raise TypeError(f'C() no lleva {k}')
+        if v is not None: d[k] = v
+    d['_chk'] = {'run': run if code else False, 'out': out, 'inputs': inputs, 'facts': facts or [], 'inf': inf, 'xl': xl or [], 'bl': bl}
     return d
 
 
@@ -34,7 +47,43 @@ def _ex(kind, q, why, hint, topic, **kw):
 
 
 CHECKS = {'mode', 'claims', 'opt', 'target', 'var', 'claim', 'claim_last', 'err', 'inputs', 'out', 'last', 'tests', 'vcode', 'pre_tests', 'verify', 'pairs_ok', 'facts',
-          'calc', 'order_ok'}
+          'calc', 'order_ok', 'xl', 'xlpick', 'xlfill', 'ok', 'no', 'bl'}
+
+
+# Blood: what the compiler has to confirm about the code of a card or an exercise (bl=...). The app does not run
+# Blood; construir.py does, with the official compiler. wrap: 'main' or 'test' puts the code inside a main or a test;
+# head, hidden lines at its start; pre and post, hidden code around it; tpl, in a multiple choice, code with ___ where each option goes (only the
+# marked one may work); show, an expression whose value a hidden main prints (in a multiple choice, the marked option).
+# In a multiple choice with RUN and no out, the marked option is what the program shows; in a write-the-answer
+# with RUN, the first accepted answer; in a true or false, the answer says whether the code does what bl says;
+# in a classify, the first group is what works and the second what does not.
+def _bl(mode, **kw):
+    return {'mode': mode, **{k: v for k, v in kw.items() if v not in (None, '')}}
+
+
+def RUN(out=None, wrap=None, pre='', post='', tpl=None, show=None, head=''):
+    return _bl('run', out=out, wrap=wrap, pre=pre, post=post, tpl=tpl, show=show, head=head)
+
+
+def TEST(wrap=None, pre='', post='', tpl=None, head=''):
+    return _bl('test', wrap=wrap, pre=pre, post=post, tpl=tpl, head=head)
+
+
+def CHECK(wrap=None, pre='', post='', tpl=None, head=''):
+    return _bl('check', wrap=wrap, pre=pre, post=post, tpl=tpl, head=head)
+
+
+def REJECT(code, wrap=None, pre='', post='', tpl=None, head=''):
+    return _bl('reject', code=code, wrap=wrap, pre=pre, post=post, tpl=tpl, head=head)
+
+
+def TRAP(code, wrap=None, pre='', post='', head=''):
+    return _bl('trap', code=code, wrap=wrap, pre=pre, post=post, head=head)
+
+
+# FAIL: the program runs and ends with a failure nobody handled, such as a struct of the lesson (its name) or std.Malformed.
+def FAIL(name, wrap=None, pre='', post='', head=''):
+    return _bl('fail', code=name, wrap=wrap, pre=pre, post=post, head=head)
 
 
 def CH(q, options, answer, why, hint, topic, code=None, **chk):
@@ -101,6 +150,20 @@ def NU(q, answer, why, hint, topic, unit=None, tol=None, text=None, code=None, *
 def CL(q, cats, items, why, hint, topic, **chk):
     """clasificar: cada item es (texto, número del grupo en cats)"""
     return _ex('classify', q, why, hint, topic, cats=list(cats), items=[list(x) for x in items], **chk)
+
+
+def FX(q, grid, cell, solution, why, hint, topic, fill=None, fmt=None, names=None, hoy=None, must=None, noref=False, vary=True, **chk):
+    """escribir una fórmula en la celda cell de la planilla grid. Queda bien si da lo mismo que solution en cada celda
+    donde se copia (cell, o todo el rango fill, como si se arrastrara), también con otros datos en la tabla; must son
+    expresiones regulares con su mensaje, como en CO. noref deja pasar una fórmula sin celdas. vary=False compara solo
+    con los datos de la tabla. ok: otras fórmulas que tienen que valer; no: fórmulas equivocadas típicas que no tienen
+    que pasar, cada una sola o como (fórmula, tipo de error: 'value', 'fragile', 'noref', 'must' o 'syntax')"""
+    d = _ex('formula', q, why, hint, topic, grid=grid, cell=cell, fill=fill, fmt=fmt, names=names, hoy=hoy, **chk)
+    d['solution'] = solution
+    if must: d['must'] = [{'re': r, 'msg': m} for r, m in must]
+    if noref: d['noref'] = True
+    if not vary: d['vary'] = False
+    return d
 
 
 def L(id, title, desc, points, steps, alt):
