@@ -121,6 +121,16 @@ ${F.examOn ? `<div class="exam"><div><label for="f-date">Fecha del examen</label
      Like the apps people know: one question per screen, a bar that shows how far you are, and the account at the end */
   const OB_STEPS = ['course', 'level', 'goal', 'remind', 'signup'];
   const courseLessons = k => k.levels.reduce((a, l) => a + (l.units ? levelSize(l) : Math.max(0, ...k.levels.map(levelSize)) || 12), 0);
+  /* what finishing gives: only the levels that are ready count, so a course still being written promises no more than it has */
+  const certNote = k => {
+    const ready = k.levels.filter(l => l.units).length;
+    if (ready < k.levels.length) return ready === 1
+      ? 'Por ahora está listo el primer nivel: al terminarlo obtenés su certificado en Sendero. Los otros niveles llegan pronto.'
+      : `Por ahora están listos ${ready} niveles, cada uno con su certificado en Sendero. Los otros llegan pronto.`;
+    return k.levels.length === 1
+      ? `Al terminar las ${courseLessons(k)} lecciones obtenés el certificado de ${esc(k.title)} en Sendero.`
+      : `Al terminar las ${courseLessons(k)} lecciones del curso obtenés el certificado de ${esc(k.title)} en Sendero, y uno por cada nivel.`;
+  };
   function obHead(S, step) {
     const n = OB_STEPS.indexOf(step) + 1;
     return `<header class="obh"><button class="ib" data-act="obback" aria-label="Volver">${ic('back')}</button><div class="obbar" role="progressbar" aria-label="Paso ${n} de ${OB_STEPS.length}" aria-valuemin="1" aria-valuemax="${OB_STEPS.length}" aria-valuenow="${n}"><i style="width:${Math.round(n / OB_STEPS.length * 100)}%"></i></div></header>`;
@@ -134,8 +144,12 @@ ${F.examOn ? `<div class="exam"><div><label for="f-date">Fecha del examen</label
       : `<div class="lwait" role="status"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><p class="mute">Cargando los cursos…</p></div>`}</main>`;
     if (O.step === 'course') {
       const card = x => {
-        const on = x.id === k.id; const n = courseLessons(x);
-        const meta = x.soon ? `<span class="chip">${ic('clock', 14)}Próximamente</span>` : `<span class="chip">${plural(x.levels.length, 'nivel', 'niveles')}, ${n} lecciones</span><span class="chip">${ic('medal', 14)}Certificado</span>`;
+        const on = x.id === k.id; const n = courseLessons(x); const ready = x.levels.filter(l => l.units).length;
+        /* a course whose later levels are still being written says so, as the course picker inside the app does */
+        const size = ready < x.levels.length
+          ? `<span class="chip">${plural(x.levels.length, 'nivel', 'niveles')}</span><span class="chip">${ready === 1 ? 'El primero, listo' : plural(ready, 'listo', 'listos')}</span>`
+          : `<span class="chip">${plural(x.levels.length, 'nivel', 'niveles')}, ${n} lecciones</span>`;
+        const meta = x.soon ? `<span class="chip">${ic('clock', 14)}Próximamente</span>` : `${size}<span class="chip">${ic('medal', 14)}Certificado</span>`;
         return `<button type="button" class="copt" data-act="pickc" data-v="${esc(x.id)}" aria-pressed="${on}"${x.soon ? ' disabled' : ''}><span class="cph">${pic(photoById(x.photo) || nichePhoto(x.area), '96px')}</span><span class="ctx"><b>${esc(x.title)}</b><small>${esc(x.desc)}</small><span class="cm">${meta}</span></span>${on ? `<span class="nck">${ic('check', 14, 3)}</span>` : ''}</button>`;
       };
       return head + `<main class="ob">${obAsk('hola', '¿Qué querés aprender?', 'Elegí un curso para empezar. Después podés sumar otros.')}<div class="cgl">${cat.courses.map(card).join('')}</div></main>${obFoot('obnext', !k.soon, 'Seguir')}`;
@@ -144,7 +158,7 @@ ${F.examOn ? `<div class="exam"><div><label for="f-date">Fecha del examen</label
       const opt = l => `<button type="button" class="opt" data-act="lvl" data-v="${esc(l.name)}" aria-pressed="${F.start === l.name}"${l.units ? '' : ' disabled'}><span class="oi">${ic((STARTS[l.name] || ['bars1'])[0], 20)}</span><b>${esc(l.name)}</b><small>${l.units ? (STARTS[l.name] || ['', ''])[1] : 'Próximamente'}</small></button>`;
       const l = k.levels.find(x => x.name === F.start);
       return head + `<main class="ob">${obAsk('piensa', `¿Cuánto sabés de ${esc(k.title.replace(/ desde cero$/i, ''))}?`, 'Si no estás seguro, empezá por el principio: los primeros pasos se hacen rápido.')}<div class="ogrid">${k.levels.map(opt).join('')}</div>
-<p class="mute obn">${ic('medal', 16)}Al terminar las ${courseLessons(k)} lecciones del curso obtenés el certificado de ${esc(k.title)} en Sendero, y uno por cada nivel.</p></main>${obFoot('obnext', !!(l && l.units), 'Seguir')}`;
+<p class="mute obn">${ic('medal', 16)}${certNote(k)}</p></main>${obFoot('obnext', !!(l && l.units), 'Seguir')}`;
     }
     if (O.step === 'goal') {
       const min = lenOf({ length: 'media' }).min;
